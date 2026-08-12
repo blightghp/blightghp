@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 2,
+  "capturedAt": "2026-08-12T14:00:00.479Z",
+  "source": {
+    "commit": "af5f9cc1b858fcaaf2565701cb9e3a0fd3f51894",
+    "productVersion": "0.8.0",
+    "command": "npm run audit:runtime",
+    "requestedGraphicsBackend": "hardware"
+  },
+  "viewports": [
+    "1440x960",
+    "390x844"
+  ],
+  "captures": [
+    "overview-desktop.png",
+    "laminar-desktop.png",
+    "cell-desktop.png",
+    "electricity-desktop.png",
+    "synapse-desktop.png",
+    "overview-mobile.png",
+    "overview-monochrome.png",
+    "laminar-monochrome.png",
+    "cell-monochrome.png",
+    "electricity-monochrome.png",
+    "synapse-monochrome.png"
+  ],
+  "keyboard": {
+    "focused": "tab-overview",
+    "selected": "true",
+    "laminarHidden": true
+  },
+  "views": {
+    "tabCount": 5,
+    "synapse": {
+      "selected": true,
+      "glutamate": "2.05 mol/m³",
+      "gaba": "0.00 mol/m³",
+      "occupancy": "0.3%"
+    }
+  },
+  "contrast": [
+    {
+      "selector": ".brand",
+      "ratio": 15.387152159715047
+    },
+    {
+      "selector": ".lede",
+      "ratio": 5.721749190251617
+    },
+    {
+      "selector": ".control-group label",
+      "ratio": 8.446798354670095
+    },
+    {
+      "selector": ".view-tabs button[aria-selected='true']",
+      "ratio": 14.286228499447853
+    },
+    {
+      "selector": ".bayesian-stats strong",
+      "ratio": 10.046784330025826
+    }
+  ],
+  "saturation": {
+    "overview-desktop.png": 0,
+    "laminar-desktop.png": 0,
+    "cell-desktop.png": 0,
+    "electricity-desktop.png": 0.0007233796296296296,
+    "synapse-desktop.png": 0
+  },
+  "visualGate": {
+    "colorMode": "color",
+    "provenance": {
+      "total": 76,
+      "state": 72,
+      "topology": 4,
+      "decoration": 0,
+      "undeclared": 0
+    },
+    "bindings": {
+      "totalStateObjects": 72,
+      "declaredBindings": 72,
+      "missingBindings": [],
+      "missingRedundancy": []
+    },
+    "invertibility": {
+      "samples": 25,
+      "tolerance": 0.000001,
+      "maximumError": 2.220446049250313e-16
+    },
+    "redundancy": {
+      "overview": "pulsos E/I usam diâmetros distintos e legenda textual",
+      "laminar": "excitação é cilindro; inibição e TRN são toros",
+      "cell": "somata E/I usam razões de aspecto opostas",
+      "electricity": "entrada, saída e shunt ocupam planos de anel distintos",
+      "synapse": "vesículas, transmissores, receptores e recaptura têm formas e posições distintas"
+    }
+  },
+  "renderedStateGate": {
+    "backend": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 7,
+    "height": 7,
+    "tolerance": 0.012,
+    "maximumError": 0.0016827965666718209,
+    "samples": [
+      {
+        "expected": 0,
+        "recovered": 1.2750933267469339e-11,
+        "absoluteError": 1.2750933267469339e-11,
+        "rgba": [
+          36,
+          127,
+          196,
+          255
+        ]
+      },
+      {
+        "expected": 0.125,
+        "recovered": 0.12331720343332818,
+        "absoluteError": 0.0016827965666718209,
+        "rgba": [
+          91,
+          145,
+          202,
+          255
+        ]
+      },
+      {
+        "expected": 0.5,
+        "recovered": 0.5014745309031033,
+        "absoluteError": 0.0014745309031033438,
+        "rgba": [
+          164,
+          187,
+          220,
+          255
+        ]
+      },
+      {
+        "expected": 0.875,
+        "recovered": 0.8745149578736582,
+        "absoluteError": 0.000485042126341817,
+        "rgba": [
+          209,
+          219,
+          235,
+          255
+        ]
+      },
+      {
+        "expected": 1,
+        "recovered": 1,
+        "absoluteError": 0,
+        "rgba": [
+          221,
+          229,
+          241,
+          255
+        ]
+      }
+    ]
+  },
+  "monochromeGate": {
+    "report": {
+      "colorMode": "monochrome",
+      "provenance": {
+        "total": 76,
+        "state": 72,
+        "topology": 4,
+        "decoration": 0,
+        "undeclared": 0
+      },
+      "bindings": {
+        "totalStateObjects": 72,
+        "declaredBindings": 72,
+        "missingBindings": [],
+        "missingRedundancy": []
+      },
+      "invertibility": {
+        "samples": 25,
+        "tolerance": 0.000001,
+        "maximumError": 2.220446049250313e-16
+      },
+      "redundancy": {
+        "overview": "pulsos E/I usam diâmetros distintos e legenda textual",
+        "laminar": "excitação é cilindro; inibição e TRN são toros",
+        "cell": "somata E/I usam razões de aspecto opostas",
+        "electricity": "entrada, saída e shunt ocupam planos de anel distintos",
+        "synapse": "vesículas, transmissores, receptores e recaptura têm formas e posições distintas"
+      }
+    },
+    "canvasFilter": "grayscale(1) contrast(1.08)"
+  },
+  "abi": {
+    "schemaVersion": 6,
+    "buffers": [
+      {
+        "name": "potentials",
+        "byteLength": 7560
+      },
+      {
+        "name": "activations",
+        "byteLength": 7560
+      },
+      {
+        "name": "weights",
+        "byteLength": 37392
+      },
+      {
+        "name": "signals.synapseIds",
+        "byteLength": 176
+      },
+      {
+        "name": "signals.progress",
+        "byteLength": 176
+      },
+      {
+        "name": "signals.strength",
+        "byteLength": 176
+      },
+      {
+        "name": "signals.inhibitory",
+        "byteLength": 44
+      },
+      {
+        "name": "field.nodeIndices",
+        "byteLength": 4960
+      },
+      {
+        "name": "field.eField",
+        "byteLength": 4960
+      },
+      {
+        "name": "field.iField",
+        "byteLength": 4960
+      },
+      {
+        "name": "field.waveActivity",
+        "byteLength": 4960
+      },
+      {
+        "name": "corticothalamic.excitatory",
+        "byteLength": 24
+      },
+      {
+        "name": "corticothalamic.inhibitory",
+        "byteLength": 24
+      },
+      {
+        "name": "cellPatch.kinds",
+        "byteLength": 12
+      },
+      {
+        "name": "cellPatch.membraneVolts",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.dendriteVolts",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.adaptationAmperes",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.ampaAmperes",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.nmdaAmperes",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.gabaaAmperes",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.gababAmperes",
+        "byteLength": 48
+      },
+      {
+        "name": "cellPatch.spiked",
+        "byteLength": 12
+      },
+      {
+        "name": "chemical.releaseEventIndices",
+        "byteLength": 8
+      },
+      {
+        "name": "chemical.presynapticSpikeCounts",
+        "byteLength": 8
+      },
+      {
+        "name": "chemical.vesicleAvailableFraction",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.vesicleUtilizationFraction",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.latestReleaseMoles",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.latestReleaseTimeSeconds",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.totalReleasedMoles",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.cleftMoles",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.cleftConcentrationMolesPerCubicMeter",
+        "byteLength": 16
+      },
+      {
+        "name": "chemical.receptorBoundMoles",
+        "byteLength": 32
+      },
+      {
+        "name": "chemical.receptorOccupancyFraction",
+        "byteLength": 32
+      },
+      {
+        "name": "chemical.clearedMoles",
+        "byteLength": 16
+      }
+    ],
+    "hashes": {
+      "network": "f9194a83cc53df1b",
+      "corticothalamic": "a2e4899065f0191f",
+      "cell": "d3aa235aa0aeace4",
+      "chemical": "6dc5ead1846cb66c"
+    },
+    "bufferCount": 34,
+    "snapshotBytes": 73540,
+    "lifecycle": {
+      "schemaVersion": 6,
+      "runtime": "rust-wasm",
+      "initialized": true,
+      "buffers": [
+        {
+          "name": "potentials",
+          "byteLength": 2168
+        },
+        {
+          "name": "activations",
+          "byteLength": 2168
+        },
+        {
+          "name": "weights",
+          "byteLength": 9904
+        },
+        {
+          "name": "signals.synapseIds",
+          "byteLength": 32
+        },
+        {
+          "name": "signals.progress",
+          "byteLength": 32
+        },
+        {
+          "name": "signals.strength",
+          "byteLength": 32
+        },
+        {
+          "name": "signals.inhibitory",
+          "byteLength": 8
+        },
+        {
+          "name": "field.nodeIndices",
+          "byteLength": 384
+        },
+        {
+          "name": "field.eField",
+          "byteLength": 384
+        },
+        {
+          "name": "field.iField",
+          "byteLength": 384
+        },
+        {
+          "name": "field.waveActivity",
+          "byteLength": 384
+        },
+        {
+          "name": "corticothalamic.excitatory",
+          "byteLength": 24
+        },
+        {
+          "name": "corticothalamic.inhibitory",
+          "byteLength": 24
+        },
+        {
+          "name": "cellPatch.kinds",
+          "byteLength": 12
+        },
+        {
+          "name": "cellPatch.membraneVolts",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.dendriteVolts",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.adaptationAmperes",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.ampaAmperes",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.nmdaAmperes",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.gabaaAmperes",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.gababAmperes",
+          "byteLength": 48
+        },
+        {
+          "name": "cellPatch.spiked",
+          "byteLength": 12
+        },
+        {
+          "name": "chemical.releaseEventIndices",
+          "byteLength": 8
+        },
+        {
+          "name": "chemical.presynapticSpikeCounts",
+          "byteLength": 8
+        },
+        {
+          "name": "chemical.vesicleAvailableFraction",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.vesicleUtilizationFraction",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.latestReleaseMoles",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.latestReleaseTimeSeconds",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.totalReleasedMoles",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.cleftMoles",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.cleftConcentrationMolesPerCubicMeter",
+          "byteLength": 16
+        },
+        {
+          "name": "chemical.receptorBoundMoles",
+          "byteLength": 32
+        },
+        {
+          "name": "chemical.receptorOccupancyFraction",
+          "byteLength": 32
+        },
+        {
+          "name": "chemical.clearedMoles",
+          "byteLength": 16
+        }
+      ],
+      "snapshotBytes": 16496,
+      "hashes": {
+        "network": "e7cbb74604318724",
+        "corticothalamic": "e8bff5084117f755",
+        "cell": "b06b0c767da9b4df",
+        "chemical": "73d612aaabac820c"
+      },
+      "reset": {
+        "ready": true,
+        "exactReplay": true,
+        "hashes": {
+          "network": "e7cbb74604318724",
+          "corticothalamic": "e8bff5084117f755",
+          "cell": "b06b0c767da9b4df",
+          "chemical": "73d612aaabac820c"
+        }
+      },
+      "dispose": {
+        "rejectedAdvance": true,
+        "faultCode": "engine-command-failed"
+      },
+      "reinitialize": {
+        "ready": true,
+        "exactReplay": true,
+        "hashes": {
+          "network": "e7cbb74604318724",
+          "corticothalamic": "e8bff5084117f755",
+          "cell": "b06b0c767da9b4df",
+          "chemical": "73d612aaabac820c"
+        }
+      }
+    }
+  },
+  "auditHost": {
+    "cpu": "Intel(R) Core(TM) i7-14700",
+    "logicalCores": 28,
+    "memoryBytes": 16943251456,
+    "platform": "win32",
+    "release": "10.0.26200",
+    "architecture": "x64"
+  },
+  "profile": {
+    "snapshotCadenceTicks": 2,
+    "sampleCount": 237,
+    "workerLatencyMs": {
+      "mean": 6.039662443132843,
+      "p95": 13.699999928474426
+    },
+    "frameCpuMs": {
+      "mean": 3.572083334624767,
+      "p95": 8.100000023841858
+    },
+    "gpu": {
+      "drawCalls": 48,
+      "triangles": 145778
+    },
+    "memory": {
+      "snapshotBytes": 73540,
+      "jsHeapBytes": 14157646,
+      "geometries": 69,
+      "textures": 15
+    },
+    "environment": {
+      "browser": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+        "platform": ""
+      },
+      "hardware": {
+        "logicalCores": 28,
+        "deviceMemoryGiB": 16,
+        "webglVendor": "Google Inc. (Intel)",
+        "webglRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x0000A780) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "simulation": {
+        "runtime": "rust-wasm",
+        "preset": "interactive-default",
+        "units": 1890,
+        "synapses": 9348,
+        "fieldVertices": 1240,
+        "stepSeconds": 0.016666666666666666
+      }
+    }
+  }
+}
