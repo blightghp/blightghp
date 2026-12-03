@@ -65,7 +65,7 @@ prometheus/
 | L4 `facade` | qual é a única API pública versionada | L0–L3 |
 | L5 `apps` | qual produto, ciência e host compõem um executável | tudo, inclusive `brain-engine` |
 
-### 3.1 · Regras mecânicas (`scripts/verify_prometheus_layers.js`)
+### 3.1 · Regras mecânicas (`scripts/verify/verify_prometheus_layers.js`)
 
 | Regra | Recusa |
 | :-- | :-- |
@@ -79,7 +79,7 @@ prometheus/
 | PX-L08 | vocabulário de produto/anatomia em crate de motor ou shader |
 
 O verificador roda em `npm run check` e no job PROMETHEUS do CI, nas duas
-plataformas. Seu próprio teste (`scripts/verify_prometheus_layers.test.js`)
+plataformas. Seu próprio teste (`scripts/verify/verify_prometheus_layers.test.js`)
 prova cada recusa com um workspace sintético.
 
 ## 4 · Fluxo de dados
@@ -189,7 +189,7 @@ Práticas de evidência que valem para todo corte:
 
 - **Tempo:** um mantenedor; cada fase precisa entregar valor observável.
 - **Assets anatômicos:** o motor não cria conteúdo; ingestão real segue o
-  pipeline de proveniência do [plano 0.10](../../planning/PLAN_0.10_ASSET_REALISM.md).
+  pipeline de proveniência do [plano 0.10](../../planning/web/PLAN_0.10_ASSET_REALISM.md).
 - **Validação clínica:** fora de escopo, permanentemente.
 - **Paridade com motores comerciais:** não é objetivo nem promessa.
 

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "purpose": "Evidência versionada cita caminhos antigos e não é editada à mão; verificadores resolvem esses caminhos por este mapa.",
+  "prefixes": [
+    {
+      "from": "docs/legacy/README.md",
+      "to": "legacy/README.md"
+    },
+    {
+      "from": "docs/legacy/plans/",
+      "to": "legacy/docs/plans/"
+    },
+    {
+      "from": "docs/legacy/roadmaps/",
+      "to": "legacy/docs/roadmaps/"
+    },
+    {
+      "from": "docs/legacy/specs/",
+      "to": "legacy/docs/specs/"
+    },
+    {
+      "from": "docs/audits/0.4/",
+      "to": "legacy/docs/audits/0.4/"
+    },
+    {
+      "from": "docs/audits/0.5/",
+      "to": "legacy/docs/audits/0.5/"
+    },
+    {
+      "from": "docs/audits/0.6/",
+      "to": "legacy/docs/audits/0.6/"
+    },
+    {
+      "from": "docs/audits/0.7/",
+      "to": "legacy/docs/audits/0.7/"
+    },
+    {
+      "from": "docs/audits/0.8/",
+      "to": "legacy/docs/audits/0.8/"
+    },
+    {
+      "from": "docs/audits/migration/",
+      "to": "legacy/docs/audits/migration/"
+    },
+    {
+      "from": "artifacts/visual-audit/",
+      "to": "legacy/artifacts/visual-audit/"
+    },
+    {
+      "from": "artifacts/hardware-audit/",
+      "to": "legacy/artifacts/hardware-audit/"
+    },
+    {
+      "from": "artifacts/promotion-0.8.json",
+      "to": "legacy/artifacts/promotion-0.8.json"
+    },
+    {
+      "from": "docs/planning/PLAN_0.10.md",
+      "to": "docs/planning/web/PLAN_0.10.md"
+    },
+    {
+      "from": "docs/planning/PLAN_0.10_ASSET_REALISM.md",
+      "to": "docs/planning/web/PLAN_0.10_ASSET_REALISM.md"
+    },
+    {
+      "from": "docs/planning/NEXT_STAGE_R10_E.md",
+      "to": "docs/planning/web/NEXT_STAGE_R10_E.md"
+    }
+  ],
+  "scripts": {
+    "scripts/lib/": [
+      "audit_utils.js",
+      "audit_utils.test.js",
+      "worker_lifecycle_audit.js"
+    ],
+    "scripts/audit/": [
+      "audit_anatomical_catalog.js",
+      "audit_light_materiality.js",
+      "audit_material_profile.js",
+      "audit_presentation_budget.js",
+      "audit_procedural_surface.js",
+      "audit_runtime.js",
+      "audit_vascular_topology.js"
+    ],
+    "scripts/verify/": [
+      "verify_automation_policy.js",
+      "verify_document_links.js",
+      "verify_hardware_audit.js",
+      "verify_light_materiality.js",
+      "verify_presentation_budget.js",
+      "verify_procedural_surface.js",
+      "verify_prometheus_layers.js",
+      "verify_prometheus_layers.test.js",
+      "verify_promotion_0_8.js",
+      "verify_reserved_terms.js",
+      "verify_reserved_terms.test.js",
+      "verify_runtime_audit.js",
+      "verify_wasm_worker.js",
+      "shadow_replay.js"
+    ],
+    "scripts/profile/": [
+      "animate_graph.cjs",
+      "animate_graph.test.js",
+      "brain_gif_manifest.js",
+      "brain_gif_manifest.test.js",
+      "gen_brain_gif.js",
+      "stamp_brain_gif.js",
+      "stamp_brain_gif.test.js",
+      "verify_brain_gif.js"
+    ]
+  }
+}

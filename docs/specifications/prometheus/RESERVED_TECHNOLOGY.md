@@ -39,7 +39,7 @@ repositório. Desempenho citado aqui é sempre medido aqui, com ambiente e méto
 
 | Regra | Imposição |
 | :-- | :-- |
-| sem dependência `git` | PX-L05 em `scripts/verify_prometheus_layers.js` |
+| sem dependência `git` | PX-L05 em `scripts/verify/verify_prometheus_layers.js` |
 | sem `path` para fora do repositório | PX-L05 |
 | sem termo reservado em arquivo versionado | `npm run verify:reserved`, com a lista de termos mantida fora do repositório |
 | sem binário, DLL, cabeçalho ou SDK restrito | revisão de PR e `.gitignore`; nunca versionado |

@@ -28,12 +28,12 @@ artefato de promoção.
 | orçamento de apresentação R10-C | três perfis, governador, caches, medição física e 12 capturas | [auditoria R10-C](../audits/0.10/AUDIT_0.10_R10_C.md) | seis vistas × 24 amostras abaixo do teto e cinco hashes invariantes |
 | superfície procedural R10-D | determinismo, dois LODs, atributos baked, fallback, corte e medição física | [auditoria R10-D](../audits/0.10/AUDIT_0.10_R10_D.md) | hash `7dfdd64207190121`, 5.780/1.500 triângulos, build 77,9 ms e 12 capturas válidas |
 
-O artefato `../../artifacts/visual-audit/runtime-audit.json` usa schema 2 e está
+O artefato `../../legacy/artifacts/visual-audit/runtime-audit.json` usa schema 2 e está
 vinculado ao commit técnico testado. Ele registra 34 buffers, quatro hashes,
 reset/replay exato, descarte, reinicialização, cinco abas, 11 capturas e o
 ambiente de execução. Seu renderer é SwiftShader; por isso ele fecha P2, mas não
 é evidência de desempenho em GPU física. O baseline complementar em
-`artifacts/hardware-audit` usa Intel UHD 770/ANGLE D3D11 e fecha P3 dentro do
+`legacy/artifacts/hardware-audit` usa Intel UHD 770/ANGLE D3D11 e fecha P3 dentro do
 ambiente e dos envelopes registrados.
 
 ## IDs de qualidade
@@ -260,7 +260,7 @@ O alvo visual é manter interação fluida em 60 Hz quando o hardware permitir. 
 
 Mudanças de shader podem usar tolerância perceptual. Mudanças de posição, contagem de objetos e associação entre estado e cor exigem também testes estruturais.
 
-O código atual de `scripts/audit_runtime.js` captura Visão Geral, Lâminas,
+O código atual de `scripts/audit/audit_runtime.js` captura Visão Geral, Lâminas,
 Célula, Eletricidade e Sinapse em `1440×960`, repete a captura móvel em
 `390×844`, percorre abas por teclado, mede contraste 4,5:1, saturação, perfil,
 proveniência declarada e gera versões monocromáticas.
@@ -313,7 +313,7 @@ da remoção do integrador TypeScript. A topologia e o renderer continuam cobert
 por `brain.test.ts` e `render-layers.test.ts`; dinâmica, campo e observáveis são
 reexecutados pelos testes Cargo. O resultado da auditoria, incluindo os limites
 que não foram promovidos a afirmações fisiológicas, está em
-[AUDIT_0.4.md](../audits/0.4/AUDIT_0.4.md).
+[AUDIT_0.4.md](../../legacy/docs/audits/0.4/AUDIT_0.4.md).
 
 ## Matriz de validação Rust/Wasm da 0.5
 
@@ -333,7 +333,7 @@ um artefato versionado em cada linha:
 
 | Gate | Evidência executável |
 | :-- | :-- |
-| baseline 0.5 preservado | `scripts/shadow_replay.js` continua exigindo os três hashes exatos e divergência máxima zero |
+| baseline 0.5 preservado | `scripts/verify/shadow_replay.js` continua exigindo os três hashes exatos e divergência máxima zero |
 | ABI Rust/TypeScript | ambos usam `schemaVersion = 4`; o navegador rejeita qualquer versão diferente |
 | estado laminar compacto | E/I chegam como dois `Float32Array` de seis posições |
 | transferência | teste lista treze `ArrayBuffer` distintos, incluindo E/I laminar |
@@ -543,7 +543,7 @@ Os contratos executáveis atuais são:
 - `cell-spike-events-v1.json`: congela três intervalos legados não vazios;
   `cell-spike-events-v2.json` congela os lotes do modelo multicompartimental;
   ambos com IDs, offsets e ticks exatos e gerador Rust em `examples/`;
-- `scripts/shadow_replay.js`: recompõe o replay no Wasm e exige os hashes do
+- `scripts/verify/shadow_replay.js`: recompõe o replay no Wasm e exige os hashes do
   oráculo congelado e o SHA-256 auditado do fixture;
 - testes Cargo: reproduzem o artefato, inclusive o replay neural completo, e
   comprovam que o erro do passo médio é
@@ -691,8 +691,8 @@ A 0.8 foi promovida porque:
 8. auditoria de promoção registrar comandos e resultados reais.
 
 O fechamento executável e os limites aceitos estão em
-[AUDIT_0.8_PROMOTION.md](../audits/0.8/AUDIT_0.8_PROMOTION.md) e
-[`../../artifacts/promotion-0.8.json`](../../artifacts/promotion-0.8.json). Alterar versão,
+[AUDIT_0.8_PROMOTION.md](../../legacy/docs/audits/0.8/AUDIT_0.8_PROMOTION.md) e
+[`../../legacy/artifacts/promotion-0.8.json`](../../legacy/artifacts/promotion-0.8.json). Alterar versão,
 ABI, evidência física ou um achado aceito reabre este gate.
 
 ### C# e aceleradores externos
