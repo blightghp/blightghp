@@ -66,7 +66,7 @@ jobs:
           diff -u src/wasm/brain_wasm.js /tmp/brain-wasm-bindings/brain_wasm.js
           diff -u src/wasm/brain_wasm.d.ts /tmp/brain-wasm-bindings/brain_wasm.d.ts
           diff -u src/wasm/brain_wasm_bg.wasm.d.ts /tmp/brain-wasm-bindings/brain_wasm_bg.wasm.d.ts
-          BRAIN_WASM_DIR=/tmp/brain-wasm-bindings node scripts/shadow_replay.js
+          BRAIN_WASM_DIR=/tmp/brain-wasm-bindings node scripts/verify/shadow_replay.js
       - name: Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
 
@@ -91,7 +91,7 @@ jobs:
         with:
           workspaces: prometheus
       - name: Fronteiras de camada
-        run: node ../scripts/verify_prometheus_layers.js
+        run: node ../scripts/verify/verify_prometheus_layers.js
       - name: Formatação Unix
         if: matrix.os == 'ubuntu-24.04'
         run: cargo fmt --all -- --check
