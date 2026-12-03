@@ -1,0 +1,23 @@
+[package]
+name = "prometheus-core"
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Public facade and test harness for the PROMETHEUS engine"
+
+[dependencies]
+prometheus-error  = { workspace = true }
+prometheus-math   = { workspace = true }
+prometheus-alloc  = { workspace = true }
+prometheus-ecs    = { workspace = true }
+prometheus-bridge = { workspace = true }
+prometheus-gpu    = { workspace = true }
+prometheus-render-graph = { workspace = true }
+prometheus-window = { workspace = true }
+tracing           = { workspace = true }
+blake3            = { workspace = true }
+
+[lints]
+workspace = true

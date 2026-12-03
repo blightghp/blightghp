@@ -32,7 +32,7 @@ updates:
       prefix: "deps(rust)"
 
   - package-ecosystem: "cargo"
-    directory: "/engine"
+    directory: "/prometheus"
     schedule:
       interval: "weekly"
       day: "wednesday"

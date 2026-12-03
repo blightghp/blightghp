@@ -2,7 +2,7 @@
 
 Leia e siga `AGENTS.md` antes de propor ou alterar arquivos. O projeto possui
 dois workspaces Cargo independentes: a raiz é o BRAIN PRO científico/Web/Tauri;
-`engine/` é o PROMETHEUS nativo. Nunca valide apenas um deles quando a mudança
+`prometheus/` é o PROMETHEUS nativo. Nunca valide apenas um deles quando a mudança
 atravessar essa fronteira.
 
 Trate `docs/specifications/` e `docs/quality/VALIDATION.md` como contratos; use

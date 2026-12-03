@@ -1,0 +1,17 @@
+[package]
+name = "prometheus-window"
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Window and surface management for the PROMETHEUS engine"
+
+[dependencies]
+prometheus-error = { workspace = true }
+prometheus-gpu = { workspace = true }
+winit = { workspace = true }
+wgpu = { workspace = true }
+
+[lints]
+workspace = true
