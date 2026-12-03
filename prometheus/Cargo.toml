@@ -59,7 +59,7 @@ winit   = "0.30"
 pollster = "0.4"
 
 # --- External: Math & Memory Layout ---
-glam     = { version = "0.33", features = ["bytemuck", "serde"] }
+glam     = { version = "0.34", features = ["bytemuck", "serde"] }
 bytemuck = { version = "1", features = ["derive"] }
 half     = "2"
 libm     = "0.2"
