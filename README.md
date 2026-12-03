@@ -107,7 +107,7 @@ em <code>main</code>. Ele não inventa atividade anterior ao Git.</sub>
 <div align="center">
 
 <a href="https://blightghp.github.io/blightghp/">
-  <img src="assets/brain.gif?v=ca763b8dc1ae" width="760" alt="BRAIN PRO com superfície encefálica procedural e seis vistas interativas" />
+  <img src="assets/brain.gif?v=653f3edb20ed" width="760" alt="BRAIN PRO com superfície encefálica procedural e seis vistas interativas" />
 </a>
 
 <sub>▲ Captura versionada do <strong>BRAIN PRO</strong> Web/Fallback (R10-E): superfície procedural, material regional, luz reversível e seis vistas. O <a href="assets/brain-gif.json">manifesto</a> fixa a captura ao commit de origem, ao motor Rust/Wasm, à ABI v8 e a cinco hashes auditados. A imagem é ilustrativa, não clínica, e não documenta o renderizador nativo.</sub>
