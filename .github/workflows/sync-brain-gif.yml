@@ -11,12 +11,12 @@ on:
       - "package.json"
       - "package-lock.json"
       - "vite.config.ts"
-      - "scripts/gen_brain_gif.js"
-      - "scripts/brain_gif_manifest.js"
-      - "scripts/brain_gif_manifest.test.js"
-      - "scripts/stamp_brain_gif.js"
-      - "scripts/stamp_brain_gif.test.js"
-      - "scripts/verify_brain_gif.js"
+      - "scripts/profile/gen_brain_gif.js"
+      - "scripts/profile/brain_gif_manifest.js"
+      - "scripts/profile/brain_gif_manifest.test.js"
+      - "scripts/profile/stamp_brain_gif.js"
+      - "scripts/profile/stamp_brain_gif.test.js"
+      - "scripts/profile/verify_brain_gif.js"
   workflow_dispatch:
 
 permissions:
