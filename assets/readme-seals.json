@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdOn": "2026-08-12",
-  "scope": "README biography strip",
+  "scope": "README profile header and seal strip",
   "license": "All rights reserved by the repository owner",
   "assets": [
     {
@@ -12,7 +12,7 @@
       "origin": "original project illustration from the repository owner's brief",
       "reference": "none",
       "orientation": "upright square raster",
-      "displayTransform": "README width 124 px; no crop",
+      "displayTransform": "not displayed since 2026-12-03; kept as the raster source of the vector seal that replaced it",
       "semanticRole": "compact road-warning seal for Rustacean identity",
       "evidenceLevel": "profile decoration; no scientific meaning",
       "preprocess": "Lanczos downsample and PNG optimization with Pillow 12.2.0"
@@ -25,10 +25,50 @@
       "origin": "original project illustration from the repository owner's brief",
       "reference": "user-supplied protest poster used only as loose style reference",
       "orientation": "upright square raster",
-      "displayTransform": "README width 112 px; no crop",
+      "displayTransform": "not displayed since 2026-12-03; kept as the raster source of the vector seal that replaced it",
       "semanticRole": "compact Crypto-Anarchist position seal and footnote link",
       "evidenceLevel": "profile decoration; no scientific meaning",
       "preprocess": "none"
+    },
+    {
+      "file": "profile/header.svg",
+      "sha256": "6cfc673ab0b4d8d14041803618276a5a240dd27a62d2f2234f119cb5b20d20fd",
+      "bytes": 5220,
+      "pixels": "960x340 SVG viewBox (vector)",
+      "origin": "original vector illustration written by hand for the repository owner, derived from the owner's existing seal",
+      "reference": "none",
+      "orientation": "upright",
+      "displayTransform": "README width 100%; no crop",
+      "semanticRole": "terminal-style identity header: formalist linguist and software engineer",
+      "evidenceLevel": "profile decoration; no scientific meaning",
+      "preprocess": "none; animation is CSS only and disabled under prefers-reduced-motion"
+    },
+    {
+      "file": "profile/sigil-cat.svg",
+      "sha256": "9f3762d58fbc647ca7d0b1a6b29b766e337abb71cea1c0fce23bf24b940597c5",
+      "bytes": 4570,
+      "pixels": "220x260 SVG viewBox (vector)",
+      "origin": "original vector illustration written by hand for the repository owner, derived from the owner's existing seal",
+      "reference": "crypto-anarchist-badge.png",
+      "orientation": "upright",
+      "displayTransform": "README width 150 px; no crop",
+      "semanticRole": "vector Crypto-Anarchist seal (black cat, open padlock) and anti-fascist footnote link",
+      "evidenceLevel": "profile decoration; no scientific meaning",
+      "preprocess": "none; animation is CSS only and disabled under prefers-reduced-motion"
+    },
+    {
+      "file": "profile/sigil-rustacean.svg",
+      "sha256": "bafe5e3d27feaad8804c401ab700f14ddbfa02e9c7f2ff2c87adc8abd622ebe8",
+      "bytes": 4870,
+      "pixels": "220x220 SVG viewBox (vector)",
+      "origin": "original vector illustration written by hand for the repository owner, derived from the owner's existing seal",
+      "reference": "rustacean-warning.png",
+      "orientation": "upright",
+      "displayTransform": "README width 160 px; no crop",
+      "semanticRole": "vector road-warning seal for Rustacean identity",
+      "evidenceLevel": "profile decoration; no scientific meaning",
+      "preprocess": "none; animation is CSS only and disabled under prefers-reduced-motion"
     }
-  ]
+  ],
+  "updatedOn": "2026-12-03"
 }

@@ -1,257 +1,198 @@
-# Arquitetura do Unrail Motor
+# Arquitetura do PROMETHEUS
 
-**Estado documental:** direção adotada com condicionantes, 21 de agosto de 2026
-**Baseline de entrada:** repositório `blightghp`, produto `0.9.0`, ABI/protocolo/snapshot `8`, R10-D concluído
-**Natureza:** documento de direção. Nada aqui está implementado. Toda linha marcada como estado atual descreve o BRAIN PRO, não o motor.
-**Pré-requisito de leitura:** [léxico e transparência](GLOSSARY.md)
+**Revisão:** 3 · 3 de dezembro de 2026 · reinício do programa
+**Estado:** normativa. Substitui as descrições anteriores do renderizador nativo.
+**Decisões:** [registro de decisões](DECISIONS.md) · **Tecnologia reservada:**
+[política](RESERVED_TECHNOLOGY.md) · **Roteiro:** [roadmap canônico](../../planning/ROADMAP.md)
 
-O Unrail Motor é a direção para um motor de simulação em tempo real escrito
-predominantemente em Rust, com fronteiras próprias e dependências auditáveis. Ele nasce dentro
-deste repositório como **segunda pilha de execução**, ao lado da pilha web já
-promovida, e tem como primeiro produto um simulador anatômico realista
-(`neuro_sim`).
+> *Based on an in-development technology. All rights reserved.* — [licença](../../../prometheus/LICENSE)
 
-## 1 · Princípios normativos
+PROMETHEUS é um renderizador nativo pequeno, leve e econômico, em Rust e `wgpu`,
+que apresenta estados publicados por uma simulação determinística. O primeiro consumidor é o BRAIN
+PRO. O motor não contém ciência, não decide ciência e não transforma realismo
+visual em evidência.
+
+## 1 · O que mudou no reinício
+
+| Antes (agosto de 2026) | Agora (PX-0…PX-6) |
+| :-- | :-- |
+| três documentos de arquitetura contraditórios | uma arquitetura, um roadmap, um registro de decisões |
+| `engine/` com oito crates em diretório plano | `prometheus/crates/<camada>/<crate>`: a posição física declara a camada |
+| camadas descritas em prosa, `window` (L1) dependendo de `gpu` (L2) | camadas verificadas por `npm run verify:prometheus` (PX-L01…L08) |
+| `RenderExtractable` sem consumidor | contrato `prometheus-bridge` com porta somente leitura e admissão fail-closed |
+| fases nomeadas pelo efeito prometido | fases definidas por prova observável |
+| vocabulário do produto dentro do motor (título “BRAIN PRO” na janela) | motor agnóstico; produto vive em `apps/` |
+
+## 2 · Princípios normativos
 
 | ID | Requisito |
 | :-- | :-- |
-| UM-001 | Autoria própria é o padrão quando houver valor comprovado. Toda dependência externa é empréstimo ou infraestrutura permanente com ID, licença, versão e revisão na [política de dependências](DEPENDENCY_POLICY.md); fachada própria é obrigatória quando tipos/comportamento cruzam API pública ou fronteira substituível. |
-| UM-002 | Um crate representa uma fronteira coesa e verificável. Ele só é extraído quando isola `unsafe`, compilação/feature, ownership, risco ou reúso comprovado; a gramática do nome não decide arquitetura. |
-| UM-003 | Um crate pode depender de anel menor e de crates do mesmo anel sob DAG; nunca depende de anel maior. Ciclos e violações falham por checker próprio que consome `cargo metadata`; Cargo sozinho não conhece anéis. |
-| UM-004 | Todo laço de simulação do motor declara passo, RNG, ordem de redução, plataforma e envelope de determinismo. Paralelismo não pode alterar resultados dentro do domínio promovido. |
-| UM-005 | Todo artefato derivado carrega fingerprint reproduzível e versão de algoritmo. Fingerprint de regressão, como FNV-1a, nunca substitui digest ou assinatura de segurança. |
-| UM-006 | O motor **nunca** possui ciência neurobiológica do BRAIN PRO. Equação, unidade, estado neural e hash biológico continuam exclusivos de `brain-engine`, conforme [ARC-001](../ARCHITECTURE.md). Física genérica de matéria pode pertencer a `um_*`, com contrato/determinismo próprios e sem alegação biológica. |
-| UM-007 | `unsafe` é orçamento, não estilo. Só existe nas fronteiras listadas em §7, com comentário `SAFETY`, teste sob Miri quando aplicável e inventário de locais/linhas; contar blocos isoladamente não basta. |
-| UM-008 | Nenhum crate do motor conhece o produto. `um_*` não sabe o que é um córtex; `neuro_*` não sabe o que é um descritor de pipeline. |
-| UM-009 | Toda API pública do motor é `#[non_exhaustive]` onde a evolução é esperada, e versionada por hash de contrato quando cruza processo. |
-| UM-010 | Nenhum objeto renderizável existe sem classe de proveniência declarada (`STATE`, `TOPOLOGY`, `DECORATION`), herdando [GFX-002](../GRAPHICS_SPEC.md). |
-| UM-011 | Toda GPU é tratada como não confiável para valor científico: resultado de shader nunca retorna para o estado da simulação sem referência em CPU e teste de paridade. |
-| UM-012 | O motor é local-first e offline-capable. Rede, telemetria e serviço remoto são opcionais e entram por requisito aprovado, conforme [ARC-007](../ARCHITECTURE.md). |
-| UM-013 | Toda superfície pública nova entra com teste, orçamento e rollback no mesmo corte. Corte sem prova não é promovido. |
-| UM-014 | Acessibilidade é requisito do motor, não do produto: teclado, foco, contraste, movimento reduzido e equivalente textual são serviços de `um_ui`. |
-| UM-020 | Todo pass, shader e asset entra com teto medido de draws, triângulos, bytes e milissegundos, no modelo já usado em [PERF-011](../GRAPHICS_SPEC.md). |
+| PX-001 | **Isolamento científico.** Nenhum crate do motor escreve na fonte de simulação. Estado entra apenas por [`ExtractionPort`](#5--contrato-de-ponte) (`&self`). Herda GFX-001. |
+| PX-002 | **Proveniência obrigatória.** Todo objeto apresentado declara `STATE`, `TOPOLOGY` ou `DECORATION`; só `STATE` carrega valor publicado. Herda GFX-002. |
+| PX-003 | **Camada é posição.** Um crate em `crates/<camada>/` depende apenas de camadas menores ou da mesma camada. Ciclos são impossíveis pelo Cargo; subidas são recusadas pelo verificador. |
+| PX-004 | **Motor agnóstico.** Crates de motor não contêm vocabulário de produto ou anatomia (PX-L08). Produto vive em `apps/` e, a partir de PX-3, na camada `product` criada por decisão própria. |
+| PX-005 | **Uma fachada.** Consumidores externos importam `prometheus-core`. Nenhum tipo emprestado atravessa a fachada sem decisão registrada (dívida aberta: PX-0.3). |
+| PX-006 | **Sem `unsafe`.** O workspace proíbe `unsafe`; uma exceção exigiria decisão, comentário `SAFETY`, Miri quando aplicável e inventário versionado. |
+| PX-007 | **Determinismo nomeado.** Cada laço declara seu domínio de determinismo (§7) e a prova que o sustenta. |
+| PX-008 | **GPU não é autoridade.** Resultado de shader nunca retorna para a simulação. |
+| PX-009 | **Orçamento junto do efeito.** Todo passe entra com teto de draws, triângulos, bytes e milissegundos, medido no mesmo corte. Herda PERF-011. |
+| PX-010 | **Tecnologia reservada fica fora.** Este repositório publica interfaces e implementações de referência; material reservado nunca é publicado ([política](RESERVED_TECHNOLOGY.md)). Dependência `git` ou `path` para fora do repositório é recusada (PX-L05). |
+| PX-011 | **Local-first.** Sem rede, telemetria ou serviço remoto implícitos. Herda ARC-007. |
+| PX-012 | **Sem alegação clínica.** Nenhum artefato é dispositivo médico, treinamento validado ou reprodução de paciente. Herda AST-001. |
 
-## 2 · Relação com o BRAIN PRO
-
-O programa não substitui nada que já está promovido. Ele acrescenta um alvo.
-
-```mermaid
-flowchart TB
-    subgraph SCIENCE["Fonte científica · imutável"]
-      ENGINE["brain-engine (Rust puro, libm)"]
-    end
-    subgraph WEB["Pilha web promovida · permanece"]
-      WASM["brain-wasm"] --> WORKER["Web Worker"] --> TS["TypeScript + Three.js"]
-    end
-    subgraph NATIVE["Pilha nativa · Unrail Motor (nova)"]
-      UM["um_* (Anéis 0 a 6)"] --> NEURO["neuro_render + neuro_sim"]
-    end
-    ENGINE --> WASM
-    ENGINE --> NEURO
-    TS -. "mesma ciência, apresentações distintas" .- NEURO
-```
-
-| Fronteira | Regra |
-| :-- | :-- |
-| `brain-engine` | permanece intocado. O motor **consome** o crate; não o modifica, não o encapsula, não o reimplementa. |
-| pilha web | continua sendo a baseline pública ([ARC-005](../ARCHITECTURE.md)). O Unrail Motor não é justificativa para depreciá-la. |
-| cinco hashes científicos | invariantes. Nenhum corte do motor pode alterá-los; o gate de invariância existente vale para os dois alvos. |
-| ABI v8/Worker | intocada. A pilha nativa **não** usa a ABI Wasm: ela linka `brain-engine` diretamente e só fecha a lacuna do runner nativo quando uma fixture completa provar configuração, entradas e cinco hashes conforme o [ENGINE_SPEC](../ENGINE_SPEC.md). |
-| catálogo anatômico e topologia vascular | migram por **espelhos versionados**, não por reescrita: catálogo pertence a `neuro_anatomy`; topologia vascular pertence a `neuro_vascular`. |
-| proveniência, orçamento e acessibilidade | herdados como requisitos do motor, não reinventados. |
-
-**Ganho verificável ao final de UM0:** um runner que linka `brain-engine`
-nativamente pode fechar a contradição C-09 registrada em
-[ARCHITECTURE](../ARCHITECTURE.md) — “Tauri roda núcleo nativo × host atual só
-informa schema”. Criar um workspace ou uma janela não basta: o fechamento exige
-`SimulationConfig`, entradas, preset e comparação dos cinco hashes.
-
-## 3 · Anéis
-
-O mapa-alvo é organizado em **sete anéis**, numerados de 0 a 6. A regra UM-003
-é mecânica: o anel `N` depende apenas de anéis `< N` e de um DAG dentro do
-próprio anel. As setas abaixo mostram ordem de habilitação, não direção de
-dependência.
-
-```mermaid
-flowchart LR
-    A0["Anel 0 · Fundação"] --> A1["Anel 1 · Dados e Assets"]
-    A1 --> A2["Anel 2 · Renderização"]
-    A1 --> A3["Anel 3 · Simulação"]
-    A2 --> A4["Anel 4 · Mundo e Framework"]
-    A3 --> A4
-    A4 --> A5["Anel 5 · Escala e Autonomia"]
-    A4 --> A6["Anel 6 · Ferramentas"]
-    A6 --> P["Produto · neuro_*"]
-    A5 --> P
-```
-
-| Anel | Pergunta que responde | Crates típicos |
-| :-- | :-- | :-- |
-| 0 · Fundação | como representar, medir, alocar, paralelizar e falhar | `um_core`, `um_math`, `um_alloc`, `um_thread`, `um_platform`, `um_log` |
-| 1 · Dados e Assets | como um byte em disco vira um objeto confiável | `um_serialize`, `um_asset`, `um_mesh`, `um_image`, `um_geometry` |
-| 2 · Renderização | como transformar estado em pixel com orçamento | `um_rhi`, `um_shader`, `um_rg`, `um_render`, `um_material`, `um_post` |
-| 3 · Simulação | como fazer matéria se mover de forma determinística | `um_physics`, `um_softbody`, `um_fluid`, `um_anim` |
-| 4 · Mundo e Framework | como compor entidades, cenas e procedimentos | `um_ecs`, `um_scene`, `um_gameplay`, `um_ability`, `um_script` |
-| 5 · Escala e Autonomia | como sair do empréstimo e crescer sem quebrar | `um_rhi_vk`, `um_geo_virt`, `um_gi`, `um_net`, `um_plugin` |
-| 6 · Ferramentas | como autorar, medir e provar | `um_editor_core`, `um_insights`, `um_test`, `um_build` |
-
-O catálogo completo é um mapa superior de capacidades. Seus nomes de crate e
-fronteiras continuam provisórios até um corte comprovar a extração; não serão
-criados diretórios vazios para materializá-lo. Consulte o
-[catálogo de capacidades](CAPABILITY_CATALOG.md).
-
-## 4 · Layout do repositório
-
-O motor entra em **workspace separado**, para que os gates atuais não fiquem
-mais lentos nem passem a depender de compilação gráfica.
+## 3 · Camadas
 
 ```text
-blightghp/
-├── Cargo.toml              workspace científico/web (inalterado; ganha exclude = ["engine"])
-├── crates/                 brain-engine, brain-wasm (inalterados)
-├── src/, src-tauri/        pilha web e desktop (inalterados)
-└── engine/                 NOVO workspace do Unrail Motor
-    ├── Cargo.toml          [workspace] próprio, lints próprios, perfis próprios
-    ├── crates/             foundation/, data/, render/, simulation/, framework/, autonomy/, tools/
-    ├── products/neuro/
-    │   ├── crates/         neuro_render, neuro_anatomy, neuro_vascular...
-    │   └── apps/neuro_sim/ binário do simulador
-    ├── fixtures/           contracts/, golden/, replays/, synthetic/
-    └── xtask/              automação do workspace
+prometheus/
+├── Cargo.toml                 workspace próprio · lints próprios · lock próprio
+├── rust-toolchain.toml        Rust 1.97.1 fixado
+├── shaders/                   WGSL do motor (sem vocabulário de produto)
+├── crates/
+│   ├── foundation/    L0      prometheus-error · prometheus-math · prometheus-alloc
+│   ├── substrate/     L1      prometheus-ecs · prometheus-bridge
+│   ├── gpu/           L2      prometheus-render-graph · prometheus-gpu
+│   ├── presentation/  L3      prometheus-window  (cena, material e passes a partir de PX-2)
+│   └── facade/        L4      prometheus-core
+└── apps/              L5      binários; únicos autorizados a ligar `brain-engine` (a partir de PX-1)
 ```
 
-Motivos da separação:
+| Camada | Pergunta que responde | Pode depender de |
+| :-- | :-- | :-- |
+| L0 `foundation` | como falhar, medir espaço e alocar sem surpresa | crates externos auditados |
+| L1 `substrate` | como os dados existem e como a ciência chega ao motor | L0 |
+| L2 `gpu` | como um quadro é planejado e executado na GPU | L0–L1 |
+| L3 `presentation` | como o quadro chega a uma janela e a uma pessoa | L0–L2 |
+| L4 `facade` | qual é a única API pública versionada | L0–L3 |
+| L5 `apps` | qual produto, ciência e host compõem um executável | tudo, inclusive `brain-engine` |
 
-1. `cargo test --workspace` do repositório atual continua rodando em segundos e
-   sem GPU;
-2. o motor pode adotar `unsafe` controlado sem afrouxar
-   `unsafe_code = "forbid"` do workspace científico (ver §7);
-3. o motor pode fixar perfis, features e `resolver` próprios;
-4. rollback do programa inteiro remove apenas o diretório explicitamente
-   validado `engine/`, seu workflow e o `exclude` correspondente.
+### 3.1 · Regras mecânicas (`scripts/verify_prometheus_layers.js`)
 
-Custos aceitos: dois `Cargo.lock`, dois jobs de CI e duplicação de metadados de
-workspace. Antes do primeiro build, `UM0-ENTRY` fixa uma release Rust exata para
-o workspace novo; o canal móvel `stable` atual não sustenta promessa de ABI ou
-reprodução binária.
-
-## 5 · Fronteiras internas do motor
-
-| Fronteira | Regra executável |
+| Regra | Recusa |
 | :-- | :-- |
-| motor × produto | `um_*` não contém nenhuma string de domínio anatômico. Um `grep` por termos do domínio nos crates do motor é gate de CI. |
-| CPU × GPU | dados vão para a GPU por buffers explicitamente versionados. Nenhum valor da GPU volta para lógica sem caminho de referência em CPU (UM-011). |
-| simulação × apresentação | a simulação avança em passo fixo; a apresentação interpola. Um quadro perdido nunca altera o número de passos executados. |
-| render graph × renderer | `um_rg` não sabe o que é um material; `um_render` não aloca recurso transitório à mão. |
-| janela × entrada | `um_platform` publica eventos brutos com carimbo de tempo; interpretação de gesto pertence a `um_ui`. |
-| asset cru × asset cozido | o cru nunca é lido em runtime de produção; o cozido nunca é editado. Ambos referenciam a mesma identidade de conteúdo. Shaders ficam junto do crate proprietário. |
+| PX-L01 | membro fora de `crates/<camada>/<crate>` ou `apps/<crate>` |
+| PX-L02 | diretório com nome diferente do pacote |
+| PX-L03 | dependência (normal, dev ou build) para camada maior |
+| PX-L04 | `brain-engine` fora de `apps/` |
+| PX-L05 | dependência `git` ou `path` que sai do repositório — em membros, `[workspace.dependencies]`, `[patch]`, `[replace]` ou `.cargo/config` |
+| PX-L06 | crate sem `[lints] workspace = true`, salvo dívida listada (fecha em PX-0.2) |
+| PX-L07 | crate que não proíbe `unsafe` |
+| PX-L08 | vocabulário de produto/anatomia em crate de motor ou shader |
 
-## 6 · Determinismo
+O verificador roda em `npm run check` e no job PROMETHEUS do CI, nas duas
+plataformas. Seu próprio teste (`scripts/verify_prometheus_layers.test.js`)
+prova cada recusa com um workspace sintético.
 
-O motor separa três domínios de determinismo, e nomeia cada um:
-
-| Domínio | Garantia | Como se prova |
-| :-- | :-- | :-- |
-| **científico** | bit a bit somente no runtime, plataforma e fixture promovidos; paridade entre plataformas é afirmada apenas onde existe matriz explícita | replay + cinco hashes + ambiente registrado; hoje a prova cross-platform explícita é limitada por domínio |
-| **de simulação do motor** (física, tecido, fluido) | meta bit a bit somente no target, flags, CPU features e fixture promovidos; fora deles, envelope/tolerância declarado | replay com semente, log de entradas, ambiente completo e hash de estado por passo |
-| **de apresentação** | reprodutível por construção, não bit a bit no pixel | hash de geometria/atributo assado + comparação perceptual com envelope por backend, como já ocorre no gate gráfico atual |
-
-Regras que sustentam o segundo domínio:
-
-- reduções paralelas usam partição fixa e fusão por ID crescente, nunca ordem de
-  conclusão de thread;
-- `f32`/`f64` seguem política declarada por subsistema; nenhuma operação usa
-  `fast-math` implícito;
-- target triple, `target-cpu`, SIMD, FMA, denormals e flags do compilador fazem
-  parte do envelope; mudança em qualquer um reabre a matriz;
-- toda função transcendental crítica passa por `um_math`, que fixa a
-  implementação (o mesmo motivo pelo qual `brain-engine` depende de `libm`);
-- tempo de parede nunca entra em equação: entra apenas em quantos passos pedir.
-
-## 7 · Orçamento de `unsafe`
-
-O workspace científico mantém `unsafe_code = "forbid"`. O workspace do motor
-também começa proibindo `unsafe` por padrão; somente pacotes allowlisted podem
-relaxar o lint para FFI, sistema operacional ou layout de bytes. Backend
-emprestado não justifica `unsafe` no código próprio.
-
-| Crate | `unsafe` permitido | Justificativa | Contenção |
-| :-- | :-- | :-- | :-- |
-| `um_bytes` | sim | reinterpretar estruturas POD como bytes para a GPU | trait `Pod` derivada com verificação de layout; testes de tamanho/alinhamento por tipo |
-| `um_alloc` | sim | implementar `GlobalAlloc` e arenas | invariantes documentadas, testes sob Miri |
-| `um_platform_*` | sim | chamadas de sistema por plataforma | uma função `unsafe` por chamada, todas encapsuladas em API segura |
-| `um_rhi_vk`, `um_rhi_dx12`, `um_rhi_mtl` | sim | APIs gráficas nativas | camada de validação ligada em debug; nenhum `unsafe` fora do backend |
-| `um_abi` | sim | vtables `extern "C"` para módulos externos | handshake de versão e teste de compatibilidade |
-| **todos os demais** | **não** | — | `#![forbid(unsafe_code)]` no topo do crate, verificado por lint de workspace |
-
-Gate `UQ-030`: locais, linhas, símbolos e justificativas `SAFETY` formam um
-artefato versionado. Crescimento sem justificativa e teste proporcional falha o
-build; um único bloco grande não reduz o risco declarado.
-
-## 8 · Módulos externos e ABI
-
-Rust não tem ABI estável. O motor trata isso com honestidade em vez de fingir:
-
-| Modo | Como funciona | Quando usar |
-| :-- | :-- | :-- |
-| **estático** (padrão) | módulos são crates compilados junto ao binário | sempre, salvo exceção |
-| **dinâmico controlado** | biblioteca dinâmica com toolchain/target/features fixos e fronteira `extern "C"`; `repr(C)`, tamanhos, alinhamento, ownership, allocator, panic boundary, símbolos e handshake são versionados | recarga a quente no editor, somente após gate específico |
-| **processo separado** | módulo roda em outro processo, comunicação por canal serializado (`um_serialize`) | ferramenta de terceiros, código não confiável |
-
-Não existe modo “plugin binário compatível para sempre”. Essa promessa não é
-sustentável por um mantenedor e não será feita.
-
-## 9 · Pipeline gráfico alvo
+## 4 · Fluxo de dados
 
 ```mermaid
 flowchart LR
-    SCENE["cena · um_scene"] --> CULL["culling · frustum + HZB"]
-    CULL --> PRE["depth prepass com clipagem"]
-    PRE --> GB["geometria · matéria"]
-    GB --> AO["oclusão de tela"]
-    AO --> LIT["iluminação direta + área + IBL"]
-    LIT --> SSS["difusão subsuperficial"]
-    SSS --> TRANS["transparência ponderada · camadas"]
-    TRANS --> REFL["reflexo de espaço de tela"]
-    REFL --> VOL["volumétrico · névoa cirúrgica"]
-    VOL --> COMP["composição"]
-    COMP --> TONE["exposição + mapeamento tonal"]
-    TONE --> UI["interface, sonda e rótulos"]
+    subgraph SCI["ciência · workspace raiz (intocado)"]
+      BE["brain-engine<br/>passo fixo · cinco hashes"]
+    end
+    subgraph APP["prometheus/apps (PX-1+)"]
+      AD["adaptador<br/>impl ExtractionPort"]
+    end
+    subgraph ENG["prometheus/crates"]
+      BR["L1 bridge<br/>FrameSequencer"]
+      RG["L2 render-graph<br/>plano determinístico"]
+      GPU["L2 gpu<br/>executor wgpu 30"]
+      WIN["L3 presentation<br/>janela · quadro"]
+    end
+    BE -- "&self · snapshot" --> AD --> BR --> RG --> GPU --> WIN
+    WIN -. "nunca retorna" .-x BE
 ```
 
-Cada caixa é um pass declarado em `um_rg`, com teto próprio e fallback. A ordem
-acima é a meta do Anel 2 completo; o [plano UM0](../../planning/PLAN_UNRAIL_UM0.md)
-entrega apenas `depth prepass → matéria → iluminação → composição → mapeamento
-tonal`.
+A apresentação interpola; a simulação avança em passo fixo. Um quadro perdido
+nunca altera o número de passos executados. Tempo de parede decide apenas quantos
+passos pedir.
 
-## 10 · Decisões arquiteturais do programa
+## 5 · Contrato de ponte
 
-| ID | Decisão | Estado | Reversão exige |
-| :-- | :-- | :-- | :-- |
-| UARC-001 | O motor vive em workspace separado (`engine/`), com lints e perfis próprios | direção aceita; bloqueada até UM0-ENTRY | evidência de que a duplicação custa mais que o isolamento |
-| UARC-002 | `brain-engine` é dependência do produto nativo e nunca é modificado pelo motor | aceita | mudança deliberada da arquitetura científica |
-| UARC-003 | Dependência externa selecionada entra no registro; fachada é obrigatória em API pública ou fronteira substituível, não para todo tooling interno | aceita | uma API padrão precisar atravessar a fronteira com justificativa explícita |
-| UARC-004 | A IHR (`um_rhi`) busca uma fachada e backends substituíveis; o primeiro backend pode ser emprestado | hipótese de UM0-A1 | spike mostrar que a abstração perde segurança ou desempenho |
-| UARC-005 | Reflexão pode usar macro procedural própria, sem objeto raiz universal ou coletor de lixo | hipótese de horizonte | protótipo do editor e modelo de ownership |
-| UARC-006 | O grafo visual pode compilar para o bytecode do roteiro textual | hipótese de horizonte | protótipo de autoria e depuração |
-| UARC-007 | `unsafe` é orçado por local/linha/símbolo e auditado por artefato versionado | aceita | nenhum gatilho previsto |
-| UARC-008 | O alvo web permanece na pilha Three.js até existir alternativa com paridade e fallback provados | aceita, herda ARC-005 | paridade visual e de custo medida |
-| UARC-009 | O simulador nunca afirma validade clínica; proveniência e limitações são requisito transversal | aceita | nenhum gatilho previsto |
-| UARC-010 | Determinismo tem três domínios nomeados e provas limitadas ao ambiente declarado | aceita | matriz adicional ampliar honestamente o domínio |
+`prometheus-bridge` (L1, sem dependências) é a única fronteira entre fonte e
+motor. Ele é agnóstico: os nomes dos domínios de digest pertencem ao adaptador.
 
-## 11 · O que esta arquitetura não resolve
+| ID | Invariante | Imposição |
+| :-- | :-- | :-- |
+| BR-001 | a apresentação nunca escreve na fonte | `ExtractionPort::extract(&self)` |
+| BR-002 | nenhum quadro sem digest de integridade | `FrameHeader::new` recusa conjunto vazio |
+| BR-003 | o tempo lógico só avança | `FrameSequencer::admit` exige tick estritamente crescente e tempo não decrescente |
+| BR-004 | os domínios de digest são estáveis na sessão | rótulos e ordem comparados quadro a quadro |
+| BR-005 | rejeição atômica | admissão recusada não altera o estado admitido; contador de recusas sobe |
+| BR-006 | proveniência tipada | `Provenance::{State, Topology, Decoration}`; só `State` carrega valor publicado |
 
-- **Tempo.** Um motor deste porte é trabalho de anos para um mantenedor. A
-  mitigação está no roadmap: cada corte entrega valor observável e nenhuma
-  capacidade vira crate antes de provar uma fronteira isolável.
-- **Paridade.** Nada aqui promete alcançar MERIDIANO. A meta é um motor de
-  simulação realista com determinismo e proveniência de primeira classe.
-- **Assets.** O motor não cria conteúdo anatômico. A ingestão de malhas reais
-  continua bloqueada pelo pipeline de proveniência descrito no plano 0.10.
-- **Validação clínica.** Fora de escopo, permanentemente, conforme SIG-012.
+Rótulos seguem a gramática `[a-z][a-z0-9_]*` (até 32 bytes), validada em tempo
+de compilação quando usada em contexto `const`. O *fingerprint* do cabeçalho é
+FNV-1a 64 sobre enquadramento canônico com prefixo de comprimento: serve para
+regressão, nunca como digest de segurança.
 
-Documentos irmãos: [catálogo de capacidades](CAPABILITY_CATALOG.md) ·
-[política de dependências](DEPENDENCY_POLICY.md) ·
-[plano UM0](../../planning/PLAN_UNRAIL_UM0.md) ·
-[horizontes não agendados](../../planning/backlog/UNRAIL_HORIZONS.md).
+O adaptador de PX-1 publicará os cinco domínios do BRAIN PRO
+(`state`, `corticothalamic`, `cell_patch`, `chemical`, `cell_spike_events`). O
+`RenderExtractable` existente em `brain-engine` permanece como está; sua
+substituição ou remoção é decisão do workspace científico, não do motor.
+
+## 6 · Portas e implementações de referência
+
+O código deste repositório é legível por qualquer pessoa; parte do que o motor
+pode vir a usar não é. A arquitetura separa as duas coisas por **portas**
+([PADR-003](DECISIONS.md)):
+
+1. cada capacidade avançada nasce como *trait* pública em PROMETHEUS, com
+   contrato, unidades, orçamento e fixture pública;
+2. a primeira implementação é **de referência**: simples, auditável, pública e
+   suficiente para o produto funcionar;
+3. uma implementação reservada, mantida fora deste repositório, só substitui a
+   referência num build próprio e depois de provar paridade sobre a mesma
+   fixture pública;
+4. a referência nunca é apagada: ela é o oráculo e o rollback.
+
+Assim, o produto público nunca depende de código que não é publicado, e
+nenhuma prova pública depende de medição reservada.
+
+## 7 · Determinismo
+
+| Domínio | Garantia | Prova |
+| :-- | :-- | :-- |
+| científico | bit a bit no runtime, plataforma e fixture promovidos | replay + cinco hashes + ambiente registrado (`brain-engine`) |
+| de ponte | sequência admitida idêntica para a mesma fonte e o mesmo roteiro | fingerprints por quadro comparados entre execuções (PX-1) |
+| de apresentação | reprodutível por construção, não bit a bit no pixel | hash de geometria/atributos assados + comparação perceptual com envelope por backend |
+
+Reduções paralelas usam partição fixa e fusão por ID crescente; nenhuma operação
+usa `fast-math` implícito; target, `target-cpu`, SIMD, FMA e flags fazem parte do
+envelope.
+
+## 8 · Pipeline de quadro alvo
+
+```mermaid
+flowchart LR
+    S["snapshot admitido"] --> C["culling"] --> D["depth prepass"] --> M["matéria"]
+    M --> L["luz direta + ambiente"] --> T["tecido: umidade · translucidez"]
+    T --> X["corte com tampa · camadas"] --> P["composição"] --> K["tone mapping"] --> U["selo · rótulos"]
+```
+
+PX-2 entrega `depth prepass → matéria → luz → composição → tone mapping`. Cada
+caixa é um passe declarado em `prometheus-render-graph`, com teto e fallback.
+
+## 9 · Disciplina de evidência
+
+Práticas de evidência que valem para todo corte:
+
+| Prática | Regra em PROMETHEUS |
+| :-- | :-- |
+| estados de gate | `A EXECUTAR`, `PASSOU`, `FALHOU`, `BLOQUEADO`; sempre com objeto, ambiente e evidência; um teste verde numa folha não promove o crate |
+| tríade de recurso GPU | barreira ordena, fence certifica conclusão, oráculo CPU valida dados; nenhuma substitui outra |
+| ledger zerado | contadores próprios em zero não provam ausência de memória opaca do driver; indisponível permanece indisponível |
+| recusa antes do recurso | admissão recusa entrada inválida antes de reservar slot ou memória |
+| medição pré-registrada | protocolo, corpus, aquecimento e estimadores fixados antes de medir; quadros correlacionados usam reamostragem por blocos |
+| tolerância honesta | nenhum epsilon escolhido para esconder divergência; resultado desfavorável permanece falha |
+
+## 10 · O que esta arquitetura não resolve
+
+- **Tempo:** um mantenedor; cada fase precisa entregar valor observável.
+- **Assets anatômicos:** o motor não cria conteúdo; ingestão real segue o
+  pipeline de proveniência do [plano 0.10](../../planning/PLAN_0.10_ASSET_REALISM.md).
+- **Validação clínica:** fora de escopo, permanentemente.
+- **Paridade com motores comerciais:** não é objetivo nem promessa.
+
+Documentos irmãos: [visão geral](README.md) · [decisões](DECISIONS.md) ·
+[tecnologia reservada](RESERVED_TECHNOLOGY.md) · [dependências](DEPENDENCY_POLICY.md) ·
+[léxico](GLOSSARY.md) · [plano de execução](../../planning/PLAN_PROMETHEUS.md).

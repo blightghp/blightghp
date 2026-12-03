@@ -11,7 +11,7 @@ especificações afetadas e `docs/quality/VALIDATION.md`.
 - Verifique determinismo, atomicidade, compatibilidade de ABI/Worker, cotas,
   invariância dos hashes e separação entre estado científico e apresentação.
 - Diferencie o workspace científico da raiz do renderizador PROMETHEUS em
-  `engine/`; não aceite um gate de um como prova do outro.
+  `prometheus/`; não aceite um gate de um como prova do outro.
 - Rejeite inferência clínica ou anatômica que exceda a proveniência declarada.
 - Execute apenas comandos não destrutivos. Não modifique arquivos, não regenere
   artefatos e não faça commits.

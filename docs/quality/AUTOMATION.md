@@ -13,7 +13,7 @@ agentes para que uma automação não seja tratada como prova de outra.
 | `security.yml` | mudanças de lock/config, semanal, manual | `contents: read` | `npm audit` completo e RustSec nos dois lockfiles |
 | `sync-brain-gif.yml` | mudanças Web/Wasm selecionadas, manual | escrita apenas no job | recompilar, capturar, verificar e abrir/atualizar PR de GIF/manifesto/bindings |
 | `update-graph.yml` | diário, manual | escrita apenas no job | consultar GitHub GraphQL e abrir/atualizar PR de SVG autocontido |
-| Dependabot | agenda semanal escalonada | pull requests | npm, Cargo raiz, Cargo `engine/` e GitHub Actions |
+| Dependabot | agenda semanal escalonada | pull requests | npm, Cargo raiz, Cargo `prometheus/` e GitHub Actions |
 
 Os dois geradores compartilham `profile-writers-main` com
 `cancel-in-progress: false`. O checkout não persiste credenciais; `GH_TOKEN` só
@@ -49,7 +49,7 @@ As agendas são separadas para reduzir concorrência e facilitar diagnóstico:
 
 - segunda: npm;
 - terça: Cargo da raiz;
-- quarta: Cargo de `engine/`;
+- quarta: Cargo de `prometheus/`;
 - quinta: GitHub Actions e a auditoria semanal.
 
 Minor e patch são agrupados por ecossistema; major permanece isolado para revisão

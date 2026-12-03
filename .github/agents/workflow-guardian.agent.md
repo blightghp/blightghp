@@ -14,7 +14,7 @@ Você é o guardião de automação do BRAIN PRO. Leia `AGENTS.md` e
   timeouts, concorrência e credenciais efêmeras.
 - Preserve a serialização dos bots de escrita e nunca exponha token a instalação,
   build, teste, captura ou conteúdo de pull request.
-- Trate raiz e `engine/` como ecossistemas de dependências distintos.
+- Trate raiz e `prometheus/` como ecossistemas de dependências distintos.
 - Valide com `npm run verify:automation`, testes dos scripts alterados e uma
   checagem de sintaxe dos workflows. Não faça push nem altere settings remotos
   sem pedido explícito.

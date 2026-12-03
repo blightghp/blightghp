@@ -647,9 +647,9 @@ cargo fmt --all -- --check
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo check -p brain-wasm --target wasm32-unknown-unknown
-cargo fmt --manifest-path engine/Cargo.toml --all -- --check
-cargo test --manifest-path engine/Cargo.toml --workspace --all-targets
-cargo clippy --manifest-path engine/Cargo.toml --workspace --all-targets -- -D warnings
+cargo fmt --manifest-path prometheus/Cargo.toml --all -- --check
+cargo test --manifest-path prometheus/Cargo.toml --workspace --all-targets
+cargo clippy --manifest-path prometheus/Cargo.toml --workspace --all-targets -- -D warnings
 npm run typecheck
 npm run verify:automation
 npx vitest run

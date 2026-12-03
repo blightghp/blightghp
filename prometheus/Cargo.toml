@@ -1,0 +1,109 @@
+# PROMETHEUS · workspace nativo
+#
+# A posição física de cada crate declara sua camada. A regra é mecânica e
+# verificada por `npm run verify:prometheus`: um crate depende apenas de
+# camadas menores ou de crates da mesma camada (DAG garantido pelo Cargo).
+#
+#   L0 foundation    erro, matemática, memória
+#   L1 substrate     dados (ECS) e contrato de ponte científica
+#   L2 gpu           planejamento de quadro e execução wgpu
+#   L3 presentation  janela, laço de quadro e, futuramente, cena/material
+#   L4 facade        única API pública versionada
+#   apps/            binários; os únicos autorizados a ligar `brain-engine`
+[workspace]
+members = [
+    "crates/foundation/prometheus-error",
+    "crates/foundation/prometheus-math",
+    "crates/foundation/prometheus-alloc",
+    "crates/substrate/prometheus-ecs",
+    "crates/substrate/prometheus-bridge",
+    "crates/gpu/prometheus-render-graph",
+    "crates/gpu/prometheus-gpu",
+    "crates/presentation/prometheus-window",
+    "crates/facade/prometheus-core",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97.1"
+license = "LicenseRef-PROMETHEUS-Reserved"
+publish = false
+repository = "https://github.com/blightghp/blightghp"
+
+[workspace.dependencies]
+# --- L0 · foundation ---
+prometheus-error = { path = "crates/foundation/prometheus-error" }
+prometheus-math  = { path = "crates/foundation/prometheus-math" }
+prometheus-alloc = { path = "crates/foundation/prometheus-alloc" }
+
+# --- L1 · substrate ---
+prometheus-ecs    = { path = "crates/substrate/prometheus-ecs" }
+prometheus-bridge = { path = "crates/substrate/prometheus-bridge" }
+
+# --- L2 · gpu ---
+prometheus-render-graph = { path = "crates/gpu/prometheus-render-graph" }
+prometheus-gpu          = { path = "crates/gpu/prometheus-gpu" }
+
+# --- L3 · presentation ---
+prometheus-window = { path = "crates/presentation/prometheus-window" }
+
+# --- L4 · facade ---
+prometheus-core = { path = "crates/facade/prometheus-core" }
+
+# --- External: Graphics & Windowing ---
+wgpu    = { version = "30", default-features = false, features = ["wgsl", "dx12", "vulkan", "metal"] }
+naga    = { version = "30", features = ["wgsl-in"] }
+winit   = "0.30"
+pollster = "0.4"
+
+# --- External: Math & Memory Layout ---
+glam     = { version = "0.33", features = ["bytemuck", "serde"] }
+bytemuck = { version = "1", features = ["derive"] }
+half     = "2"
+libm     = "0.2"
+
+# --- External: Concurrency ---
+crossbeam-deque   = "0.8"
+crossbeam-channel = "0.5"
+crossbeam-utils   = "0.8"
+
+# --- External: Serialization & Diagnostics ---
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror  = "2"
+tracing    = "0.1"
+blake3     = "1"
+
+# --- External: Testing ---
+criterion = "0.8"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all      = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used      = "deny"
+expect_used      = "deny"
+panic            = "deny"
+unimplemented    = "deny"
+float_cmp        = "deny"
+mem_forget       = "deny"
+module_name_repetitions = "allow"
+doc_markdown            = "allow"
+missing_errors_doc      = "allow"
+missing_panics_doc      = "allow"
+must_use_candidate      = "allow"
+
+[profile.release]
+opt-level    = 3
+lto          = "fat"
+codegen-units = 1
+panic        = "unwind"
+strip        = "debuginfo"
+debug        = 1
+
+[profile.dev.package."*"]
+opt-level = 3

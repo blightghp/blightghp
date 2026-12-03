@@ -1,0 +1,54 @@
+PROMETHEUS
+Based on an in-development technology. All rights reserved.
+
+Copyright (c) 2026 blightghp. All rights reserved.
+
+SPDX-License-Identifier: LicenseRef-PROMETHEUS-Reserved
+
+This license covers every file under the `prometheus/` directory of this
+repository (the "Software"), unless a file states otherwise. Files outside
+`prometheus/` are not covered by this license.
+
+1. Permitted use. You may view and read the source code of the Software, and
+   build and run it on your own devices, solely for personal, non-commercial
+   evaluation.
+
+2. Restrictions. Except as expressly permitted in Section 1, or with prior
+   written permission from the copyright holder, you may not:
+   a. copy, modify, translate, adapt or create derivative works of the
+      Software or of any part of it;
+   b. distribute, publish, sublicense, sell, lease, lend, host or otherwise
+      make the Software, or any part or derivative of it, available to any
+      third party;
+   c. use the Software, or any part of it, in a commercial product or service;
+   d. use the Software, or any part of it, to train, fine-tune or evaluate
+      machine-learning models, or include it in any dataset;
+   e. reverse engineer, decompile or disassemble any compiled form of the
+      Software, except to the extent that applicable law expressly permits
+      this notwithstanding this limitation;
+   f. remove or alter this notice or any copyright notice in the Software.
+
+3. Reserved rights. All rights not expressly granted are reserved by the
+   copyright holder, including all patent rights, trade secrets, know-how,
+   trademarks and the names "PROMETHEUS" and "blightghp". No license, express
+   or implied, by estoppel or otherwise, is granted under any patent.
+
+4. Third-party components. Dependencies and other third-party components keep
+   their own licenses. This license does not restrict rights you have under
+   those licenses.
+
+5. Contributions. Contributions are not accepted without a prior written
+   agreement with the copyright holder.
+
+6. Termination. Any use that violates this license automatically terminates
+   the permissions granted in Section 1.
+
+7. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN
+   NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+   ITS USE.
+
+For permissions, contact the copyright holder through the profile at
+https://github.com/blightghp.
