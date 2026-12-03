@@ -44,9 +44,14 @@ repositório. Desempenho citado aqui é sempre medido aqui, com ambiente e méto
 | sem termo reservado em arquivo versionado | `npm run verify:reserved`, com a lista de termos mantida fora do repositório |
 | sem binário, DLL, cabeçalho ou SDK restrito | revisão de PR e `.gitignore`; nunca versionado |
 
-`verify:reserved` lê a lista de termos de `PROMETHEUS_RESERVED_TERMS` ou de
-`~/.config/prometheus/reserved-terms.txt`. Sem lista, o comando avisa e não
-falha, para que o CI público nunca precise conhecer os termos.
+`verify:reserved` lê a lista de termos do arquivo apontado por
+`PROMETHEUS_RESERVED_TERMS` ou de `~/.config/prometheus/reserved-terms.txt`.
+Varre arquivos versionados, seus caminhos e o texto legível de binários; com
+`--range`, também cada commit do intervalo — mensagem, caminhos e todo conteúdo
+adicionado, mesmo que um commit posterior o remova. Sem lista, o comando avisa e
+não falha, para que o CI público nunca precise conhecer os termos; antes de
+publicar, `--require-list` faz a ausência da lista reprovar. Variável apontando
+para arquivo inexistente sempre reprova.
 
 ## 4 · Ferramental genérico
 

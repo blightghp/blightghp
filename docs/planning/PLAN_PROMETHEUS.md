@@ -42,7 +42,7 @@ Cada corte abaixo é um contrato. Um corte só começa com o anterior promovido.
 | Campo | Conteúdo |
 | :-- | :-- |
 | entrega | [PADR-006](../specifications/prometheus/DECISIONS.md#padr-006--licença-reservada): `prometheus/LICENSE`, `LicenseRef-PROMETHEUS-Reserved` e `publish = false` em todos os crates; `scripts/verify_reserved_terms.js` |
-| prova | `npm run verify:reserved -- --range origin/main..HEAD` limpo com a lista local; teste do verificador |
+| prova | `npm run verify:reserved -- --require-list --range origin/main..HEAD` limpo com a lista local; teste do verificador |
 | segurança | a lista de termos nunca é versionada; relatórios citam a linha da lista, nunca o termo |
 | estado | implementado em 2026-12-03 |
 
