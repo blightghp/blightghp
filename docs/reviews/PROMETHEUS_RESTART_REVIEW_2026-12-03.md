@@ -12,8 +12,8 @@ cresce), **baixo** (higiene).
 
 | ID | Sev. | Achado | Evidência | Tratamento |
 | :-- | :-- | :-- | :-- | :-- |
-| RV-01 | alto | três arquiteturas normativas incompatíveis, nenhuma descrevendo os oito crates reais | documentos anteriores, retirados da árvore | PX-0.1: uma arquitetura, um roadmap, um registro de decisões |
-| RV-02 | alto | documentação pública detalhava material que deveria ser reservado; licença permissiva sem decisão do titular | documentos anteriores e `NOTICE` do grafo de quadro | [política de tecnologia reservada](../specifications/prometheus/RESERVED_TECHNOLOGY.md), `verify:reserved`, PX-L05 e [licença reservada](../specifications/prometheus/DECISIONS.md#padr-006--licença-reservada) |
+| RV-01 | alto | três arquiteturas normativas incompatíveis, nenhuma descrevendo os oito crates reais | documentação do programa nativo | PX-0.1: uma arquitetura, um roadmap, um registro de decisões |
+| RV-02 | alto | licença permissiva sem decisão do titular e sem política sobre o que não deve ser publicado | manifestos do workspace | [política de tecnologia reservada](../specifications/prometheus/RESERVED_TECHNOLOGY.md), `verify:reserved`, PX-L05 e [licença reservada](../specifications/prometheus/DECISIONS.md#padr-006--licença-reservada) |
 | RV-03 | alto | camada violada: `prometheus-window` (descrita como L1) depende de `prometheus-gpu` (L2) | `Cargo.toml` do crate de janela | janela movida para L3 `presentation`; PX-L03 impede regressão |
 | RV-04 | médio | quatro crates não herdam os lints do workspace; o perfil estrito (`pedantic`, `unwrap_used`, `float_cmp`) não se aplica a eles | `error`, `math`, `alloc`, `ecs` sem `[lints] workspace = true` | dívida registrada em `LINT_DEBT`; fecha em PX-0.2 |
 | RV-05 | médio | tipo emprestado na fachada: `pub struct Vec2(pub glam::Vec2)` e equivalentes | `prometheus-math/src/lib.rs` | PX-0.3 |

@@ -44,8 +44,7 @@ como planejada e nunca é descrita como implementada.
 | ARC-027 | a primeira integração nativa prova `brain-engine` headless antes de janela/GPU; crates só são extraídos por fronteira observável | aceita; executada em PX-1 | evidência de que uma dependência gráfica é indispensável à prova científica |
 
 O [programa PROMETHEUS](prometheus/README.md) define a direção nativa sem
-alterar a ciência nem a pilha Web. O antigo catálogo de 84 capacidades foi
-arquivado em legado e não é compromisso de implementação.
+alterar a ciência nem a pilha Web.
 
 ## Contexto do sistema
 

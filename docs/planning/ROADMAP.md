@@ -10,7 +10,7 @@ manutenção ([PADR-004](../specifications/prometheus/DECISIONS.md#padr-004--tri
 
 Este é o único roadmap ativo. O [plano PROMETHEUS](PLAN_PROMETHEUS.md) detalha
 os cortes; decisões ficam no [registro](../specifications/prometheus/DECISIONS.md);
-histórico substituído fica em [`docs/legacy`](../legacy/README.md) e no Git.
+roadmaps anteriores ficam em [`docs/legacy`](../legacy/README.md).
 
 ## Norte
 
