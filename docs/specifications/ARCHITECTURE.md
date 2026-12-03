@@ -39,13 +39,13 @@ como planejada e nunca é descrita como implementada.
 | ARC-022 | orçamento gráfico é contrato versionado por perfil/vista e possui governador, artefato e gate de regressão | aceita em R10-C | somente uma nova baseline medida e auditada substitui os tetos |
 | ARC-023 | contrato visual e artefato de captura carregam identidade sincronizada com o gerador | planejada em R10-G | mudança deliberada de schema do manifesto |
 | ARC-024 | ingestão de asset externo nasce como pipeline dormente, provado por fixture sintética e sem asset distribuído | planejada em R10-H | fonte/licença explícita aprovada pelo mantenedor |
-| ARC-025 | Unrail pode entrar como workspace Cargo aninhado `engine/`, separado da ciência/web e sem afrouxar o workspace raiz | direção aceita; não implementada | `UM0-ENTRY` falhar em isolamento, custo de CI ou path dependency |
+| ARC-025 | o renderizador nativo vive no workspace Cargo aninhado `prometheus/`, separado da ciência/web e sem afrouxar o workspace raiz | implementada (PADR-001, 2026-12-03) | isolamento, custo de CI ou path dependency se mostrarem piores que a duplicação |
 | ARC-026 | existe um único roadmap e WIP global 1; planos e horizontes de programa são subordinados | aceita | ampliação comprovada de mantenedores e governança aprovada |
-| ARC-027 | a primeira implementação Unrail prova `brain-engine` headless antes de janela/GPU; crates só são extraídos por fronteira observável | aceita para `UM0-ENTRY` | evidência de que uma dependência gráfica é indispensável à prova científica |
+| ARC-027 | a primeira integração nativa prova `brain-engine` headless antes de janela/GPU; crates só são extraídos por fronteira observável | aceita; executada em PX-1 | evidência de que uma dependência gráfica é indispensável à prova científica |
 
-O [programa arquitetural Unrail](prometheus/README.md) amplia a direção futura sem
-alterar o estado atual. O catálogo de 84 capacidades é limite superior
-provisório, não árvore de diretórios nem compromisso de implementação.
+O [programa PROMETHEUS](prometheus/README.md) define a direção nativa sem
+alterar a ciência nem a pilha Web. O antigo catálogo de 84 capacidades foi
+arquivado em legado e não é compromisso de implementação.
 
 ## Contexto do sistema
 
@@ -473,7 +473,7 @@ categoria, perda de contexto WebGL e descarte/reciclagem auditável de buffers.
 | C-06 | “gate de invertibilidade pixel” × teste analítico | script/testes | R08-P3 amostra render target e pixels conhecidos em dois backends |
 | C-07 | “modo sem cor comprova redundância” × filtro grayscale | código auditável | R08-P3 exige bindings e pistas geométricas concretas além da captura |
 | C-08 | TS só apresenta × posterior alimentava drive | `experiment.ts`/protocolo/testes | R09-A isola o modelo de tarefa; comando interativo aceita apenas contexto nulo |
-| C-09 | Tauri roda núcleo nativo × host atual só informa schema | `src-tauri/src/lib.rs` | continua aberta; `UM0-A0` cria a prova headless e somente `UM0-F` pode fechar a decisão de host |
+| C-09 | Tauri roda núcleo nativo × host atual só informa schema | `src-tauri/src/lib.rs` | continua aberta; PX-1 cria a prova headless e somente PX-6 pode fechar a decisão de host |
 | C-10 | VISUAL_SPEC ativo × GRAPHICS_SPEC requerido | conjunto canônico | conteúdo incorporado e proposta arquivada |
 
 ## Achados da auditoria 0.8 reavaliados

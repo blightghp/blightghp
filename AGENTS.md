@@ -10,9 +10,17 @@ reprodutibilidade.
   ABI Wasm (`crates/brain-wasm`) e o shell Tauri (`src-tauri`).
 - `src/` contém a aplicação Web/Worker e `src/wasm/` contém bindings gerados e
   versionados. Não edite esses bindings manualmente; use `npm run build:wasm`.
-- `engine/` é um workspace Cargo independente para o renderizador nativo
-  PROMETHEUS. Execute Cargo com `--manifest-path engine/Cargo.toml` ou a partir
-  desse diretório; não o confunda com `brain-engine`.
+- `prometheus/` é um workspace Cargo independente para o renderizador nativo
+  PROMETHEUS. Execute Cargo com `--manifest-path prometheus/Cargo.toml` ou a
+  partir desse diretório; não o confunda com `brain-engine`. A camada de cada
+  crate é o diretório `prometheus/crates/<camada>/<crate>`; somente
+  `prometheus/apps/` pode ligar `brain-engine`. `npm run verify:prometheus`
+  impõe essas fronteiras.
+- `prometheus/` é *all rights reserved* (`prometheus/LICENSE`). Siga
+  `docs/specifications/prometheus/RESERVED_TECHNOLOGY.md`: nomes internos,
+  matemática, algoritmos, shaders, medições, corpus e caminhos de material
+  reservado nunca entram neste repositório — nem renomeados, nem resumidos.
+  Antes de publicar, rode `npm run verify:reserved -- --range origin/main..HEAD`.
 - As especificações vigentes ficam em `docs/specifications/`, o plano atual em
   `docs/planning/` e os critérios executáveis em `docs/quality/VALIDATION.md`.
   `docs/legacy/` é histórico, nunca fonte normativa.
@@ -39,7 +47,7 @@ reprodutibilidade.
   credencial persistida.
 - Apenas os dois bots de perfil podem escrever em `main`; ambos compartilham o
   lock `profile-writers-main` e só recebem o token no passo final autenticado.
-- Atualize manifesto e lockfile juntos. Dependências da raiz e de `engine/` são
+- Atualize manifesto e lockfile juntos. Dependências da raiz e de `prometheus/` são
   domínios separados e precisam dos respectivos testes.
 - Não edite `assets/activity_flow.svg`, `assets/brain.gif`,
   `assets/brain-gif.json` nem o selo `?v=` do README à mão.
@@ -50,8 +58,8 @@ reprodutibilidade.
   testes afetados e, antes de entregar, `npm run check` quando viável.
 - Workspace Rust da raiz: `cargo fmt --all -- --check`,
   `cargo test --workspace` e `cargo clippy --workspace --all-targets -- -D warnings`.
-- PROMETHEUS: os mesmos três gates dentro de `engine/`, incluindo
-  `cargo test --workspace --all-targets`.
+- PROMETHEUS: os mesmos três gates dentro de `prometheus/`, incluindo
+  `cargo test --workspace --all-targets`, mais `npm run verify:prometheus`.
 - Dependências: `npm audit` e `cargo audit` nos dois lockfiles. Avisos aceitos
   devem ser registrados; vulnerabilidades não podem ser ocultadas.
 

@@ -52,7 +52,7 @@ foi rejeitado sem elevar o orçamento; desligado, volta a 56 draws.
 
 **Branch prevista:** `blightghp/r10-e-light-materiality`
 
-**WIP:** 1; nenhum corte Unrail abre em paralelo
+**WIP:** 1; nenhum corte do renderizador nativo abre em paralelo
 
 **Baseline:** R10-D concluído, validado e [auditado](../audits/0.10/AUDIT_0.10_R10_D.md)
 
