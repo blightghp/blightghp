@@ -20,7 +20,8 @@ reprodutibilidade.
   `docs/specifications/prometheus/RESERVED_TECHNOLOGY.md`: nomes internos,
   matemática, algoritmos, shaders, medições, corpus e caminhos de material
   reservado nunca entram neste repositório — nem renomeados, nem resumidos.
-  Antes de publicar, rode `npm run verify:reserved -- --range origin/main..HEAD`.
+  Antes de publicar, rode
+  `npm run verify:reserved -- --require-list --range origin/main..HEAD`.
 - As especificações vigentes ficam em `docs/specifications/`, o plano atual em
   `docs/planning/` e os critérios executáveis em `docs/quality/VALIDATION.md`.
   `docs/legacy/` é histórico, nunca fonte normativa.

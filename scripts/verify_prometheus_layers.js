@@ -5,7 +5,8 @@
 //   PX-L02  o diretório do crate tem o nome do pacote;
 //   PX-L03  dependência interna só aponta para camada menor ou igual;
 //   PX-L04  apenas apps/ pode depender de `brain-engine`;
-//   PX-L05  nenhuma dependência git, nem path fora do repositório (tecnologia reservada fica fora);
+//   PX-L05  nenhuma dependência git, nem path fora do repositório — em membros,
+//           [workspace.dependencies], [patch], [replace] ou .cargo/config;
 //   PX-L06  todo crate herda os lints do workspace, salvo dívida registrada;
 //   PX-L07  todo crate proíbe `unsafe`;
 //   PX-L08  crates de motor não carregam vocabulário de produto/anatomia.
@@ -40,41 +41,100 @@ function parseMembers(manifest) {
   return [...block[1].matchAll(/"([^"]+)"/gu)].map((match) => match[1]);
 }
 
-export function parseManifest(source) {
+const MEMBER_SECTION = /^(?:target\..+\.)?(dependencies|dev-dependencies|build-dependencies)$/u;
+const MEMBER_TABLE = /^(?:target\..+\.)?(dependencies|dev-dependencies|build-dependencies)\.("[^"]+"|[A-Za-z0-9_-]+)$/u;
+// Seções do manifesto do workspace que também decidem de onde vem o código.
+const SOURCE_SECTION = /^(workspace\.dependencies|patch\.(?:"[^"]+"|[A-Za-z0-9_-]+)|replace)$/u;
+const SOURCE_TABLE =
+  /^(workspace\.dependencies|patch\.(?:"[^"]+"|[A-Za-z0-9_-]+)|replace)\.("[^"]+"|[A-Za-z0-9_:@.+-]+)$/u;
+
+function unquote(key) {
+  return key.replace(/^"(.*)"$/u, "$1");
+}
+
+// Lê dependências nas três formas do Cargo — `nome = spec`, chaves pontuadas
+// `nome.campo = valor` e tabelas `[seção.nome]` — e ignora as seções `[[...]]`
+// (bench, bin, test, example), cujas chaves não são dependências.
+function collect(source, classify) {
   const result = { name: null, lintsWorkspace: false, dependencies: [] };
-  let section = "";
+  const entries = new Map();
+  const entry = (kind, name) => {
+    const key = `${kind}\u0000${name}`;
+    if (!entries.has(key)) entries.set(key, { kind, name, spec: "" });
+    return entries.get(key);
+  };
+  let plain = "";
+  let section = null;
+  let table = null;
   for (const rawLine of source.split(/\r?\n/u)) {
-    const line = rawLine.replace(/#.*$/u, "").trim();
+    const line = rawLine.replace(/(?:^|\s)#.*$/u, "").trim();
     if (!line) continue;
-    const header = line.match(/^\[([^\]]+)\]$/u);
-    if (header) {
-      section = header[1].trim();
-      const tableDependency = section.match(
-        /^(?:target\.[^.]+\.)?(dependencies|dev-dependencies|build-dependencies)\.([A-Za-z0-9_-]+)$/u,
-      );
-      if (tableDependency) {
-        result.dependencies.push({ kind: tableDependency[1], name: tableDependency[2], spec: "" });
-        section = `__table__${tableDependency[1]}`;
-      }
+    if (/^\[\[[^\]]+\]\]$/u.test(line)) {
+      plain = "__array__";
+      section = null;
+      table = null;
       continue;
     }
-    if (section === "package") {
+    const header = line.match(/^\[([^\]]+)\]$/u);
+    if (header) {
+      plain = header[1].trim();
+      const classified = classify(plain);
+      section = classified.section ?? null;
+      table = classified.table ? entry(classified.table.kind, classified.table.name) : null;
+      continue;
+    }
+    if (table) {
+      table.spec += ` ${line}`;
+    } else if (section) {
+      const dotted = line.match(/^("[^"]+"|[A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\s*=\s*(.+)$/u);
+      const simple = line.match(/^("[^"]+"|[A-Za-z0-9_-]+)\s*=\s*(.+)$/u);
+      if (dotted) entry(section, unquote(dotted[1])).spec += ` ${dotted[2]} = ${dotted[3]}`;
+      else if (simple) entry(section, unquote(simple[1])).spec += ` ${simple[2]}`;
+    } else if (plain === "package") {
       const name = line.match(/^name\s*=\s*"([^"]+)"/u);
       if (name) result.name = name[1];
-    } else if (section === "lints") {
+    } else if (plain === "lints") {
       if (/^workspace\s*=\s*true$/u.test(line)) result.lintsWorkspace = true;
-    } else if (section.startsWith("__table__")) {
-      const last = result.dependencies.at(-1);
-      if (last) last.spec += ` ${line}`;
-    } else {
-      const kind = section.match(/^(?:target\.[^.]+\.)?(dependencies|dev-dependencies|build-dependencies)$/u);
-      if (kind) {
-        const entry = line.match(/^([A-Za-z0-9_-]+)\s*=\s*(.+)$/u);
-        if (entry) result.dependencies.push({ kind: kind[1], name: entry[1], spec: entry[2] });
-      }
     }
   }
+  result.dependencies = [...entries.values()].map((dependency) => {
+    const spec = dependency.spec.trim();
+    const renamed = spec.match(/\bpackage\s*=\s*"([^"]+)"/u);
+    return { ...dependency, spec, package: renamed ? renamed[1] : dependency.name };
+  });
   return result;
+}
+
+export function parseManifest(source) {
+  return collect(source, (name) => {
+    const table = name.match(MEMBER_TABLE);
+    if (table) return { table: { kind: table[1], name: unquote(table[2]) } };
+    const section = name.match(MEMBER_SECTION);
+    return section ? { section: section[1] } : {};
+  });
+}
+
+// Entradas de `[workspace.dependencies]`, `[patch.*]` e `[replace]`.
+export function parseWorkspaceSources(source) {
+  return collect(source, (name) => {
+    const table = name.match(SOURCE_TABLE);
+    if (table) return { table: { kind: table[1], name: unquote(table[2]) } };
+    const section = name.match(SOURCE_SECTION);
+    return section ? { section: section[1] } : {};
+  }).dependencies;
+}
+
+function checkSource(dependency, base, where, fail) {
+  if (/\bgit\s*=/u.test(dependency.spec)) {
+    fail(where, `PX-L05 git dependency ${dependency.name} points outside the repository`);
+  }
+  const pathSpec = dependency.spec.match(/\bpath\s*=\s*(?:"([^"]+)"|'([^']+)')/u);
+  if (pathSpec) {
+    const target = path.resolve(base, pathSpec[1] ?? pathSpec[2]);
+    if (!insideRepository(target)) {
+      fail(where, `PX-L05 path dependency ${dependency.name} leaves the repository`);
+    }
+  }
 }
 
 function locate(member) {
@@ -112,8 +172,29 @@ export function verifyPrometheusLayers(root = workspaceRoot) {
     return [`${workspaceManifest}: workspace manifest is missing`];
   }
 
-  const members = parseMembers(readFileSync(workspaceManifest, "utf8"));
+  const workspaceSource = readFileSync(workspaceManifest, "utf8");
+  const members = parseMembers(workspaceSource);
   if (members.length === 0) fail(workspaceManifest, "workspace declares no members");
+
+  // Membros herdam `{ workspace = true }`; a origem real (path/git) e o nome
+  // real do pacote ficam no manifesto do workspace, em patch ou em replace.
+  const workspaceDependencies = new Map();
+  for (const source of parseWorkspaceSources(workspaceSource)) {
+    checkSource(source, root, `prometheus/Cargo.toml [${source.kind}]`, fail);
+    if (source.kind === "workspace.dependencies") workspaceDependencies.set(source.name, source);
+  }
+  // Configuração do Cargo pode redirecionar fontes sem tocar em manifesto.
+  for (const directory of [root, repositoryRoot]) {
+    for (const file of ["config.toml", "config"]) {
+      const config = path.join(directory, ".cargo", file);
+      if (existsSync(config) && /^\s*(?:paths\s*=|\[patch\b|\[source\b)/mu.test(readFileSync(config, "utf8"))) {
+        fail(
+          path.relative(repositoryRoot, config).replaceAll("\\", "/"),
+          "PX-L05 cargo config must not redirect sources",
+        );
+      }
+    }
+  }
 
   const crates = new Map();
   for (const member of members) {
@@ -138,24 +219,21 @@ export function verifyPrometheusLayers(root = workspaceRoot) {
   for (const [name, crate] of crates) {
     const rank = LAYERS[crate.layer];
     for (const dependency of crate.manifest.dependencies) {
-      if (/\bgit\s*=/u.test(dependency.spec)) {
-        fail(crate.where, `PX-L05 git dependency ${dependency.name} points outside the repository`);
-      }
-      const pathSpec = dependency.spec.match(/\bpath\s*=\s*"([^"]+)"/u);
-      if (pathSpec) {
-        const target = path.resolve(root, crate.member, pathSpec[1]);
-        if (!insideRepository(target)) {
-          fail(crate.where, `PX-L05 path dependency ${dependency.name} leaves the repository`);
-        }
-      }
-      if (dependency.name === "brain-engine" && crate.layer !== "apps") {
+      checkSource(dependency, path.join(root, crate.member), crate.where, fail);
+      const inherited = /\bworkspace\s*=\s*true\b/u.test(dependency.spec)
+        ? workspaceDependencies.get(dependency.name)
+        : undefined;
+      // Um `package = "..."` local vence o do workspace, que vence a chave.
+      const ownRename = /\bpackage\s*=/u.test(dependency.spec);
+      const packageName = ownRename ? dependency.package : (inherited?.package ?? dependency.name);
+      if (packageName === "brain-engine" && crate.layer !== "apps") {
         fail(crate.where, "PX-L04 only apps/ may link brain-engine");
       }
-      const internal = crates.get(dependency.name);
+      const internal = crates.get(packageName);
       if (internal && LAYERS[internal.layer] > rank) {
         fail(
           crate.where,
-          `PX-L03 ${dependency.kind} on ${dependency.name} (${internal.layer}) points above ${crate.layer}`,
+          `PX-L03 ${dependency.kind} on ${packageName} (${internal.layer}) points above ${crate.layer}`,
         );
       }
     }
