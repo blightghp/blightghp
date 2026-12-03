@@ -1,45 +1,59 @@
-# PROMETHEUS (Motor Nativo)
+# PROMETHEUS
 
-A arquitetura do motor PROMETHEUS é a implementação nativa (em WGPU/Rust) de renderização ultra-realista baseada na infraestrutura de experimentação gráfica do laboratório Unrail. O objetivo desta trilha não é substituir o _fallback_ em WebGL2 para a Web, mas oferecer uma experiência rica e acelerada (Desktop nativo) do simulador BRAIN PRO, explorando *Geometry Virtualization*, GI, *Subsurface Scattering*, e *Wave Function Collapse* aplicados à neuroanatomia.
+> *Roubar o fogo é fácil. Difícil é provar de onde ele veio.*
 
-## A Regra de Isolamento Científico (GFX-001)
+PROMETHEUS é um renderizador pequeno que escrevo nas horas vagas, em Rust e
+`wgpu`. O objetivo é ser **leve e econômico**: rodar bem em GPU modesta,
+gastar pouca memória e não desperdiçar nenhum quadro. Ele apresenta estados
+publicados por uma simulação determinística — primeiro o BRAIN PRO — sem nunca
+escrever nela.
 
-A condição absoluta de existência do motor gráfico do PROMETHEUS é que a ciência contida em `brain-engine` (equações neurais, *hashes* de estado, química celular) seja inteiramente determinística e inviolável pela pipeline de renderização.
+> *Based on an in-development technology. All rights reserved.*
+> Veja a [licença](../../../prometheus/LICENSE) e a
+> [política de tecnologia reservada](RESERVED_TECHNOLOGY.md).
 
-- O Workspace PROMETHEUS (`engine/`) mantém uma interface L0-L4 independente.
-- `RenderExtractable` é o contrato puramente *read-only* definido em `brain-engine`. A ponte de runtime ainda não foi ligada ao workspace nativo: o PROMETHEUS só poderá consumir fatias de posições, voltagens, campos contínuos e hash científico depois que o adaptador e o runner forem implementados e auditados.
+**Revisão do programa:** reinício de 3 de dezembro de 2026 ([PADR-001](DECISIONS.md#padr-001--reinício-e-workspace-em-camadas)).
+**Fase atual:** PX-0 · Reinício. **Próxima:** PX-1 · Ponte.
 
-## Cronograma de Execução: Fases do PROMETHEUS (Φ)
+## Em uma tela
 
-A implementação trará 13 bibliotecas teóricas do laboratório para formar o Motor PROMETHEUS através das seguintes 6 fases iterativas:
+| Pergunta | Resposta |
+| :-- | :-- |
+| o que é | um renderizador de hobby, leve, determinístico onde importa e auditável sempre |
+| o que não é | ciência, instrumento clínico ou vitrine de efeitos |
+| onde está | [`prometheus/`](../../../prometheus/README.md) — workspace Cargo independente |
+| como se prova | `npm run verify:prometheus` + `cargo fmt`, `cargo test`, `cargo clippy` dentro de `prometheus/` |
+| como cresce | fases PX-0…PX-6, uma de cada vez, cada uma com prova observável e rollback |
+| licença | todos os direitos reservados; leitura permitida, uso exige autorização |
 
-### Φ-0: Genesis (COMPLETA)
-Estabelecimento do workspace nativo. L0-L4 instanciado com zero-unsafe e ECS em estilo columnar arquetipal, protegido por um provador VramLedger e isolamento científico estabelecido.
-- Crates principais: `prometheus-error`, `prometheus-math`, `prometheus-alloc`, `prometheus-ecs`, `prometheus-window`, `prometheus-gpu`, `prometheus-render-graph`, `prometheus-core`.
+## Estado verificável
 
-### Φ-1: First Light (EM ANDAMENTO)
-Iluminação e Pipeline PBR inicial. A geometria simples e estática da ciência ganhará materialidade fotométrica autêntica.
-- Implementações: Render Graph dinâmico (`susanna`) e materialização de texturas procedurais base.
-- Promoção concluída: `prometheus-render-graph`, núcleo portátil derivado do `susanna`, com handles de textura tipados, culling de passes, barreiras abstratas, sincronização entre filas, pooling lógico conservador e checksum determinístico.
-- Executor concluído: `prometheus-gpu::RenderGraphExecutor` materializa slots transitórios em `wgpu 30`, valida views importadas e entrega um `CommandEncoder` ao callback de cada passe. O backend WebGPU possui uma única queue; portanto, os passes Graphics/Compute são gravados em ordem determinística e os tokens entre filas são preservados como metadados de dependência.
-- Plataforma unificada: os crates `prometheus-gpu` e `prometheus-window` usam exclusivamente a dependência de workspace `wgpu 30.0.1`; a implementação anterior em `wgpu 0.20` foi removida.
+| Crate | Camada | Papel | Estado |
+| :-- | :-- | :-- | :-- |
+| `prometheus-error` | L0 | taxonomia de erros | existente; dívida de lints (PX-0.2) |
+| `prometheus-math` | L0 | vetores, matrizes, transformações | existente; dívida de lints e fachada (PX-0.2/0.3) |
+| `prometheus-alloc` | L0 | arena de quadro com duas extremidades | existente; dívida de lints (PX-0.2) |
+| `prometheus-ecs` | L1 | ECS por arquétipos | existente; dívida de lints (PX-0.2) |
+| `prometheus-bridge` | L1 | porta de extração e sequenciador fail-closed | **novo em PX-0** |
+| `prometheus-render-graph` | L2 | planejador de quadro determinístico | existente |
+| `prometheus-gpu` | L2 | executor `wgpu` 30 e ledger de VRAM | existente |
+| `prometheus-window` | L3 | janela e cronômetro de quadro | existente; agora agnóstico de produto |
+| `prometheus-core` | L4 | fachada pública única | existente; reexporta a ponte |
 
-### Φ-2: Nanite Brain
-Injeção massiva da anatomia microscópica usando instanciamento infinito.
-- Implementações: Geometry Virtualization (`agnesi`) possibilitando desenhar bilhões de micrômetros sem submissões de draw calls esgotantes.
+Ainda **não** existe executável nativo, ligação com `brain-engine`, superfície
+anatômica nativa ou captura nativa. O GIF publicado no perfil documenta somente
+o Web/Fallback.
 
-### Φ-3: Deep Tissue
-A luz se espalhando pelas lâminas corticais e tecidos biológicos.
-- Implementações: Global Illumination (`sonja`) e Espalhamento Subsuperficial / SSS avançado (`maryam`), permitindo enxergar a atividade celular retro-iluminando capilares e massas de gordura do tecido cerebral.
+## Mapa
 
-### Φ-4: Living Brain
-O ecossistema em mutação anatômica contínua sem quebrar restrições de estado.
-- Implementações: Wave Function Collapse em 3D (`hipatia`) e Gaussian Splatting acoplado (`katherine`) para a geração espacial contínua e fotorrealista da substância cinzenta.
-
-### Φ-5: Full Cortex
-Sinergia das pipelines WebAssembly e interatividade vetorial completa no motor.
-- Implementações: Comunicação bidirecional limpa via Wasm (`elisa`), Processamento de Áudio Espacial DSP (`germain`), e hierarquia de cinemática inversa (`emmy`).
-
----
-
-**Nota Arquitetural**: Esta documentação substitui o programa conceitual conhecido antigamente como *Unrail Motor*, materializando essas teorias em um workspace funcional e implementado progressivamente no repositório.
+| Documento | Função |
+| :-- | :-- |
+| [Arquitetura](ARCHITECTURE.md) | princípios PX-*, camadas, ponte, portas, determinismo, pipeline alvo |
+| [Decisões](DECISIONS.md) | PADR-001…006 |
+| [Tecnologia reservada](RESERVED_TECHNOLOGY.md) | o que pode e o que nunca pode aparecer neste repositório |
+| [Plano de execução](../../planning/PLAN_PROMETHEUS.md) | contratos de PX-0, PX-1 e PX-2 |
+| [Roadmap canônico](../../planning/ROADMAP.md) | sequência global e governança |
+| [Política de dependências](DEPENDENCY_POLICY.md) | supply chain, licenças e advisories |
+| [Léxico](GLOSSARY.md) | termos e proibições de discurso |
+| [Revisão do reinício](../../reviews/PROMETHEUS_RESTART_REVIEW_2026-12-03.md) | achados de código e arquitetura que motivaram o reinício |
+| [Referências primárias](../../references/prometheus/PRIMARY_REFERENCES.md) | Cargo, Rust e `wgpu` |
