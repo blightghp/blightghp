@@ -27,8 +27,7 @@ regras PX-L01…L08 executáveis.
 
 **Consequências.** Caminhos de CI, Dependabot, CODEOWNERS e auditoria de
 dependências mudam de `engine/` para `prometheus/`. Nenhuma API pública muda; o
-lockfile recebe apenas o novo pacote local. A documentação anterior foi
-retirada da árvore.
+lockfile recebe apenas o novo pacote local.
 
 **Reversão.** Mover diretórios de volta e restaurar os caminhos; não há migração
 de dados.
