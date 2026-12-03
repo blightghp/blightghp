@@ -116,7 +116,7 @@ function verifyDependabot(errors) {
   const requiredEntries = [
     ['package-ecosystem: "npm"', 'directory: "/"'],
     ['package-ecosystem: "cargo"', 'directory: "/"'],
-    ['package-ecosystem: "cargo"', 'directory: "/engine"'],
+    ['package-ecosystem: "cargo"', 'directory: "/prometheus"'],
     ['package-ecosystem: "github-actions"', 'directory: "/"'],
   ];
   for (const [ecosystem, directory] of requiredEntries) {
@@ -157,7 +157,7 @@ function verifyAgentInstructions(errors) {
 }
 
 function verifyToolchains(errors) {
-  for (const relative of ["rust-toolchain.toml", "engine/rust-toolchain.toml"]) {
+  for (const relative of ["rust-toolchain.toml", "prometheus/rust-toolchain.toml"]) {
     const file = path.join(repositoryRoot, relative);
     if (!/channel\s*=\s*"1\.97\.1"/.test(fs.readFileSync(file, "utf8"))) {
       fail(errors, file, "must pin Rust 1.97.1");

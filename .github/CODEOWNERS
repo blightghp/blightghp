@@ -10,4 +10,4 @@
 
 # Workspaces científicos e nativos têm contratos de promoção independentes.
 /crates/ @blightghp
-/engine/ @blightghp
+/prometheus/ @blightghp

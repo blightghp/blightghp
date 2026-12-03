@@ -8,9 +8,9 @@ on:
       - ".github/workflows/**"
       - "Cargo.lock"
       - "Cargo.toml"
-      - "engine/Cargo.lock"
-      - "engine/Cargo.toml"
-      - "engine/crates/**/Cargo.toml"
+      - "prometheus/Cargo.lock"
+      - "prometheus/Cargo.toml"
+      - "prometheus/crates/**/Cargo.toml"
       - "package-lock.json"
       - "package.json"
       - "src-tauri/Cargo.toml"
@@ -21,9 +21,9 @@ on:
       - ".github/workflows/**"
       - "Cargo.lock"
       - "Cargo.toml"
-      - "engine/Cargo.lock"
-      - "engine/Cargo.toml"
-      - "engine/crates/**/Cargo.toml"
+      - "prometheus/Cargo.lock"
+      - "prometheus/Cargo.toml"
+      - "prometheus/crates/**/Cargo.toml"
       - "package-lock.json"
       - "package.json"
       - "src-tauri/Cargo.toml"
@@ -71,4 +71,4 @@ jobs:
       - name: Auditar workspace BRAIN PRO
         run: cargo audit --file Cargo.lock
       - name: Auditar workspace PROMETHEUS
-        run: cargo audit --file engine/Cargo.lock
+        run: cargo audit --file prometheus/Cargo.lock
