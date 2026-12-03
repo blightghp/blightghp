@@ -1,0 +1,16 @@
+[package]
+name = "prometheus-bridge"
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Read-only, fail-closed frame contract between a deterministic simulation source and the PROMETHEUS renderer"
+
+# Sem dependências: o contrato precisa compilar, testar e ser auditado sem GPU,
+# sem janela e sem o núcleo científico. O adaptador concreto vive em `apps/`.
+[dependencies]
+
+[lints]
+workspace = true

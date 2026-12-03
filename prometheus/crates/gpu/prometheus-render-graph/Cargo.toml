@@ -1,0 +1,12 @@
+[package]
+name = "prometheus-render-graph"
+license.workspace = true
+publish.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Deterministic, pre-allocated render-graph planner for PROMETHEUS"
+
+[lints]
+workspace = true

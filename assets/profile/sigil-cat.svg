@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" width="220" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Selo crypto-anarchist: gato preto, cadeado aberto e asterisco</title>
+  <desc id="desc">Gato preto de olhos âmbar diante de um anel vermelho, com um cadeado aberto no peito, um asterisco vermelho e a legenda crypto-anarchist com asterisco.</desc>
+  <defs>
+    <pattern id="scan" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1" fill="#ffffff" opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card"><rect x="4" y="4" width="212" height="252" rx="14"/></clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .eyes { animation: blink 6s infinite; transform-origin: 110px 96px; }
+    @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    .ring { animation: flicker 4.8s infinite; }
+    @keyframes flicker { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: 0.45; } 49% { opacity: 1; } 50% { opacity: 0.7; } 51% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .eyes, .ring { animation: none; } }
+  </style>
+
+  <rect x="4" y="4" width="212" height="252" rx="14" fill="#08080a" stroke="#e01b24" stroke-opacity="0.55" stroke-width="1.5"/>
+  <g clip-path="url(#card)">
+    <!-- cantoneiras de mira -->
+    <g stroke="#e01b24" stroke-width="2" fill="none" stroke-linecap="square">
+      <path d="M16 30 V16 H30"/><path d="M190 16 H204 V30"/>
+      <path d="M16 186 V200 H30"/><path d="M204 186 V200 H190"/>
+    </g>
+
+    <!-- anel pincelado -->
+    <g class="ring">
+      <circle cx="110" cy="104" r="76" fill="none" stroke="#e01b24" stroke-width="7" stroke-dasharray="150 10 96 14 120 8" stroke-linecap="round" transform="rotate(-70 110 104)"/>
+      <circle cx="110" cy="104" r="66" fill="none" stroke="#e01b24" stroke-width="1" opacity="0.35"/>
+    </g>
+
+    <!-- asterisco -->
+    <g stroke="#e01b24" stroke-width="4.5" stroke-linecap="round" transform="translate(36 38)">
+      <path d="M0 -12 V12"/><path d="M-10.4 -6 L10.4 6"/><path d="M-10.4 6 L10.4 -6"/>
+    </g>
+
+    <!-- gato -->
+    <path fill="#000000" stroke="#1a1a1f" stroke-width="1"
+      d="M52 206 C52 174 62 156 78 144 C64 132 58 116 60 98 C60 84 64 72 66 62 L68 34 L94 60
+         Q110 55 126 60 L152 34 L154 62 C156 72 160 84 160 98 C162 116 156 132 142 144
+         C158 156 168 174 168 206 Z"/>
+    <!-- tufos das bochechas -->
+    <path fill="#000000" d="M60 110 L50 116 L60 118 L48 126 L62 126 Z"/>
+    <path fill="#000000" d="M160 110 L170 116 L160 118 L172 126 L158 126 Z"/>
+    <!-- interior das orelhas -->
+    <path fill="#3a0a0d" d="M72 46 L88 61 L74 68 Z"/>
+    <path fill="#3a0a0d" d="M148 46 L132 61 L146 68 Z"/>
+
+    <!-- olhos -->
+    <g class="eyes" filter="url(#glow)">
+      <path fill="#f5a623" d="M80 96 Q91 85 102 96 Q91 103 80 96 Z"/>
+      <path fill="#f5a623" d="M118 96 Q129 85 140 96 Q129 103 118 96 Z"/>
+      <ellipse cx="91" cy="95" rx="1.8" ry="6" fill="#000000"/>
+      <ellipse cx="129" cy="95" rx="1.8" ry="6" fill="#000000"/>
+    </g>
+
+    <!-- nariz e boca -->
+    <path fill="#d9b8b4" d="M105 112 H115 L110 118 Z"/>
+    <path fill="none" stroke="#8a8a93" stroke-width="1" d="M110 118 V122 M110 122 Q105 126 101 123 M110 122 Q115 126 119 123"/>
+
+    <!-- bigodes -->
+    <g stroke="#d6d6dc" stroke-width="0.8" opacity="0.7" fill="none">
+      <path d="M98 116 Q78 110 56 112"/><path d="M98 119 Q78 118 54 122"/><path d="M98 122 Q80 125 58 132"/>
+      <path d="M122 116 Q142 110 164 112"/><path d="M122 119 Q142 118 166 122"/><path d="M122 122 Q140 125 162 132"/>
+    </g>
+
+    <!-- cadeado aberto -->
+    <path fill="none" stroke="#e8e4da" stroke-width="5" stroke-linecap="round" d="M101 166 V156 A10 10 0 0 1 121 156 V150"/>
+    <rect x="96" y="164" width="28" height="24" rx="3" fill="#e8e4da"/>
+    <circle cx="110" cy="173" r="3.4" fill="#000000"/>
+    <path fill="#000000" d="M108.4 174 H111.6 L112.6 182 H107.4 Z"/>
+
+    <!-- legenda -->
+    <text x="110" y="234" text-anchor="middle" class="mono" font-size="15" font-weight="700" letter-spacing="0.5" fill="#e8e4da">crypto-anarchist<tspan fill="#e01b24">*</tspan></text>
+
+    <rect x="0" y="0" width="220" height="260" fill="url(#scan)"/>
+  </g>
+</svg>

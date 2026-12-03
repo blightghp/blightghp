@@ -1,0 +1,11 @@
+[package]
+name = "prometheus-ecs"
+license.workspace = true
+publish.workspace = true
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+prometheus-error = { workspace = true }
+prometheus-math = { workspace = true }
+bytemuck = { workspace = true }
