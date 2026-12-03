@@ -1,7 +1,7 @@
 # Roadmap canônico · PROMETHEUS e BRAIN PRO
 
 **Revisão:** 3 · 3 de dezembro de 2026 · reinício do programa nativo
-**Revisão anterior:** [rev. 2, 21 de agosto de 2026](../legacy/roadmaps/ROADMAP-v0.10-rev2.md)
+**Revisão anterior:** [rev. 2, 21 de agosto de 2026](../../legacy/docs/roadmaps/ROADMAP-v0.10-rev2.md)
 
 **Trilha ativa:** PROMETHEUS · **Fase atual:** PX-0 · Reinício · **Próximo gate:** PX-0.2
 
@@ -10,7 +10,7 @@ manutenção ([PADR-004](../specifications/prometheus/DECISIONS.md#padr-004--tri
 
 Este é o único roadmap ativo. O [plano PROMETHEUS](PLAN_PROMETHEUS.md) detalha
 os cortes; decisões ficam no [registro](../specifications/prometheus/DECISIONS.md);
-roadmaps anteriores ficam em [`docs/legacy`](../legacy/README.md).
+roadmaps anteriores ficam em [`docs/legacy`](../../legacy/README.md).
 
 ## Norte
 
@@ -90,8 +90,8 @@ O estado das etapas Web é preservado, não descartado.
 | R11 · estabilização 1.0 Web | planejado; inclui eliminar ou aceitar os 17 avisos transitivos de GTK3/Tauri | absorvido por PX-6 no que toca a release e supply chain |
 | R12 · experimentos 1.1 | backlog | sem data |
 
-Os contratos detalhados continuam em [PLAN_0.10](PLAN_0.10.md) e
-[PLAN_0.10_ASSET_REALISM](PLAN_0.10_ASSET_REALISM.md). Retomar qualquer gate Web
+Os contratos detalhados continuam em [PLAN_0.10](web/PLAN_0.10.md) e
+[PLAN_0.10_ASSET_REALISM](web/PLAN_0.10_ASSET_REALISM.md). Retomar qualquer gate Web
 exige nova revisão deste roadmap.
 
 ## Auditoria obrigatória por corte

@@ -24,7 +24,11 @@ reprodutibilidade.
   `npm run verify:reserved -- --require-list --range origin/main..HEAD`.
 - As especificações vigentes ficam em `docs/specifications/`, o plano atual em
   `docs/planning/` e os critérios executáveis em `docs/quality/VALIDATION.md`.
-  `docs/legacy/` é histórico, nunca fonte normativa.
+  `legacy/` guarda versões encerradas (até `0.8`) e propostas substituídas: é
+  histórico e evidência, nunca fonte normativa. Ao mover evidência que cita
+  caminhos, declare a mudança em `legacy/RELOCATIONS.json` em vez de editá-la.
+- `scripts/` separa `audit/` (produz evidência), `verify/` (gates), `profile/`
+  (bots do perfil) e `lib/` (código compartilhado).
 - Fixtures e artefatos versionados são evidência. Só os regenere com o comando
   documentado e registre origem, ambiente e motivo.
 

@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 24
       - name: Atualizar SVG
-        run: node scripts/animate_graph.cjs
+        run: node scripts/profile/animate_graph.cjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Exportar artefato validado

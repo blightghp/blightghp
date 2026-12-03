@@ -2,18 +2,18 @@
 
 A raiz do repositório guarda o perfil público ([README](../README.md)), as
 instruções de agentes e a configuração das toolchains. Tudo o mais que é texto
-vive aqui.
+vigente vive aqui; o que pertence a versões encerradas fica em
+[`legacy/`](../legacy/README.md).
 
 ```text
 docs/
 ├── BRAIN_PRO.md          visão operacional do produto científico e da pilha Web
-├── planning/             roadmap canônico e planos de execução
+├── planning/             roadmap canônico, plano PROMETHEUS e web/ (trilha suspensa)
 ├── specifications/       contratos vigentes (sistema, ciência, Web, gráficos, PROMETHEUS)
 ├── quality/              validação, automação e critérios de promoção
-├── audits/               evidência de gates executados, por ciclo
+├── audits/               evidência de gates executados: 0.9 (publicada) e 0.10
 ├── reviews/              revisões de arquitetura e comparações visuais
-├── references/           fontes científicas e técnicas
-└── legacy/               histórico substituído — nunca normativo
+└── references/           fontes científicas e técnicas
 ```
 
 ## Começar por aqui
@@ -45,8 +45,8 @@ docs/
 
 - [Roadmap canônico](planning/ROADMAP.md) — único roadmap ativo.
 - [Plano PROMETHEUS](planning/PLAN_PROMETHEUS.md) — contratos de PX-0 a PX-2.
-- [Plano 0.10](planning/PLAN_0.10.md), [assets realistas](planning/PLAN_0.10_ASSET_REALISM.md)
-  e [diretivas R10-E](planning/NEXT_STAGE_R10_E.md) — trilha Web suspensa, estado preservado.
+- [Plano 0.10](planning/web/PLAN_0.10.md), [assets realistas](planning/web/PLAN_0.10_ASSET_REALISM.md)
+  e [diretivas R10-E](planning/web/NEXT_STAGE_R10_E.md) — trilha Web suspensa, estado preservado.
 
 ## Qualidade e automação
 
@@ -56,11 +56,14 @@ docs/
 
 ## Evidências
 
-Auditorias por ciclo: [0.4](audits/0.4/) · [0.5](audits/0.5/) · [0.6](audits/0.6/) ·
-[0.7](audits/0.7/) · [0.8](audits/0.8/) · [0.9](audits/0.9/) · [0.10](audits/0.10/) ·
-[backlog de migração](audits/migration/AUDIT_MIGRATION_BACKLOG.md).
+Auditorias da versão publicada e do ciclo atual: [0.9](audits/0.9/) ·
+[0.10](audits/0.10/). Ciclos encerrados ficam no legado: [0.4](../legacy/docs/audits/0.4/) · [0.5](../legacy/docs/audits/0.5/) · [0.6](../legacy/docs/audits/0.6/) ·
+[0.7](../legacy/docs/audits/0.7/) · [0.8](../legacy/docs/audits/0.8/) ·
+[backlog de migração](../legacy/docs/audits/migration/AUDIT_MIGRATION_BACKLOG.md).
 Revisões visuais e arquiteturais ficam em [reviews](reviews/). Artefatos de gate
-permanecem em `artifacts/`, fora da documentação narrativa.
+ficam em `artifacts/` (0.9 e 0.10) e `legacy/artifacts/` (até 0.8), fora da
+documentação narrativa; os scripts que os produzem e verificam estão descritos em
+[`scripts/`](../scripts/README.md).
 
 ## Referências
 
@@ -69,5 +72,6 @@ permanecem em `artifacts/`, fora da documentação narrativa.
 
 ## Histórico
 
-[Legado](legacy/README.md) preserva propostas substituídas para rastreabilidade.
+[Legado](../legacy/README.md) preserva versões encerradas e propostas substituídas
+para rastreabilidade.
 Nada ali substitui o roadmap, as especificações ou a validação vigentes.

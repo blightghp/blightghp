@@ -3,7 +3,7 @@
 **Revisão:** 10 · R10-D validado em Three.js 0.185/WebGL · produto 0.9.0
 
 Este documento incorpora e substitui o antigo contrato visual da proposta 0.8,
-preservado em [`docs/legacy/specs`](../legacy/specs/VISUAL-SPEC-v0.8-proposal.md).
+preservado em [`legacy/docs/specs`](../../legacy/docs/specs/VISUAL-SPEC-v0.8-proposal.md).
 Ele regula scene graph, materiais, animações, assets, camadas, cortes e prova de
 fidelidade entre estado calculado e estado mostrado.
 
@@ -533,4 +533,4 @@ degradação reduz qualidade/cadência visual; nunca equações.
 Capturas de pixel complementam, mas não substituem, prova estrutural. O estado
 0.8 fecha tokens, sinal, proveniência, bindings estruturais, pixel→estado
 renderizado e baseline físico dentro dos envelopes documentados em
-[AUDIT_0.8_GRAPHICS.md](../audits/0.8/AUDIT_0.8_GRAPHICS.md).
+[AUDIT_0.8_GRAPHICS.md](../../legacy/docs/audits/0.8/AUDIT_0.8_GRAPHICS.md).

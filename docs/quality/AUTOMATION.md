@@ -38,7 +38,7 @@ humana exigida pelo ruleset.
 6. Novo writer precisa compartilhar ou justificar outro lock, limitar arquivos
   no `git add`, nunca fazer push direto para `main`, abrir ou atualizar PR sem
   aprová-lo ou mesclá-lo e disparar CI na respectiva cabeça; deve também ser incluído em
-   `scripts/verify_automation_policy.js`.
+   `scripts/verify/verify_automation_policy.js`.
 
 Execute `npm run verify:automation` para verificar essas invariantes e a
 cobertura de Dependabot, agentes e toolchains.

@@ -6,7 +6,7 @@ dois workspaces Cargo independentes: a raiz é o BRAIN PRO científico/Web/Tauri
 atravessar essa fronteira.
 
 Trate `docs/specifications/` e `docs/quality/VALIDATION.md` como contratos; use
-`docs/legacy/` somente como histórico. Preserve determinismo, unidades, hashes,
+`legacy/` somente como histórico e evidência de versões encerradas. Preserve determinismo, unidades, hashes,
 schemas, acessibilidade, proveniência e o caráter ilustrativo/não clínico da
 visualização. Não edite bindings Wasm ou artefatos do perfil manualmente.
 

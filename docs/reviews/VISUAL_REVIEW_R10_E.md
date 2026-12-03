@@ -9,7 +9,7 @@
 Esta revisão compara as capturas R10-E com a
 [revisão R10-D](VISUAL_REVIEW_R10_D.md), uma classe de fotografia/seção e uma
 classe de render didático/atlas listadas nas
-[diretivas R10-E](../planning/NEXT_STAGE_R10_E.md). As referências externas são
+[diretivas R10-E](../planning/web/NEXT_STAGE_R10_E.md). As referências externas são
 alvos de linguagem visual; seus pixels, malhas e dados não são importados.
 
 Escala: 0 = quebrado; 1 = esquemático/rudimentar; 2 = ilustração de macroforma
