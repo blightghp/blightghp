@@ -3,7 +3,7 @@
 **Revisão:** 4 · 16 de dezembro de 2026 · reorientação gráfica para meshes, camadas e películas ([PADR-007](../specifications/prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas))
 **Revisões anteriores:** rev. 3 (3 de dezembro de 2026, reinício do programa nativo) · [rev. 2, 21 de agosto de 2026](../../legacy/docs/roadmaps/ROADMAP-v0.10-rev2.md)
 
-**Trilha ativa:** PROMETHEUS · **Fase atual:** PX-0 · Reinício · **Próximo gate:** PX-0.3
+**Trilha ativa:** PROMETHEUS · **Fase atual:** PX-0 · Reinício · **Próximo gate:** promoção de PX-0 pelo CI nativo (`Rust · PROMETHEUS`, Linux e Windows)
 
 **BRAIN PRO Web:** `0.9.0` publicado, baseline científica `0.8`, trilha em
 manutenção ([PADR-004](../specifications/prometheus/DECISIONS.md#padr-004--trilha-web-em-manutenção))
@@ -79,8 +79,14 @@ flowchart LR
 | :-- | :-- | :-- |
 | PX-0.1 | workspace em camadas, `prometheus-bridge`, verificador de camadas, documentação consolidada | implementado em 2026-12-03; aguarda CI nativo |
 | PX-0.2 | `error`, `math`, `alloc` e `ecs` herdam `[lints] workspace = true` sem `unwrap`/`expect`/`panic`, consolidando a fundação L0/L1 que sustentará falhas `AssetIo`, `Aabb`/transformações de meshes, arena zero-alloc e arquétipos `Mesh + Layer + MaterialFilm` | implementado em 2026-12-16; aguarda CI nativo ([auditoria](../audits/prometheus/AUDIT_PX-0.2.md)) |
-| PX-0.3 | fachada sem tipo emprestado: `prometheus-math` deixa de expor `glam` em campo público; checker de API pública | **próximo imediato** |
+| PX-0.3 | fachada sem tipo emprestado: `prometheus-math` deixa de expor `glam` (tipos opacos com campo privado, API própria e `Option` nos construtores falíveis); verificador de API pública com inventário versionado e empréstimos registrados | implementado em 2026-12-17; aguarda CI nativo ([auditoria](../audits/prometheus/AUDIT_PX-0.3.md)) |
 | PX-0.4 | [licença reservada](../specifications/prometheus/DECISIONS.md#padr-006--licença-reservada) e `verify:reserved` com lista local de termos | implementado em 2026-12-03 |
+
+Os quatro cortes de PX-0 estão implementados e nenhum corte de implementação
+resta na fase. **PX-0 é promovida — e PX-1.1 pode abrir — quando o job de CI
+`Rust · PROMETHEUS` (Linux e Windows) passa sobre eles**: é a única condição
+pendente, pois `cargo test` e `cargo clippy` nativos só têm veredito no CI. Até
+lá, vale o WIP 1: nenhum corte de PX-1 começa.
 
 #### PX-1 a PX-4 — microfases reorientadas ([PADR-007](../specifications/prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas))
 
@@ -124,7 +130,7 @@ anatômica em código).
 | Dimensão | Evidência mínima |
 | :-- | :-- |
 | funcional | testes, fixture/replay e, quando houver ciência, comparação dos hashes |
-| fronteira | `npm run verify:prometheus` e revisão de API pública |
+| fronteira | `npm run verify:prometheus`, `npm run verify:prometheus-api` (inventário de API pública) e revisão de API pública |
 | segurança | entradas, limites, dependências/licenças/advisories, segredos, `unsafe`, rollback |
 | desempenho | ambiente, aquecimento, amostras, p50/p95, CPU/GPU/memória/build |
 | visual | matriz de vistas, referências atribuídas, captura anterior, limites epistemológicos |

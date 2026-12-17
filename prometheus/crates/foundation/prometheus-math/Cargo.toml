@@ -7,6 +7,10 @@ edition.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 
+[features]
+default = []
+# Rollback transitório por um ciclo (PX-0.3): restaura Deref para glam quando ativado explicitamente.
+legacy-glam-deref = []
 
 [dependencies]
 glam = { workspace = true }

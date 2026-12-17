@@ -82,6 +82,7 @@ Gates PROMETHEUS:
 
 ```bash
 npm run verify:prometheus
+npm run verify:prometheus-api
 cargo test --manifest-path prometheus/Cargo.toml --locked --workspace --all-targets
 cargo clippy --manifest-path prometheus/Cargo.toml --locked --workspace --all-targets -- -D warnings
 ```

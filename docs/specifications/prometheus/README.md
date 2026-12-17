@@ -13,7 +13,7 @@ escrever nela.
 > [política de tecnologia reservada](RESERVED_TECHNOLOGY.md).
 
 **Revisão do programa:** reinício de 3 de dezembro de 2026 ([PADR-001](DECISIONS.md#padr-001--reinício-e-workspace-em-camadas)).
-**Fase atual:** PX-0 · Reinício (próximo gate: PX-0.3). **Próxima:** PX-1 · Ponte.
+**Fase atual:** PX-0 · Reinício (próximo gate: promoção pelo CI nativo; PX-0.1 a PX-0.4 implementados). **Próxima:** PX-1 · Ponte.
 
 ## Em uma tela
 
@@ -22,7 +22,7 @@ escrever nela.
 | o que é | um renderizador de hobby, leve, determinístico onde importa e auditável sempre |
 | o que não é | ciência, instrumento clínico ou vitrine de efeitos |
 | onde está | [`prometheus/`](../../../prometheus/README.md) — workspace Cargo independente |
-| como se prova | `npm run verify:prometheus` + `cargo fmt`, `cargo test`, `cargo clippy` dentro de `prometheus/` |
+| como se prova | `npm run verify:prometheus` e `npm run verify:prometheus-api` + `cargo fmt`, `cargo test`, `cargo clippy` dentro de `prometheus/` |
 | como cresce | fases PX-0…PX-6, uma de cada vez, cada uma com prova observável e rollback |
 | licença | todos os direitos reservados; leitura permitida, uso exige autorização |
 
@@ -31,7 +31,7 @@ escrever nela.
 | Crate | Camada | Papel | Estado |
 | :-- | :-- | :-- | :-- |
 | `prometheus-error` | L0 | taxonomia de erros | existente; lints do workspace herdados (PX-0.2) |
-| `prometheus-math` | L0 | vetores, matrizes, transformações | existente; lints herdados (PX-0.2); dívida de fachada (PX-0.3) |
+| `prometheus-math` | L0 | vetores, matrizes, transformações | existente; lints herdados (PX-0.2); tipos próprios sem `glam` na API pública (PX-0.3) |
 | `prometheus-alloc` | L0 | arena de quadro com duas extremidades | existente; lints herdados (PX-0.2) |
 | `prometheus-ecs` | L1 | ECS por arquétipos | existente; lints herdados (PX-0.2) |
 | `prometheus-bridge` | L1 | porta de extração e sequenciador fail-closed | **novo em PX-0** |

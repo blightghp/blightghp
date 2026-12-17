@@ -653,6 +653,8 @@ cargo check -p brain-wasm --target wasm32-unknown-unknown
 cargo fmt --manifest-path prometheus/Cargo.toml --all -- --check
 cargo test --manifest-path prometheus/Cargo.toml --workspace --all-targets
 cargo clippy --manifest-path prometheus/Cargo.toml --workspace --all-targets -- -D warnings
+npm run verify:prometheus
+npm run verify:prometheus-api
 npm run typecheck
 npm run verify:automation
 npx vitest run
@@ -675,9 +677,12 @@ captura será escrita; a atualização versionada exige revisão visual e commit
 separado da implementação testada.
 
 Os gates do workspace PROMETHEUS são independentes dos comandos Cargo da raiz.
-O CI os executa em Linux e Windows. A política operacional, o lock comum dos
-bots de escrita e a cobertura de Dependabot são verificadas por
-`npm run verify:automation` e documentadas em
+O CI os executa em Linux e Windows. `npm run verify:prometheus-api` compara a
+API pública de `prometheus-core` com `prometheus/fixtures/public-api-v1.json` e
+recusa tipo de terceiro fora dos empréstimos registrados; a fixture só muda por
+`node scripts/verify/verify_prometheus_api.js --write`, em commit revisado. A
+política operacional, o lock comum dos bots de escrita e a cobertura de
+Dependabot são verificadas por `npm run verify:automation` e documentadas em
 [AUTOMATION.md](AUTOMATION.md).
 
 ## Gate de promoção 0.8 · concluído

@@ -35,10 +35,14 @@ Cada corte abaixo é um contrato. Um corte só começa com o anterior promovido.
 
 | Campo | Conteúdo |
 | :-- | :-- |
-| problema | `pub struct Vec2(pub glam::Vec2)` expõe o tipo de terceiro pela fachada; a troca de `glam` vira quebra de API |
-| escopo | campos privados, construtores e acessores próprios; inventário da API pública por `rustdoc` JSON versionado como fixture |
-| prova | fixture de API pública; mudança de assinatura sem atualizar a fixture reprova o CI |
-| rollback | manter os newtypes antigos atrás de *feature* por um ciclo |
+| problema | `pub struct Vec2(pub glam::Vec2)` expõe o tipo de terceiro pela fachada; a troca de `glam` vira quebra de API, e o PX-005 («nenhum tipo emprestado atravessa a fachada») não tinha verificação mecânica |
+| valor | uma fachada estável diante de trocas de implementação, e a DEPP-001 imposta por máquina em vez de por revisão |
+| escopo | `prometheus-math`: `Vec2`, `Vec3`, `Vec4`, `Quat`, `Mat3` e `Mat4` com campo privado, `#[repr(transparent)]` e API própria (construtores, acessores, operadores, `try_normalize`, `look_at_rh` e `perspective_rh` devolvendo `Option`); `Transform` (48 B) e `Aabb` (32 B) mantêm o layout; feature `legacy-glam-deref`, desligada por padrão e não habilitada por nenhum membro. `scripts/verify/verify_prometheus_api.js`: inventário determinístico da API pública da fachada contra `prometheus/fixtures/public-api-v1.json`, e a checagem DEPP-001 (`glam` proibido sem exceção; `wgpu`, `winit`, `bytemuck` e `blake3` só nos módulos de `REGISTERED_FACADE_BORROWS`, cada um com motivo e fase de revisão) |
+| fora de escopo | refatorar `gpu`, `window`, `ecs` ou `testkit`: os empréstimos registrados são dívida declarada, com revisão em PX-2; crate novo; dependência nova |
+| prova | `npm run verify:prometheus-api` com controles negativos (assinatura alterada; `glam::Vec2` reintroduzido na fachada); testes do verificador; testes de layout, `Pod` e bits IEEE de `prometheus-math`; `cargo test` e `cargo clippy` nativos no job PROMETHEUS do CI |
+| nota factual | `rustdoc --output-format json` exige `-Z unstable-options` no toolchain estável fixado (1.97.1); habilitá-lo pediria nightly ou `RUSTC_BOOTSTRAP`, ambos vetados. O inventário sai, portanto, de um analisador sintático próprio em Node, sem dependência e sem compilador, que **falha fechado** diante do que não interpreta (macros em posição de item, `#[path]`, `cfg_attr`, predicados `cfg` além de `test` e `feature`, `union`, blocos `extern`). Não é análise semântica: reavaliar quando o formato JSON estabilizar |
+| rollback | ligar `legacy-glam-deref` restaura o acesso à API do `glam` por `Deref` (não restaura o campo público nem `From`); um ciclo, depois a feature sai. Reverter o commit restaura os newtypes anteriores |
+| estado | implementado em 2026-12-17; `cargo test` e `cargo clippy` nativos `BLOQUEADO` localmente (sem linker MSVC); a prova é o job PROMETHEUS do CI, ainda não executado sobre este corte; ver [auditoria](../audits/prometheus/AUDIT_PX-0.3.md) |
 
 ## PX-0.4 · Licença reservada e varredura de termos
 

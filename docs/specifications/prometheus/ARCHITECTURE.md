@@ -19,6 +19,7 @@ visual em evidência.
 | três documentos de arquitetura contraditórios | uma arquitetura, um roadmap, um registro de decisões |
 | `engine/` com oito crates em diretório plano | `prometheus/crates/<camada>/<crate>`: a posição física declara a camada |
 | camadas descritas em prosa, `window` (L1) dependendo de `gpu` (L2) | camadas verificadas por `npm run verify:prometheus` (PX-L01…L08) |
+| `pub struct Vec2(pub glam::Vec2)`: o tipo de terceiro era a API da fachada | inventário da API pública versionado e verificado por `npm run verify:prometheus-api` (API-1…API-3, §3.2) |
 | `RenderExtractable` sem consumidor | contrato `prometheus-bridge` com porta somente leitura e admissão fail-closed |
 | fases nomeadas pelo efeito prometido | fases definidas por prova observável |
 | vocabulário do produto dentro do motor (título “BRAIN PRO” na janela) | motor agnóstico; produto vive em `apps/` |
@@ -31,7 +32,7 @@ visual em evidência.
 | PX-002 | **Proveniência obrigatória.** Todo objeto apresentado declara `STATE`, `TOPOLOGY` ou `DECORATION`; só `STATE` carrega valor publicado. Herda GFX-002. |
 | PX-003 | **Camada é posição.** Um crate em `crates/<camada>/` depende apenas de camadas menores ou da mesma camada. Ciclos são impossíveis pelo Cargo; subidas são recusadas pelo verificador. |
 | PX-004 | **Motor agnóstico.** Crates de motor não contêm vocabulário de produto ou anatomia (PX-L08). Produto vive em `apps/` e, a partir de PX-3, na camada `product` criada por decisão própria. |
-| PX-005 | **Uma fachada.** Consumidores externos importam `prometheus-core`. Nenhum tipo emprestado atravessa a fachada sem decisão registrada (dívida aberta: PX-0.3). |
+| PX-005 | **Uma fachada.** Consumidores externos importam `prometheus-core`. Nenhum tipo emprestado atravessa a fachada sem decisão registrada: `glam` não atravessa de forma alguma, e os empréstimos que restam estão listados na [política de dependências](DEPENDENCY_POLICY.md#21--empréstimos-registrados-na-fachada) e verificados por máquina (§3.2). |
 | PX-006 | **Sem `unsafe`.** O workspace proíbe `unsafe`; uma exceção exigiria decisão, comentário `SAFETY`, Miri quando aplicável e inventário versionado. |
 | PX-007 | **Determinismo nomeado.** Cada laço declara seu domínio de determinismo (§7) e a prova que o sustenta. |
 | PX-008 | **GPU não é autoridade.** Resultado de shader nunca retorna para a simulação. |
@@ -82,6 +83,27 @@ prometheus/
 O verificador roda em `npm run check` e no job PROMETHEUS do CI, nas duas
 plataformas. Seu próprio teste (`scripts/verify/verify_prometheus_layers.test.js`)
 prova cada recusa com um workspace sintético.
+
+### 3.2 · Superfície pública (`scripts/verify/verify_prometheus_api.js`)
+
+| Regra | Recusa |
+| :-- | :-- |
+| API-1 | módulo, constante, alias, struct (campos públicos e `#[repr]`), enum, trait, função, método ou impl da fachada que difira de `prometheus/fixtures/public-api-v1.json`; a fixture só muda por `node scripts/verify/verify_prometheus_api.js --write`, em commit revisado |
+| API-2 | tipo de terceiro na superfície pública: `glam` sempre; `wgpu`, `winit`, `bytemuck`, `blake3` e qualquer outro fora dos módulos da [tabela de empréstimos registrados](DEPENDENCY_POLICY.md#21--empréstimos-registrados-na-fachada) |
+| API-3 | empréstimo registrado que deixou de aparecer: a lista só encolhe |
+
+O verificador lê o código-fonte com um tokenizador e um analisador de itens
+próprios (Node puro, sem dependência e sem compilador), porque
+`rustdoc --output-format json` exige `-Z unstable-options` no toolchain estável
+fixado e o programa veta nightly e `RUSTC_BOOTSTRAP`. Itens sob `#[cfg(test)]` e
+sob *feature* desligada ficam fora do inventário; uma *feature* que algum membro
+habilite entra nele, de modo que ligar `legacy-glam-deref` na fachada reprova por
+`glam`. O que o analisador não interpreta (macro em posição de item, `#[path]`,
+`cfg_attr`, predicado `cfg` além de `test` e `feature`, `union`, bloco `extern`,
+reexportação com renomeação) reprova em vez de ser ignorado: a análise é
+sintática, não semântica. Roda em `npm run check` e no job PROMETHEUS do CI;
+`scripts/verify/verify_prometheus_api.test.js` prova cada recusa com workspaces
+sintéticos.
 
 ## 4 · Fluxo de dados
 
