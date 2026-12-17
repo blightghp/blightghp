@@ -10,15 +10,17 @@
 
 ## `$ whoami`
 
-**Linguista formalista e engenheiro de software.** Trato a linguagem humana como
-objeto formal — uma gramática é uma teoria de uma língua — e trato software com o
-mesmo critério: um sistema de tipos é uma gramática de programas, e um teste que
-reprova o build é a forma mais honesta de dizer *agramatical*.
+**Linguista formalista e engenheiro de software.** Tomo a linguagem humana, antes
+de tudo, como objeto formal — uma gramática é, a rigor, uma teoria de uma língua —
+e submeto o software ao mesmo crivo: um sistema de tipos não passa de uma
+gramática de programas, de modo que o teste que reprova o build é, por assim
+dizer, a maneira mais honesta de declarar algo *agramatical*.
 
-Trabalho na fronteira em que a lógica encontra a linguagem, a computação
-encontra a biologia e o rigor formal precisa conviver com ambiguidade,
-historicidade e com a complexidade dos fenômenos humanos. Uso código para
-pensar, mas recuso reduzir um fenômeno àquilo que é mais fácil medir.
+Não obstante, trabalho naquela fronteira em que a lógica encontra a linguagem e a
+computação encontra a biologia, ou seja, num terreno em que o rigor formal
+precisa, sem abrir mão de si, conviver com a ambiguidade, com a historicidade e
+com a complexidade própria dos fenômenos humanos. Uso código para pensar. Recuso,
+contudo, reduzir um fenômeno àquilo que é mais fácil medir.
 
 ```rust
 #![forbid(unsafe_code)]
@@ -44,13 +46,15 @@ impl Researcher for Blightghp {
     </td>
     <td width="52%">
       <samp>// derivação</samp><br />
-      Escrevo Rust como quem escreve uma derivação: cada passo licenciado, nenhum
-      passo gratuito, nenhuma conclusão sem prova. O que não passa no
-      verificador não existe — e o que passa ainda precisa de evidência.
+      Escrevo Rust como quem escreve uma derivação, posto que ali cada passo
+      precisa estar licenciado: nenhum passo gratuito, nenhuma conclusão sem
+      prova. O que não passa no verificador simplesmente não existe — e o que
+      passa, mesmo assim, ainda precisa de evidência.
       <br /><br />
       <samp>// posição</samp><br />
-      Privacidade é condição de liberdade, criptografia é ferramenta pública e
-      nenhuma infraestrutura é neutra diante do autoritarismo.
+      Privacidade é condição de liberdade; criptografia, uma ferramenta pública.
+      E nenhuma infraestrutura, por mais técnica que se pretenda, é neutra
+      diante do autoritarismo.
     </td>
     <td width="24%" align="center">
       <img src="assets/profile/sigil-rustacean.svg" width="160" alt="WARNING! RUSTACEAN HERE — caranguejo vermelho em placa de perigo escura" />
@@ -62,25 +66,26 @@ impl Researcher for Blightghp {
 
 | | Campo | O que ele faz neste percurso |
 | :-: | :-- | :-- |
-| `Σ` | **sintaxe, semântica e lógica** | arquitetura da gramática — sintaxe de base gerativa, cartografia e nanossintaxe —, semântica formal e lógica: a linguagem como matriz para mapear como a mente organiza e computa informação |
-| `∂` | **cognição e biologia** | mecanismos cognitivos e neurais da aprendizagem: onde o modelo formal encontra o substrato e onde a intervenção educacional precisa de fundamento |
-| `μ` | **matemática e dados** | álgebra, cálculo, estatística e *machine learning* como instrumentos para testar hipóteses sobre processamento linguístico — nunca para substituí-las |
-| `λ` | **engenharia e PLN** | Rust, WebAssembly, `wgpu`, Tauri e TypeScript: sistemas determinísticos que transformam teoria em ferramenta de avaliação e intervenção na aprendizagem |
+| `Σ` | **sintaxe, semântica e lógica** | a arquitetura da gramática — sintaxe de base gerativa, cartografia e nanossintaxe —, a semântica formal e a lógica: a linguagem tomada como matriz, isto é, como o lugar a partir do qual se mapeia o modo como a mente organiza e computa informação |
+| `∂` | **cognição e biologia** | os mecanismos cognitivos e neurais da aprendizagem, ou melhor, o ponto em que o modelo formal encontra seu substrato e em que a intervenção educacional, para não ser arbitrária, precisa de fundamento |
+| `μ` | **matemática e dados** | álgebra, cálculo, estatística e *machine learning* como instrumentos para pôr à prova hipóteses sobre o processamento linguístico — jamais para substituí-las |
+| `λ` | **engenharia e PLN** | Rust, WebAssembly, `wgpu`, Tauri e TypeScript: sistemas determinísticos por meio dos quais a teoria se converte em ferramenta de avaliação e de intervenção na aprendizagem |
 
 ## `$ ./prometheus --status`
 
-**PROMETHEUS** é meu projetinho de fim de semana: um renderizador pequeno em
-Rust e `wgpu`, feito para ser **leve e econômico** — rodar bem em GPU comum,
-gastar pouca memória e não desperdiçar quadro. Ele desenha o estado de uma
-simulação determinística **sem jamais escrever nela** e verifica as próprias
-camadas por máquina. Sem pressa: uma fase de cada vez, cada uma com prova.
+**PROMETHEUS** é meu projetinho de fim de semana: um renderizador pequeno, escrito
+em Rust e `wgpu` e pensado para ser **leve e econômico** — vale dizer, para rodar
+bem em GPU comum, gastar pouca memória e não desperdiçar quadro. Ele desenha o
+estado de uma simulação determinística **sem jamais escrever nela** e tem as
+próprias camadas verificadas por máquina. Sem pressa. Uma fase de cada vez, e
+cada uma com a sua prova.
 
 ```text
-PX-0  REINÍCIO       [■□□□]  em andamento   camadas físicas · ponte fail-closed · verificador
+PX-0  REINÍCIO       [■■■■]  em andamento   camadas físicas · ponte fail-closed · API pública verificada
 PX-1  PONTE          [    ]  planejado      ciência sem janela · cinco hashes · duas plataformas
-PX-2  PRIMEIRA LUZ   [    ]  planejado      grafo de quadro · VRAM volta a zero · selo de proveniência
-PX-3  ATLAS          [    ]  planejado      anatomia espelhada da Web com o mesmo hash de geometria
-PX-4  MATÉRIA        [    ]  planejado      umidade · translucidez · camadas — tudo DECORATION
+PX-2  PRIMEIRA LUZ   [    ]  planejado      substrato mesh/camada/película · VRAM volta a zero · selo
+PX-3  ATLAS          [    ]  planejado      meshes auditados · proxies de corte · pilha de camadas
+PX-4  MATÉRIA        [    ]  planejado      películas de tecido, umidade, translucidez e seção — sem mentir
 PX-5  ESCALA         [    ]  condicionado   cenas maiores sem perder leveza
 PX-6  FOGO · 1.0     [    ]  condicionado   host, build reproduzível, acessibilidade, auditoria Web × nativo
 ```
@@ -98,9 +103,9 @@ PX-6  FOGO · 1.0     [    ]  condicionado   host, build reproduzível, acessibi
   <img src="assets/activity_flow.svg?v=5" width="850" alt="Contribuições públicas no GitHub como fluxo longitudinal de produção" />
 </div>
 
-<sub>Traço longitudinal do trabalho público, gerado localmente a partir da API
-GraphQL oficial do GitHub, sem SVG remoto, a cada dia e a cada <code>push</code>
-em <code>main</code>. Ele não inventa atividade anterior ao Git.</sub>
+<sub>Traço longitudinal do trabalho público, gerado localmente — sem SVG remoto —
+a partir da API GraphQL oficial do GitHub, a cada dia e a cada <code>push</code>
+em <code>main</code>. Nada aqui antecede o Git: ele não inventa atividade.</sub>
 
 ## `$ open ./brain-pro`
 
@@ -110,14 +115,14 @@ em <code>main</code>. Ele não inventa atividade anterior ao Git.</sub>
   <img src="assets/brain.gif?v=ca763b8dc1ae" width="760" alt="BRAIN PRO com superfície encefálica procedural e seis vistas interativas" />
 </a>
 
-<sub>▲ Captura versionada do <strong>BRAIN PRO</strong> Web/Fallback (R10-E): superfície procedural, material regional, luz reversível e seis vistas. O <a href="assets/brain-gif.json">manifesto</a> fixa a captura ao commit de origem, ao motor Rust/Wasm, à ABI v8 e a cinco hashes auditados. A imagem é ilustrativa, não clínica, e não documenta o renderizador nativo.</sub>
+<sub>▲ Captura versionada do <strong>BRAIN PRO</strong> Web/Fallback (R10-E): superfície procedural, material regional, luz reversível e seis vistas. O <a href="assets/brain-gif.json">manifesto</a> amarra a captura ao commit de origem, ao motor Rust/Wasm, à ABI v8 e a cinco hashes auditados. A imagem é ilustrativa (não clínica) e não documenta o renderizador nativo.</sub>
 
 </div>
 
-O **BRAIN PRO** é um caderno de aprendizagem executável sobre cérebro,
-modelagem matemática e sistemas: um motor determinístico em Rust/Wasm calcula,
-uma leitura espacial apresenta, e o que ainda é hipótese continua rotulado como
-hipótese. [Abrir o experimento](https://blightghp.github.io/blightghp/) ·
+O **BRAIN PRO** é um caderno de aprendizagem executável sobre cérebro, modelagem
+matemática e sistemas, no qual um motor determinístico em Rust/Wasm calcula, uma
+leitura espacial apresenta e aquilo que ainda é hipótese permanece, sem disfarce,
+rotulado como hipótese. [Abrir o experimento](https://blightghp.github.io/blightghp/) ·
 [visão operacional](docs/BRAIN_PRO.md) · [documentação](docs/README.md)
 
 ## `$ ping`
