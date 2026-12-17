@@ -24,10 +24,13 @@ prometheus/
 ```
 
 Um crate só depende de camadas menores ou da mesma camada. Somente `apps/`
-pode ligar `brain-engine`. Essas regras são verificadas, não sugeridas:
+pode ligar `brain-engine`. Essas regras são verificadas, não sugeridas, e a API
+pública de `prometheus-core` também: nenhum tipo de `glam` a atravessa, e os
+demais empréstimos estão registrados em `fixtures/public-api-v1.json`.
 
 ```bash
 npm run verify:prometheus
+npm run verify:prometheus-api
 ```
 
 ## Gates
@@ -50,6 +53,10 @@ testes nativos exigem o linker da plataforma (MSVC no Windows).
   `publish.workspace = true`.
 - Nova dependência: [política de dependências](../docs/specifications/prometheus/DEPENDENCY_POLICY.md)
   e lockfile no mesmo commit.
+- Mudou a API pública de `prometheus-core`: regenere o inventário com
+  `node scripts/verify/verify_prometheus_api.js --write` e revise o diff da
+  fixture no mesmo commit; o verificador se recusa a gravar enquanto houver tipo
+  de terceiro fora da tabela de empréstimos registrados.
 - Material reservado nunca entra aqui:
   [tecnologia reservada](../docs/specifications/prometheus/RESERVED_TECHNOLOGY.md).
   Dependências `git` ou `path` para fora do repositório são recusadas.

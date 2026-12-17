@@ -1,0 +1,599 @@
+{
+  "schema": "prometheus-public-api/1",
+  "facade": "prometheus-core",
+  "borrows": {
+    "blake3": [
+      "testkit"
+    ],
+    "bytemuck": [
+      "alloc",
+      "ecs",
+      "math"
+    ],
+    "wgpu": [
+      "gpu",
+      "window"
+    ],
+    "winit": [
+      "window"
+    ]
+  },
+  "items": {
+    "prometheus_core": [
+      "crate prometheus_core"
+    ],
+    "prometheus_core::ENGINE_NAME": [
+      "const ENGINE_NAME: &str = \"PROMETHEUS\""
+    ],
+    "prometheus_core::ENGINE_VERSION": [
+      "const ENGINE_VERSION: &str"
+    ],
+    "prometheus_core::alloc": [
+      "mod alloc"
+    ],
+    "prometheus_core::alloc::ArenaEnd": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] enum ArenaEnd { Frame, Level }"
+    ],
+    "prometheus_core::alloc::ArenaMarker": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct ArenaMarker { .. }"
+    ],
+    "prometheus_core::alloc::DEFAULT_FRAME_ARENA_BYTES": [
+      "const DEFAULT_FRAME_ARENA_BYTES: usize = 16 * 1024 * 1024"
+    ],
+    "prometheus_core::alloc::FrameArena": [
+      "#[derive(Debug)] struct FrameArena { .. }",
+      "impl FrameArena :: #[must_use] fn frame_used(&self) -> usize",
+      "impl FrameArena :: #[must_use] fn level_used(&self) -> usize",
+      "impl FrameArena :: #[must_use] fn mark(&self, end: ArenaEnd) -> ArenaMarker",
+      "impl FrameArena :: #[must_use] fn new(capacity: usize) -> Self",
+      "impl FrameArena :: #[must_use] fn remaining(&self) -> usize",
+      "impl FrameArena :: fn alloc(&mut self, end: ArenaEnd, layout: Layout) -> EngineResult<*mut u8>",
+      "impl FrameArena :: fn alloc_slice<T: Pod>(&mut self, end: ArenaEnd, count: usize) -> EngineResult<&mut [T]>",
+      "impl FrameArena :: fn reset_frame(&mut self)",
+      "impl FrameArena :: fn reset_level(&mut self)",
+      "impl FrameArena :: fn rewind(&mut self, marker: ArenaMarker) -> EngineResult<()>"
+    ],
+    "prometheus_core::bridge": [
+      "mod bridge"
+    ],
+    "prometheus_core::bridge::Admission": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct Admission { .. }",
+      "impl Admission :: #[must_use] const fn fingerprint(self) -> u64",
+      "impl Admission :: #[must_use] const fn generation(self) -> u64"
+    ],
+    "prometheus_core::bridge::BRIDGE_CONTRACT_VERSION": [
+      "const BRIDGE_CONTRACT_VERSION: u32 = 1"
+    ],
+    "prometheus_core::bridge::BridgeError": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] #[non_exhaustive] enum BridgeError { InvalidLabel { reason: &'static str }, InvalidSchemaVersion, DuplicateDomain { domain: &'static str }, DigestCapacityExceeded { capacity: usize }, EmptyDigestSet, NonFiniteTime, NegativeTime, SchemaMismatch { expected: SchemaId, found: SchemaId }, TickNotIncreasing { last: u64, found: u64 }, TimeRegressed, DomainSetChanged, GenerationExhausted }",
+      "impl fmt::Display for BridgeError",
+      "impl std::error::Error for BridgeError"
+    ],
+    "prometheus_core::bridge::Digest": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] struct Digest { .. }",
+      "impl Digest :: #[must_use] const fn domain(self) -> Label",
+      "impl Digest :: #[must_use] const fn value(self) -> u64"
+    ],
+    "prometheus_core::bridge::DigestSet": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct DigestSet { .. }",
+      "impl Default for DigestSet",
+      "impl DigestSet :: #[must_use] const fn empty() -> Self",
+      "impl DigestSet :: #[must_use] const fn is_empty(&self) -> bool",
+      "impl DigestSet :: #[must_use] const fn len(&self) -> usize",
+      "impl DigestSet :: #[must_use] fn get(&self, domain: Label) -> Option<u64>",
+      "impl DigestSet :: #[must_use] fn same_domains(&self, other: &Self) -> bool",
+      "impl DigestSet :: fn digests(&self) -> impl Iterator<Item = Digest> + '_",
+      "impl DigestSet :: fn with(mut self, domain: Label, value: u64) -> Result<Self, BridgeError>"
+    ],
+    "prometheus_core::bridge::ExtractionPort": [
+      "trait ExtractionPort",
+      "trait ExtractionPort :: fn extract(&self) -> Result<FrameHeader, BridgeError>",
+      "trait ExtractionPort :: fn schema(&self) -> SchemaId"
+    ],
+    "prometheus_core::bridge::FrameHeader": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct FrameHeader { .. }",
+      "impl FrameHeader :: #[must_use] const fn digests(&self) -> &DigestSet",
+      "impl FrameHeader :: #[must_use] const fn schema(&self) -> SchemaId",
+      "impl FrameHeader :: #[must_use] const fn tick(&self) -> u64",
+      "impl FrameHeader :: #[must_use] const fn time(&self) -> SimSeconds",
+      "impl FrameHeader :: #[must_use] fn fingerprint(&self) -> u64",
+      "impl FrameHeader :: fn new(schema: SchemaId, tick: u64, time: SimSeconds, digests: DigestSet) -> Result<Self, BridgeError>"
+    ],
+    "prometheus_core::bridge::FrameSequencer": [
+      "#[derive(Debug, Clone)] struct FrameSequencer { .. }",
+      "impl FrameSequencer :: #[must_use] const fn generation(&self) -> u64",
+      "impl FrameSequencer :: #[must_use] const fn last(&self) -> Option<&FrameHeader>",
+      "impl FrameSequencer :: #[must_use] const fn new(schema: SchemaId) -> Self",
+      "impl FrameSequencer :: #[must_use] const fn rejected(&self) -> u64",
+      "impl FrameSequencer :: #[must_use] const fn schema(&self) -> SchemaId",
+      "impl FrameSequencer :: fn admit(&mut self, header: FrameHeader) -> Result<Admission, BridgeError>"
+    ],
+    "prometheus_core::bridge::Label": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)] struct Label(_)",
+      "impl Label :: #[must_use] const fn as_str(self) -> &'static str",
+      "impl Label :: const fn new(text: &'static str) -> Result<Self, BridgeError>",
+      "impl fmt::Display for Label"
+    ],
+    "prometheus_core::bridge::MAX_DIGEST_DOMAINS": [
+      "const MAX_DIGEST_DOMAINS: usize = 8"
+    ],
+    "prometheus_core::bridge::MAX_LABEL_BYTES": [
+      "const MAX_LABEL_BYTES: usize = 32"
+    ],
+    "prometheus_core::bridge::Provenance": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)] #[non_exhaustive] enum Provenance { State, Topology, Decoration }",
+      "impl Provenance :: #[must_use] const fn as_str(self) -> &'static str",
+      "impl Provenance :: #[must_use] const fn carries_published_state(self) -> bool",
+      "impl fmt::Display for Provenance"
+    ],
+    "prometheus_core::bridge::SchemaId": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] struct SchemaId { .. }",
+      "impl SchemaId :: #[must_use] const fn name(self) -> Label",
+      "impl SchemaId :: #[must_use] const fn version(self) -> u32",
+      "impl SchemaId :: const fn new(name: Label, version: u32) -> Result<Self, BridgeError>",
+      "impl fmt::Display for SchemaId"
+    ],
+    "prometheus_core::bridge::SimSeconds": [
+      "#[derive(Debug, Clone, Copy)] struct SimSeconds(_)",
+      "impl Eq for SimSeconds",
+      "impl PartialEq for SimSeconds",
+      "impl SimSeconds :: #[must_use] const fn get(self) -> f64",
+      "impl SimSeconds :: #[must_use] const fn to_bits(self) -> u64",
+      "impl SimSeconds :: fn try_new(seconds: f64) -> Result<Self, BridgeError>"
+    ],
+    "prometheus_core::ecs": [
+      "mod ecs"
+    ],
+    "prometheus_core::ecs::Archetype": [
+      "#[derive(Debug)] struct Archetype { pub chunks: Vec<Chunk>, .. }",
+      "impl Archetype :: #[must_use] fn entity_count(&self) -> usize",
+      "impl Archetype :: #[must_use] fn signature(&self) -> &ArchetypeSignature",
+      "impl Archetype :: fn new(signature: ArchetypeSignature, component_sizes: Vec<usize>) -> Self"
+    ],
+    "prometheus_core::ecs::ArchetypeSignature": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)] struct ArchetypeSignature(_)",
+      "impl ArchetypeSignature :: #[must_use] const fn contains(&self, id: ComponentId) -> bool",
+      "impl ArchetypeSignature :: #[must_use] const fn empty() -> Self",
+      "impl ArchetypeSignature :: #[must_use] const fn intersects(&self, other: &Self) -> bool",
+      "impl ArchetypeSignature :: #[must_use] const fn is_subset_of(&self, other: &Self) -> bool",
+      "impl ArchetypeSignature :: #[must_use] const fn with(mut self, id: ComponentId) -> Self",
+      "impl ArchetypeSignature :: #[must_use] const fn without(mut self, id: ComponentId) -> Self"
+    ],
+    "prometheus_core::ecs::Chunk": [
+      "#[derive(Debug)] #[repr(align(16384))] struct Chunk { pub entities: Vec<Entity>, pub columns: Vec<Vec<u8>>, .. }",
+      "impl Chunk :: #[must_use] fn is_empty(&self) -> bool",
+      "impl Chunk :: #[must_use] fn len(&self) -> usize",
+      "impl Chunk :: fn new(component_sizes: Vec<usize>) -> Self",
+      "impl Chunk :: fn push(&mut self, entity: Entity, components_data: &[&[u8]])"
+    ],
+    "prometheus_core::ecs::CommandBuffer": [
+      "struct CommandBuffer { .. }",
+      "impl CommandBuffer :: #[must_use] fn new(capacity: usize) -> Self",
+      "impl CommandBuffer :: fn apply(&mut self, world: &mut World) -> EngineResult<()>",
+      "impl CommandBuffer :: fn despawn(&mut self, entity: Entity) -> EngineResult<()>",
+      "impl CommandBuffer :: fn spawn(&mut self) -> EngineResult<Entity>"
+    ],
+    "prometheus_core::ecs::Component": [
+      "trait Component: Copy + Send + Sync + bytemuck::Pod + 'static",
+      "trait Component :: fn component_id() -> ComponentId"
+    ],
+    "prometheus_core::ecs::ComponentId": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)] #[repr(transparent)] struct ComponentId(_)",
+      "impl ComponentId :: #[must_use] const fn index(self) -> u8",
+      "impl ComponentId :: #[must_use] const fn new(index: u8) -> Self"
+    ],
+    "prometheus_core::ecs::Entity": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)] #[repr(transparent)] struct Entity(_)",
+      "impl Entity :: #[must_use] const fn generation(&self) -> u32",
+      "impl Entity :: #[must_use] const fn index(&self) -> u32",
+      "impl Entity :: #[must_use] const fn new(index: u32, generation: u32) -> Self",
+      "impl Entity :: const NULL: Self"
+    ],
+    "prometheus_core::ecs::QueryPlan": [
+      "#[derive(Debug, Clone, Copy, Default)] struct QueryPlan { .. }",
+      "impl QueryPlan :: #[must_use] const fn exclude(self, id: ComponentId) -> Self",
+      "impl QueryPlan :: #[must_use] const fn matches(&self, archetype: &ArchetypeSignature) -> bool",
+      "impl QueryPlan :: #[must_use] const fn new() -> Self",
+      "impl QueryPlan :: #[must_use] const fn require(self, id: ComponentId) -> Self"
+    ],
+    "prometheus_core::ecs::World": [
+      "struct World { pub archetypes: Vec<Archetype>, .. }",
+      "impl Default for World",
+      "impl World :: #[must_use] fn entity_count(&self) -> usize",
+      "impl World :: #[must_use] fn is_alive(&self, entity: Entity) -> bool",
+      "impl World :: #[must_use] fn new() -> Self",
+      "impl World :: fn despawn(&mut self, entity: Entity) -> EngineResult<()>",
+      "impl World :: fn spawn(&mut self) -> EngineResult<Entity>"
+    ],
+    "prometheus_core::error": [
+      "mod error"
+    ],
+    "prometheus_core::error::EngineError": [
+      "#[derive(Debug, Error)] enum EngineError { NotImplemented { crate_name: &'static str, symbol: &'static str }, InvalidArgument { crate_name: &'static str, symbol: &'static str, reason: &'static str }, ResourceMissing { crate_name: &'static str, resource: &'static str }, ArenaExhausted { requested: usize, available: usize }, GraphicsDevice { reason: &'static str }, VramLeak { baseline: u64, current: u64 }, AssetIo { reason: &'static str }, WasmSandbox { reason: &'static str }, Serialization { crate_name: &'static str, reason: &'static str }, Concurrency { crate_name: &'static str, reason: &'static str } }",
+      "impl EngineError :: fn class(&self) -> ErrorClass"
+    ],
+    "prometheus_core::error::EngineResult": [
+      "type EngineResult<T> = core::result::Result<T, EngineError>"
+    ],
+    "prometheus_core::error::ErrorClass": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] enum ErrorClass { Degradable, FrameFatal, SessionFatal }"
+    ],
+    "prometheus_core::gpu": [
+      "mod gpu"
+    ],
+    "prometheus_core::gpu::ImportedTexture": [
+      "struct ImportedTexture<'view> { pub resource: ResourceId, pub view: &'view wgpu::TextureView }"
+    ],
+    "prometheus_core::gpu::PassResources": [
+      "struct PassResources<'executor, 'view> { .. }",
+      "impl PassResources<'_, '_> :: #[must_use] fn texture_view(&self, resource: ResourceId) -> Option<&wgpu::TextureView>"
+    ],
+    "prometheus_core::gpu::RenderContext": [
+      "#[derive(Debug)] struct RenderContext { pub instance: wgpu::Instance, pub adapter: wgpu::Adapter, pub device: wgpu::Device, pub queue: wgpu::Queue, pub vram_ledger: VramLedger }",
+      "impl RenderContext :: #[must_use] fn device(&self) -> &wgpu::Device",
+      "impl RenderContext :: #[must_use] fn queue(&self) -> &wgpu::Queue",
+      "impl RenderContext :: async fn new(backends: wgpu::Backends) -> EngineResult<Self>"
+    ],
+    "prometheus_core::gpu::RenderGraphExecutor": [
+      "struct RenderGraphExecutor { .. }",
+      "impl Default for RenderGraphExecutor",
+      "impl RenderGraphExecutor :: #[must_use] const fn new() -> Self",
+      "impl RenderGraphExecutor :: #[must_use] fn pool_stats(&self) -> RenderGraphPoolStats",
+      "impl RenderGraphExecutor :: #[must_use] fn with_capacity(logical_pool_slots: usize) -> Self",
+      "impl RenderGraphExecutor :: fn execute<'view, F>(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, plan: &CompiledGraph<'_>, imported: &[ImportedTexture<'view>], mut record: F) -> EngineResult<RenderGraphFrameSubmission> where F: for<'resources> FnMut(PassId, &PassResources<'resources, 'view>, &mut wgpu::CommandEncoder) -> EngineResult<()>"
+    ],
+    "prometheus_core::gpu::RenderGraphFrameSubmission": [
+      "#[derive(Debug)] struct RenderGraphFrameSubmission { pub submission: wgpu::SubmissionIndex, pub active_passes: usize, pub planned_barriers: usize, pub cross_queue_dependencies: usize }"
+    ],
+    "prometheus_core::gpu::RenderGraphPoolStats": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct RenderGraphPoolStats { pub textures: usize, pub bytes: u64 }"
+    ],
+    "prometheus_core::gpu::ResourceFactory": [
+      "#[derive(Debug)] struct ResourceFactory<'a> { .. }",
+      "impl<'a> ResourceFactory<'a> :: #[must_use] fn new(device: &'a wgpu::Device, ledger: &'a mut VramLedger) -> Self",
+      "impl<'a> ResourceFactory<'a> :: fn create_buffer(&mut self, _label: &str, desc: &wgpu::BufferDescriptor) -> EngineResult<wgpu::Buffer>",
+      "impl<'a> ResourceFactory<'a> :: fn create_texture(&mut self, _label: &str, desc: &wgpu::TextureDescriptor) -> EngineResult<wgpu::Texture>"
+    ],
+    "prometheus_core::gpu::VramLedger": [
+      "#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)] struct VramLedger { pub buffer_count: u64, pub buffer_bytes: u64, pub texture_count: u64, pub texture_bytes: u64 }",
+      "impl VramLedger :: #[must_use] fn live_bytes(&self) -> u64",
+      "impl VramLedger :: #[must_use] fn live_resources(&self) -> u64",
+      "impl VramLedger :: fn assert_baseline(&self) -> EngineResult<()>",
+      "impl VramLedger :: fn release_buffer(&mut self, size: u64)",
+      "impl VramLedger :: fn release_texture(&mut self, size: u64)",
+      "impl VramLedger :: fn track_buffer(&mut self, size: u64)",
+      "impl VramLedger :: fn track_texture(&mut self, size: u64)"
+    ],
+    "prometheus_core::math": [
+      "mod math"
+    ],
+    "prometheus_core::math::Aabb": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Pod, Zeroable)] #[repr(C)] struct Aabb { pub min: Vec3, pub pad_min: f32, pub max: Vec3, pub pad_max: f32 }",
+      "impl Aabb :: #[must_use] const fn from_point(point: Vec3) -> Self",
+      "impl Aabb :: #[must_use] fn center(&self) -> Vec3",
+      "impl Aabb :: #[must_use] fn contains_point(&self, point: Vec3) -> bool",
+      "impl Aabb :: #[must_use] fn half_extents(&self) -> Vec3",
+      "impl Aabb :: #[must_use] fn intersects(&self, other: &Self) -> bool",
+      "impl Aabb :: #[must_use] fn merge(&self, other: &Self) -> Self",
+      "impl Aabb :: #[must_use] fn try_new(min: Vec3, max: Vec3) -> Option<Self>"
+    ],
+    "prometheus_core::math::EPSILON": [
+      "const EPSILON: f32 = 1.0e-6"
+    ],
+    "prometheus_core::math::GRAVITY_Y": [
+      "const GRAVITY_Y: f32 = -9.81"
+    ],
+    "prometheus_core::math::Mat3": [
+      "#[derive(Clone, Copy, Debug, PartialEq, Default, Pod, Zeroable)] #[repr(transparent)] struct Mat3(_)",
+      "impl Mat3 :: #[must_use] const fn from_cols_array(columns: [f32; 9]) -> Self",
+      "impl Mat3 :: #[must_use] const fn to_cols_array(self) -> [f32; 9]",
+      "impl Mat3 :: const IDENTITY: Self"
+    ],
+    "prometheus_core::math::Mat4": [
+      "#[derive(Clone, Copy, Debug, PartialEq, Default, Pod, Zeroable)] #[repr(transparent)] struct Mat4(_)",
+      "impl Mat4 :: #[must_use] const fn from_cols_array(columns: [f32; 16]) -> Self",
+      "impl Mat4 :: #[must_use] const fn to_cols_array(self) -> [f32; 16]",
+      "impl Mat4 :: #[must_use] fn approx_eq(self, other: Self, epsilon: f32) -> bool",
+      "impl Mat4 :: #[must_use] fn from_scale(scale: Vec3) -> Self",
+      "impl Mat4 :: #[must_use] fn from_scale_rotation_translation(scale: Vec3, rotation: Quat, translation: Vec3) -> Self",
+      "impl Mat4 :: #[must_use] fn from_translation(translation: Vec3) -> Self",
+      "impl Mat4 :: #[must_use] fn look_at_rh(eye: Vec3, center: Vec3, up: Vec3) -> Option<Self>",
+      "impl Mat4 :: #[must_use] fn mul_vec4(self, vector: Vec4) -> Vec4",
+      "impl Mat4 :: #[must_use] fn perspective_rh(fov_y_radians: f32, aspect_ratio: f32, z_near: f32, z_far: f32) -> Option<Self>",
+      "impl Mat4 :: #[must_use] fn transform_point3(self, point: Vec3) -> Vec3",
+      "impl Mat4 :: #[must_use] fn transform_vector3(self, vector: Vec3) -> Vec3",
+      "impl Mat4 :: const IDENTITY: Self",
+      "impl Mul for Mat4",
+      "impl Mul for Mat4 :: type Output = Self"
+    ],
+    "prometheus_core::math::Quat": [
+      "#[derive(Clone, Copy, Debug, PartialEq, Default, Pod, Zeroable)] #[repr(transparent)] struct Quat(_)",
+      "impl Mul for Quat",
+      "impl Mul for Quat :: type Output = Self",
+      "impl Quat :: #[must_use] const fn from_xyzw(x: f32, y: f32, z: f32, w: f32) -> Self",
+      "impl Quat :: #[must_use] const fn to_array(self) -> [f32; 4]",
+      "impl Quat :: #[must_use] fn approx_eq(self, other: Self, epsilon: f32) -> bool",
+      "impl Quat :: #[must_use] fn mul_vec3(self, vector: Vec3) -> Vec3",
+      "impl Quat :: #[must_use] fn try_from_axis_angle(axis: Vec3, angle_radians: f32) -> Option<Self>",
+      "impl Quat :: #[must_use] fn try_normalize(self) -> Option<Self>",
+      "impl Quat :: const IDENTITY: Self"
+    ],
+    "prometheus_core::math::Transform": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Pod, Zeroable)] #[repr(C, align(16))] struct Transform { pub position: Vec3, pub pad_position: f32, pub rotation: Quat, pub scale: Vec3, pub pad_scale: f32 }",
+      "impl Default for Transform",
+      "impl Transform :: #[must_use] const fn from_translation(position: Vec3) -> Self",
+      "impl Transform :: #[must_use] const fn new(position: Vec3, rotation: Quat, scale: Vec3) -> Self",
+      "impl Transform :: #[must_use] fn to_matrix(&self) -> Mat4",
+      "impl Transform :: const IDENTITY: Self"
+    ],
+    "prometheus_core::math::Vec2": [
+      "#[derive(Clone, Copy, Debug, PartialEq, Default, Pod, Zeroable)] #[repr(transparent)] struct Vec2(_)",
+      "impl Add for Vec2",
+      "impl Add for Vec2 :: type Output = Self",
+      "impl AddAssign for Vec2",
+      "impl Mul<f32> for Vec2",
+      "impl Mul<f32> for Vec2 :: type Output = Self",
+      "impl Neg for Vec2",
+      "impl Neg for Vec2 :: type Output = Self",
+      "impl Sub for Vec2",
+      "impl Sub for Vec2 :: type Output = Self",
+      "impl SubAssign for Vec2",
+      "impl Vec2 :: #[must_use] const fn extend(self, z: f32) -> Vec3",
+      "impl Vec2 :: #[must_use] const fn from_array(components: [f32; 2]) -> Self",
+      "impl Vec2 :: #[must_use] const fn new(x: f32, y: f32) -> Self",
+      "impl Vec2 :: #[must_use] const fn splat(value: f32) -> Self",
+      "impl Vec2 :: #[must_use] const fn to_array(self) -> [f32; 2]",
+      "impl Vec2 :: #[must_use] const fn x(self) -> f32",
+      "impl Vec2 :: #[must_use] const fn y(self) -> f32",
+      "impl Vec2 :: #[must_use] fn approx_eq(self, other: Self, epsilon: f32) -> bool",
+      "impl Vec2 :: #[must_use] fn dot(self, other: Self) -> f32",
+      "impl Vec2 :: #[must_use] fn length(self) -> f32",
+      "impl Vec2 :: #[must_use] fn length_squared(self) -> f32",
+      "impl Vec2 :: #[must_use] fn lerp(self, other: Self, t: f32) -> Self",
+      "impl Vec2 :: #[must_use] fn max(self, other: Self) -> Self",
+      "impl Vec2 :: #[must_use] fn min(self, other: Self) -> Self",
+      "impl Vec2 :: #[must_use] fn try_normalize(self) -> Option<Self>",
+      "impl Vec2 :: const ONE: Self",
+      "impl Vec2 :: const ZERO: Self"
+    ],
+    "prometheus_core::math::Vec3": [
+      "#[derive(Clone, Copy, Debug, PartialEq, Default, Pod, Zeroable)] #[repr(transparent)] struct Vec3(_)",
+      "impl Add for Vec3",
+      "impl Add for Vec3 :: type Output = Self",
+      "impl AddAssign for Vec3",
+      "impl Mul<f32> for Vec3",
+      "impl Mul<f32> for Vec3 :: type Output = Self",
+      "impl Neg for Vec3",
+      "impl Neg for Vec3 :: type Output = Self",
+      "impl Sub for Vec3",
+      "impl Sub for Vec3 :: type Output = Self",
+      "impl SubAssign for Vec3",
+      "impl Vec3 :: #[must_use] const fn from_array(components: [f32; 3]) -> Self",
+      "impl Vec3 :: #[must_use] const fn new(x: f32, y: f32, z: f32) -> Self",
+      "impl Vec3 :: #[must_use] const fn splat(value: f32) -> Self",
+      "impl Vec3 :: #[must_use] const fn to_array(self) -> [f32; 3]",
+      "impl Vec3 :: #[must_use] const fn x(self) -> f32",
+      "impl Vec3 :: #[must_use] const fn y(self) -> f32",
+      "impl Vec3 :: #[must_use] const fn z(self) -> f32",
+      "impl Vec3 :: #[must_use] fn approx_eq(self, other: Self, epsilon: f32) -> bool",
+      "impl Vec3 :: #[must_use] fn cross(self, other: Self) -> Self",
+      "impl Vec3 :: #[must_use] fn dot(self, other: Self) -> f32",
+      "impl Vec3 :: #[must_use] fn extend(self, w: f32) -> Vec4",
+      "impl Vec3 :: #[must_use] fn length(self) -> f32",
+      "impl Vec3 :: #[must_use] fn length_squared(self) -> f32",
+      "impl Vec3 :: #[must_use] fn lerp(self, other: Self, t: f32) -> Self",
+      "impl Vec3 :: #[must_use] fn max(self, other: Self) -> Self",
+      "impl Vec3 :: #[must_use] fn min(self, other: Self) -> Self",
+      "impl Vec3 :: #[must_use] fn truncate(self) -> Vec2",
+      "impl Vec3 :: #[must_use] fn try_normalize(self) -> Option<Self>",
+      "impl Vec3 :: const ONE: Self",
+      "impl Vec3 :: const X: Self",
+      "impl Vec3 :: const Y: Self",
+      "impl Vec3 :: const Z: Self",
+      "impl Vec3 :: const ZERO: Self"
+    ],
+    "prometheus_core::math::Vec4": [
+      "#[derive(Clone, Copy, Debug, PartialEq, Default, Pod, Zeroable)] #[repr(transparent)] struct Vec4(_)",
+      "impl Add for Vec4",
+      "impl Add for Vec4 :: type Output = Self",
+      "impl AddAssign for Vec4",
+      "impl Mul<f32> for Vec4",
+      "impl Mul<f32> for Vec4 :: type Output = Self",
+      "impl Neg for Vec4",
+      "impl Neg for Vec4 :: type Output = Self",
+      "impl Sub for Vec4",
+      "impl Sub for Vec4 :: type Output = Self",
+      "impl SubAssign for Vec4",
+      "impl Vec4 :: #[must_use] const fn from_array(components: [f32; 4]) -> Self",
+      "impl Vec4 :: #[must_use] const fn new(x: f32, y: f32, z: f32, w: f32) -> Self",
+      "impl Vec4 :: #[must_use] const fn splat(value: f32) -> Self",
+      "impl Vec4 :: #[must_use] const fn to_array(self) -> [f32; 4]",
+      "impl Vec4 :: #[must_use] const fn w(self) -> f32",
+      "impl Vec4 :: #[must_use] const fn x(self) -> f32",
+      "impl Vec4 :: #[must_use] const fn y(self) -> f32",
+      "impl Vec4 :: #[must_use] const fn z(self) -> f32",
+      "impl Vec4 :: #[must_use] fn approx_eq(self, other: Self, epsilon: f32) -> bool",
+      "impl Vec4 :: #[must_use] fn dot(self, other: Self) -> f32",
+      "impl Vec4 :: #[must_use] fn length(self) -> f32",
+      "impl Vec4 :: #[must_use] fn length_squared(self) -> f32",
+      "impl Vec4 :: #[must_use] fn lerp(self, other: Self, t: f32) -> Self",
+      "impl Vec4 :: #[must_use] fn max(self, other: Self) -> Self",
+      "impl Vec4 :: #[must_use] fn min(self, other: Self) -> Self",
+      "impl Vec4 :: #[must_use] fn truncate(self) -> Vec3",
+      "impl Vec4 :: #[must_use] fn try_normalize(self) -> Option<Self>",
+      "impl Vec4 :: const ONE: Self",
+      "impl Vec4 :: const W: Self",
+      "impl Vec4 :: const ZERO: Self"
+    ],
+    "prometheus_core::render_graph": [
+      "mod render_graph"
+    ],
+    "prometheus_core::render_graph::AccessId": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct AccessId(_)"
+    ],
+    "prometheus_core::render_graph::Barrier": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)] struct Barrier { pub pass: PassId, pub access: Option<AccessId>, pub resource: ResourceId, pub from: BarrierState, pub to: BarrierState }"
+    ],
+    "prometheus_core::render_graph::BarrierState": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] #[repr(u8)] enum BarrierState { Undefined, SampledRead, ColorWrite, StorageWrite, Present }"
+    ],
+    "prometheus_core::render_graph::CapacityKind": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] enum CapacityKind { Passes, Resources, Accesses, Barriers, Tokens }"
+    ],
+    "prometheus_core::render_graph::CompiledGraph": [
+      "struct CompiledGraph<'graph> { .. }",
+      "impl CompiledGraph<'_> :: #[must_use] const fn checksum(&self) -> u64",
+      "impl CompiledGraph<'_> :: #[must_use] const fn stats(&self) -> GraphStats",
+      "impl CompiledGraph<'_> :: #[must_use] fn active_passes(&self) -> &[PassId]",
+      "impl CompiledGraph<'_> :: #[must_use] fn barriers(&self) -> &[Barrier]",
+      "impl CompiledGraph<'_> :: #[must_use] fn imported_resources(&self) -> &[ResourceId]",
+      "impl CompiledGraph<'_> :: #[must_use] fn lifetime(&self, resource: ResourceId) -> Option<(PassId, PassId)>",
+      "impl CompiledGraph<'_> :: #[must_use] fn slots(&self) -> &[SlotAssignment]",
+      "impl CompiledGraph<'_> :: #[must_use] fn tokens(&self) -> &[SyncToken]"
+    ],
+    "prometheus_core::render_graph::GraphCapacity": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct GraphCapacity { pub passes: usize, pub resources: usize, pub accesses: usize, pub barriers: usize, pub tokens: usize }",
+      "impl GraphCapacity :: #[must_use] const fn desktop_default() -> Self"
+    ],
+    "prometheus_core::render_graph::GraphError": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] enum GraphError { Capacity { kind: CapacityKind, requested: usize, capacity: usize }, StaleHandle, AlreadyProduced(ResourceId), OutputFromDifferentPass { finishing: PassId, writer: PassId }, OutputWithoutProducer(ResourceId), InternalInvariant }",
+      "impl fmt::Display for GraphError",
+      "impl std::error::Error for GraphError"
+    ],
+    "prometheus_core::render_graph::GraphStats": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq)] struct GraphStats { pub passes: usize, pub resources: usize, pub accesses: usize, pub dependency_edges: usize, pub active_passes: usize, pub culled_passes: usize, pub cross_queue_tokens: usize, pub barriers: usize, pub logical_pool_slots: usize }"
+    ],
+    "prometheus_core::render_graph::PassBuilder": [
+      "#[must_use] struct PassBuilder<'graph> { .. }",
+      "impl PassBuilder<'_> :: fn create_texture(&mut self, desc: TextureDesc, label: ResourceLabel) -> Result<TexHandle<Undefined>, GraphError>",
+      "impl PassBuilder<'_> :: fn finish(self, output: TexHandle<Written>) -> Result<TexHandle<Readable>, GraphError>",
+      "impl PassBuilder<'_> :: fn finish_without_output(self)",
+      "impl PassBuilder<'_> :: fn read(&mut self, texture: &TexHandle<Readable>) -> Result<TextureRef, GraphError>",
+      "impl PassBuilder<'_> :: fn write_color<S: WritableTextureState>(&mut self, texture: TexHandle<S>) -> Result<TexHandle<Written>, GraphError>",
+      "impl PassBuilder<'_> :: fn write_storage<S: WritableTextureState>(&mut self, texture: TexHandle<S>) -> Result<TexHandle<Written>, GraphError>"
+    ],
+    "prometheus_core::render_graph::PassId": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct PassId(_)",
+      "impl PassId :: #[must_use] const fn index(self) -> usize"
+    ],
+    "prometheus_core::render_graph::PassLabel": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct PassLabel(pub u32)"
+    ],
+    "prometheus_core::render_graph::Queue": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] #[repr(u8)] enum Queue { Graphics = 0, Compute = 1 }"
+    ],
+    "prometheus_core::render_graph::QueueDomain": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] #[repr(u8)] enum QueueDomain { Graphics, Compute, Shared }"
+    ],
+    "prometheus_core::render_graph::Readable": [
+      "struct Readable;",
+      "impl TextureState for Readable",
+      "impl WritableTextureState for Readable"
+    ],
+    "prometheus_core::render_graph::RenderGraph": [
+      "struct RenderGraph { .. }",
+      "impl RenderGraph :: #[must_use] fn new(capacity: GraphCapacity) -> Self",
+      "impl RenderGraph :: fn begin_pass(&mut self, label: PassLabel, queue: Queue, side_effect: bool) -> Result<PassBuilder<'_>, GraphError>",
+      "impl RenderGraph :: fn compile(&mut self) -> Result<CompiledGraph<'_>, GraphError>",
+      "impl RenderGraph :: fn create_texture(&mut self, desc: TextureDesc, label: ResourceLabel) -> Result<TexHandle<Undefined>, GraphError>",
+      "impl RenderGraph :: fn export(&mut self, texture: &TexHandle<Readable>) -> Result<(), GraphError>",
+      "impl RenderGraph :: fn import_render_target(&mut self, desc: TextureDesc, label: ResourceLabel) -> Result<TexHandle<Undefined>, GraphError>",
+      "impl RenderGraph :: fn import_texture(&mut self, desc: TextureDesc, label: ResourceLabel) -> Result<TexHandle<Readable>, GraphError>",
+      "impl RenderGraph :: fn reset(&mut self)"
+    ],
+    "prometheus_core::render_graph::ResourceId": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct ResourceId(_)",
+      "impl ResourceId :: #[must_use] const fn index(self) -> usize"
+    ],
+    "prometheus_core::render_graph::ResourceLabel": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct ResourceLabel(pub u32)"
+    ],
+    "prometheus_core::render_graph::SlotAssignment": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)] struct SlotAssignment { pub resource: ResourceId, pub desc: TextureDesc, pub domain: QueueDomain, pub slot: u16 }"
+    ],
+    "prometheus_core::render_graph::SyncToken": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)] struct SyncToken { pub producer: PassId, pub consumer: PassId }"
+    ],
+    "prometheus_core::render_graph::TexHandle": [
+      "#[must_use] struct TexHandle<S: TextureState> { .. }",
+      "impl<S: TextureState> TexHandle<S> :: #[must_use] const fn resource_id(&self) -> ResourceId",
+      "impl<S: TextureState> fmt::Debug for TexHandle<S>"
+    ],
+    "prometheus_core::render_graph::TextureDesc": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct TextureDesc { pub width: u32, pub height: u32, pub format: TextureFormat, pub usages: TextureUsages }",
+      "impl TextureDesc :: #[must_use] const fn new(width: u32, height: u32, format: TextureFormat, usages: TextureUsages) -> Self"
+    ],
+    "prometheus_core::render_graph::TextureFormat": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] #[repr(u8)] enum TextureFormat { Rgba8Unorm }"
+    ],
+    "prometheus_core::render_graph::TextureRef": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)] struct TextureRef(_)",
+      "impl TextureRef :: #[must_use] const fn resource_id(self) -> ResourceId"
+    ],
+    "prometheus_core::render_graph::TextureUsages": [
+      "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)] struct TextureUsages(_)",
+      "impl TextureUsages :: #[must_use] const fn bits(self) -> u8",
+      "impl TextureUsages :: #[must_use] const fn union(self, other: Self) -> Self",
+      "impl TextureUsages :: const RENDER_ATTACHMENT: Self",
+      "impl TextureUsages :: const STORAGE_BINDING: Self",
+      "impl TextureUsages :: const TEXTURE_BINDING: Self",
+      "impl TextureUsages :: const TRANSIENT: Self"
+    ],
+    "prometheus_core::render_graph::Undefined": [
+      "struct Undefined;",
+      "impl TextureState for Undefined",
+      "impl WritableTextureState for Undefined"
+    ],
+    "prometheus_core::render_graph::WritableTextureState": [
+      "trait WritableTextureState: TextureState",
+      "trait WritableTextureState :: fn prepare_write(graph: &mut RenderGraph, resource: ResourceId) -> Result<ResourceId, GraphError>"
+    ],
+    "prometheus_core::render_graph::Written": [
+      "struct Written;",
+      "impl TextureState for Written"
+    ],
+    "prometheus_core::testkit": [
+      "mod testkit"
+    ],
+    "prometheus_core::testkit::AllocationProbe": [
+      "#[derive(Debug)] struct AllocationProbe { .. }",
+      "impl AllocationProbe :: #[must_use] fn alloc_count_since(&self) -> u64",
+      "impl AllocationProbe :: #[must_use] fn bytes_since(&self) -> u64",
+      "impl AllocationProbe :: #[must_use] fn snapshot() -> Self",
+      "impl AllocationProbe :: fn assert_no_alloc(&self)",
+      "impl AllocationProbe :: fn record_alloc(bytes: u64)"
+    ],
+    "prometheus_core::testkit::DeterminismHarness": [
+      "#[derive(Debug)] struct DeterminismHarness { .. }",
+      "impl Default for DeterminismHarness",
+      "impl DeterminismHarness :: #[must_use] fn finalize(&self) -> blake3::Hash",
+      "impl DeterminismHarness :: #[must_use] fn new() -> Self",
+      "impl DeterminismHarness :: fn assert_matches(&self, expected: &blake3::Hash)",
+      "impl DeterminismHarness :: fn feed(&mut self, data: &[u8])"
+    ],
+    "prometheus_core::window": [
+      "mod window"
+    ],
+    "prometheus_core::window::AppWindow": [
+      "#[derive(Debug)] struct AppWindow { pub window: Arc<Window>, pub surface: wgpu::Surface<'static>, pub surface_config: wgpu::SurfaceConfiguration }",
+      "impl AppWindow :: #[must_use] fn size(&self) -> (u32, u32)",
+      "impl AppWindow :: fn current_texture(&self) -> EngineResult<wgpu::SurfaceTexture>",
+      "impl AppWindow :: fn new(event_loop: &ActiveEventLoop, config: &WindowConfig, render_ctx: &RenderContext) -> EngineResult<Self>",
+      "impl AppWindow :: fn present(&self, queue: &wgpu::Queue, texture: wgpu::SurfaceTexture)",
+      "impl AppWindow :: fn resize(&mut self, new_size: winit::dpi::PhysicalSize<u32>, device: &wgpu::Device)"
+    ],
+    "prometheus_core::window::FrameTimer": [
+      "#[derive(Debug, Clone)] struct FrameTimer { pub frame_count: u64, pub last_instant: Instant, pub delta_seconds: f64 }",
+      "impl Default for FrameTimer",
+      "impl FrameTimer :: #[must_use] fn delta(&self) -> f64",
+      "impl FrameTimer :: #[must_use] fn fps(&self) -> f64",
+      "impl FrameTimer :: #[must_use] fn frame_count(&self) -> u64",
+      "impl FrameTimer :: #[must_use] fn new() -> Self",
+      "impl FrameTimer :: fn tick(&mut self)"
+    ],
+    "prometheus_core::window::WindowConfig": [
+      "#[derive(Debug, Clone, PartialEq, Eq)] struct WindowConfig { pub title: String, pub width: u32, pub height: u32, pub vsync: bool }",
+      "impl Default for WindowConfig"
+    ]
+  }
+}

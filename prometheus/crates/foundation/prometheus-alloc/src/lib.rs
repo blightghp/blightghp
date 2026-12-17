@@ -257,82 +257,92 @@ impl FrameArena {
 mod tests {
     use super::*;
 
+    type TestResult = Result<(), Box<dyn core::error::Error>>;
+
     #[test]
-    fn test_alloc_and_read_back() {
+    fn test_alloc_and_read_back() -> TestResult {
         let mut arena = FrameArena::new(1024);
 
-        let slice1 = arena.alloc_slice::<u32>(ArenaEnd::Frame, 4).unwrap();
+        let slice1 = arena.alloc_slice::<u32>(ArenaEnd::Frame, 4)?;
         slice1.copy_from_slice(&[1, 2, 3, 4]);
 
-        let slice2 = arena.alloc_slice::<u32>(ArenaEnd::Frame, 4).unwrap();
+        let slice2 = arena.alloc_slice::<u32>(ArenaEnd::Frame, 4)?;
         slice2.copy_from_slice(&[5, 6, 7, 8]);
 
         assert_eq!(arena.frame_used(), 32);
+        Ok(())
     }
 
     #[test]
-    fn test_reset_is_o1() {
+    fn test_reset_is_o1() -> TestResult {
         let mut arena = FrameArena::new(1024);
-        let _ = arena.alloc_slice::<u32>(ArenaEnd::Frame, 10).unwrap();
+        arena.alloc_slice::<u32>(ArenaEnd::Frame, 10)?;
         assert_eq!(arena.frame_used(), 40);
 
         arena.reset_frame();
         assert_eq!(arena.frame_used(), 0);
+        Ok(())
     }
 
     #[test]
-    fn test_arena_exhausted() {
+    fn test_arena_exhausted() -> TestResult {
         let mut arena = FrameArena::new(64);
-        let err = arena.alloc_slice::<u32>(ArenaEnd::Frame, 20).unwrap_err();
-        assert!(matches!(err, EngineError::ArenaExhausted { .. }));
+        let Err(EngineError::ArenaExhausted { .. }) = arena.alloc_slice::<u32>(ArenaEnd::Frame, 20) else {
+            return Err("expected ArenaExhausted for an allocation larger than the arena".into());
+        };
+        Ok(())
     }
 
     #[test]
-    fn test_mark_and_rewind() {
+    fn test_mark_and_rewind() -> TestResult {
         let mut arena = FrameArena::new(1024);
-        let _ = arena.alloc_slice::<u32>(ArenaEnd::Frame, 2).unwrap();
+        arena.alloc_slice::<u32>(ArenaEnd::Frame, 2)?;
 
         let marker = arena.mark(ArenaEnd::Frame);
-        let _ = arena.alloc_slice::<u32>(ArenaEnd::Frame, 4).unwrap();
+        arena.alloc_slice::<u32>(ArenaEnd::Frame, 4)?;
 
         assert_eq!(arena.frame_used(), 24);
 
-        arena.rewind(marker).unwrap();
+        arena.rewind(marker)?;
         assert_eq!(arena.frame_used(), 8);
+        Ok(())
     }
 
     #[test]
-    fn test_frame_and_level_dont_overlap() {
+    fn test_frame_and_level_dont_overlap() -> TestResult {
         let mut arena = FrameArena::new(128); // 128 bytes total
 
         // Allocate 64 bytes from frame
-        let _ = arena.alloc_slice::<u32>(ArenaEnd::Frame, 16).unwrap();
+        arena.alloc_slice::<u32>(ArenaEnd::Frame, 16)?;
         assert_eq!(arena.frame_used(), 64);
 
         // Allocate 64 bytes from level
-        let _ = arena.alloc_slice::<u32>(ArenaEnd::Level, 16).unwrap();
+        arena.alloc_slice::<u32>(ArenaEnd::Level, 16)?;
         assert_eq!(arena.level_used(), 64);
         assert_eq!(arena.remaining(), 0);
 
         // Next allocation should fail
-        let err = arena.alloc_slice::<u32>(ArenaEnd::Frame, 1).unwrap_err();
-        assert!(matches!(err, EngineError::ArenaExhausted { .. }));
+        let Err(EngineError::ArenaExhausted { .. }) = arena.alloc_slice::<u32>(ArenaEnd::Frame, 1) else {
+            return Err("expected ArenaExhausted once frame and level ends meet".into());
+        };
+        Ok(())
     }
 
     #[test]
-    fn test_alignment_correctness() {
+    fn test_alignment_correctness() -> TestResult {
         let mut arena = FrameArena::new(128);
 
         // 1-byte aligned allocation
-        let layout = Layout::from_size_align(1, 1).unwrap();
-        let ptr1 = arena.alloc(ArenaEnd::Frame, layout).unwrap();
+        let layout = Layout::from_size_align(1, 1)?;
+        let ptr1 = arena.alloc(ArenaEnd::Frame, layout)?;
 
         // 16-byte aligned allocation
-        let layout16 = Layout::from_size_align(16, 16).unwrap();
-        let ptr2 = arena.alloc(ArenaEnd::Frame, layout16).unwrap();
+        let layout16 = Layout::from_size_align(16, 16)?;
+        let ptr2 = arena.alloc(ArenaEnd::Frame, layout16)?;
 
         assert_eq!(ptr2 as usize % 16, 0);
         // ptr1 was 1 byte, so ptr2 needs 15 bytes padding
         assert_eq!(ptr2 as usize - ptr1 as usize, 16);
+        Ok(())
     }
 }

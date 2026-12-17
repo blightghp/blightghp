@@ -1,6 +1,6 @@
 # Especificação gráfica e de proveniência · BRAIN PRO
 
-**Revisão:** 10 · R10-D validado em Three.js 0.185/WebGL · produto 0.9.0
+**Revisão:** 11 · R10-D validado em Three.js 0.185/WebGL · produto 0.9.0 · diretriz industrial de meshes, camadas e películas (PADR-007)
 
 Este documento incorpora e substitui o antigo contrato visual da proposta 0.8,
 preservado em [`legacy/docs/specs`](../../legacy/docs/specs/VISUAL-SPEC-v0.8-proposal.md).
@@ -33,6 +33,9 @@ fidelidade entre estado calculado e estado mostrado.
 | GFX-081 | pressão sustentada em `enhanced` degrada para `baseline` com motivo público, histerese e recuperação manual; o governador nunca altera estado científico. |
 | GFX-082 | geometria anatômica procedural declara seed, stream, algoritmo, triângulos e hash FNV-1a de 64 bits. |
 | GFX-083 | `aoFactor`, `curvature` e `thickness` são atributos assados determinísticos, cobertos pelo hash e nunca reinterpretados como grandezas científicas. |
+| GFX-091 | desenho gráfico realista não esculpe anatomia em código: a forma espacial entra por **meshes** admitidos por manifesto (UVs reais, normais/tangentes, atributos assados e família de LODs), reservando geração em código apenas a fixtures sintéticas de calibração e fallback atômico. |
+| GFX-092 | cenas realistas organizam seus meshes em **pilha de camadas visuais** (*layer stack*) explícitas, ordenadas, isoláveis, recortáveis e descascáveis, separando estritamente matéria, emissão e overlays/selos. |
+| GFX-093 | resposta óptica e acabamento superficial realista são declarados como **películas** (*material films*) parametrizadas, empilháveis e reversíveis sobre meshes de matéria, sem mutar topologia geométrica, IDs ou ciência. |
 | AST-001 | anatomia detalhada não implica validação biológica. |
 | AST-002 | estrutura entra por função, orientação decorativa ou proveniência topológica declarada. |
 | AST-010 | morfologia procedural declara seed, stream, hash e limite ilustrativo; não afirma tipo celular real. |
@@ -43,6 +46,8 @@ fidelidade entre estado calculado e estado mostrado.
 | AST-034 | cada objeto renderizável aponta diretamente para uma entrada do catálogo ou declara por que não representa anatomia. |
 | AST-035 | girificação procedural é ruído determinístico; nenhum sulco, giro ou área recebe nome sem geometria/fonte correspondente. |
 | AST-036 | nomenclatura/conectividade de referência não elevam geometria ilustrativa; o nível declarado é o mais fraco e a diferença aparece em afirmações/limitações. |
+| AST-037 | asset de mesh/textura entra exclusivamente por manifesto determinístico com licença compatível, SHA-256, escala/orientação, contagem de triângulos/bytes, LODs e script reproduzível; ausência ou divergência rejeita atomicamente a carga. |
+| AST-038 | meshes sujeitos a corte geométrico com tampa declaram proxy estanque (*watertight*) dedicado dentro do orçamento de triângulos; redes ramificadas (como árvores vasculares) agrupam malhas por classe com índice de segmento para picking sem explosão de draws. |
 | VAS-001 | fluxo/perfusão/oxigenação só animam com estado/modelo correspondente. |
 | VAS-002 | todo segmento resolve classe, ordem, lado, vistas e entrada do catálogo. |
 | VAS-003 | o grafo rejeita órfãos/IDs desconhecidos, valida anastomose e permite apenas transições arterial→capilar→venoso. |
@@ -467,6 +472,39 @@ podem manter números fisiológicos independentes.
 
 Rotação orbital e névoa são ornamentais, independentes do motor e removíveis
 por movimento reduzido.
+
+## Paradigma industrial para realismo: meshes, camadas e películas
+
+Enquanto a baseline Web `0.9.0` (em manutenção) preserva sua superfície
+procedural `R10-D` como estado histórico auditado, qualquer evolução gráfica
+voltada ao realismo — na trilha ativa [PROMETHEUS](prometheus/ARCHITECTURE.md) e
+em eventual retomada da ingestão Web (`R10-H`) — obedece a
+[PADR-007](prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas)
+e proíbe modelar anatomia realista "em código" (primitivas imperativas ou ruído
+procedural como substituto de malha). O desenho gráfico realista estrutura-se
+obrigatoriamente em três artefatos ortogonais:
+
+1. **Meshes e proxies estanques (`GFX-091`, `AST-037`, `AST-038`):** toda macro
+   ou microestrutura espacial realista provém de ativos de malha preparados fora
+   do laço de execução, com UVs reais para baking, normais/tangentes válidas,
+   atributos assados (`aoFactor`, `curvature`, `thickness`), família de LODs
+   construída offline, agrupamento por classe com índice de segmento em redes
+   ramificadas (1 draw por classe com picking individual preservado) e *proxies
+   estanques* (*watertight*) de baixa densidade exclusivos para tampas de corte.
+   Geometria gerada em código existe apenas como fixture canônica sintética de
+   calibração/teste ou fallback atômico de segurança.
+2. **Pilha de camadas visuais (`GFX-092`):** os meshes organizam-se em estratos
+   espaciais explícitos, ordenados, isoláveis e descascáveis (coberturas,
+   parênquima cortical/subcortical, substância branca, árvores vasculares,
+   microdomínios celulares/sinápticos, planos de corte com tampa e overlays/selo),
+   cada qual com contrato próprio de opacidade, participação em corte, máscara de
+   picking, orçamento e classe epistemológica (`STATE`, `TOPOLOGY`, `DECORATION`).
+3. **Películas de materialidade (`GFX-093`):** o acabamento óptico (resposta PBR
+   de tecido/membrana/substrato, microrrelevo *tileable*, verniz especular de
+   umidade/serosidade, translucidez subsuperficial guiada por espessura assada e
+   película triplanar de face de seção) veste os meshes do passe de matéria por
+   descritores declarativos empilháveis, sem alterar geometria semântica, IDs ou
+   qualquer hash científico, e com reversão atômica para a película esquemática.
 
 ## Assets
 

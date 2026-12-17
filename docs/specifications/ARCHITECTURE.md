@@ -1,6 +1,6 @@
 # Arquitetura canônica · BRAIN PRO
 
-**Documento:** revisão 8 · 21 de agosto de 2026
+**Documento:** revisão 9 · 16 de dezembro de 2026
 
 **Produto observado:** 0.9.0
 
@@ -42,6 +42,7 @@ como planejada e nunca é descrita como implementada.
 | ARC-025 | o renderizador nativo vive no workspace Cargo aninhado `prometheus/`, separado da ciência/web e sem afrouxar o workspace raiz | implementada (PADR-001, 2026-12-03) | isolamento, custo de CI ou path dependency se mostrarem piores que a duplicação |
 | ARC-026 | existe um único roadmap e WIP global 1; planos e horizontes de programa são subordinados | aceita | ampliação comprovada de mantenedores e governança aprovada |
 | ARC-027 | a primeira integração nativa prova `brain-engine` headless antes de janela/GPU; crates só são extraídos por fronteira observável | aceita; executada em PX-1 | evidência de que uma dependência gráfica é indispensável à prova científica |
+| ARC-028 | para o desenvolvimento realista, o desenho gráfico adota a tríade industrial **meshes + camadas + películas** ([PADR-007](prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas)), vedando anatomia esculpida em código; geometria sintética/procedural permanece apenas como baseline Web legada, fixture de calibração e fallback atômico | aceita (2026-12-16) | restrição de licenciamento/distribuição que exija operar só sobre fixtures sintéticas |
 
 O [programa PROMETHEUS](prometheus/README.md) define a direção nativa sem
 alterar a ciência nem a pilha Web.

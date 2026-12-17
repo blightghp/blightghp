@@ -7,7 +7,7 @@
 //   PX-L04  apenas apps/ pode depender de `brain-engine`;
 //   PX-L05  nenhuma dependência git, nem path fora do repositório — em membros,
 //           [workspace.dependencies], [patch], [replace] ou .cargo/config;
-//   PX-L06  todo crate herda os lints do workspace, salvo dívida registrada;
+//   PX-L06  todo crate herda os lints do workspace (a dívida registrada está vazia);
 //   PX-L07  todo crate proíbe `unsafe`;
 //   PX-L08  crates de motor não carregam vocabulário de produto/anatomia.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -26,11 +26,11 @@ export const LAYERS = Object.freeze({
   apps: 5,
 });
 
-// Dívida aberta em PX-0 e com fechamento previsto no corte PX-0.2 do roadmap.
-// Um crate novo nunca entra nesta lista.
-export const LINT_DEBT = Object.freeze(
-  new Set(["prometheus-error", "prometheus-math", "prometheus-alloc", "prometheus-ecs"]),
-);
+// Dívida de lints aberta em PX-0 e fechada no corte PX-0.2: todo crate herda os
+// lints do workspace. A lista permanece vazia; o mecanismo (PX-L06) continua
+// recusando qualquer crate sem `[lints] workspace = true`. Um crate novo nunca
+// entra nesta lista.
+export const LINT_DEBT = Object.freeze(new Set());
 
 const DOMAIN_VOCABULARY =
   /\b(?:brain|c[oó]rtex|cortical|neur\w*|sinap\w*|synap\w*|anat[oô]mi\w*|thalam\w*|t[aá]lamo|kandel)\b/iu;

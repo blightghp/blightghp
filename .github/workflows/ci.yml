@@ -92,6 +92,8 @@ jobs:
           workspaces: prometheus
       - name: Fronteiras de camada
         run: node ../scripts/verify/verify_prometheus_layers.js
+      - name: Superfície de API pública
+        run: node ../scripts/verify/verify_prometheus_api.js
       - name: Formatação Unix
         if: matrix.os == 'ubuntu-24.04'
         run: cargo fmt --all -- --check
