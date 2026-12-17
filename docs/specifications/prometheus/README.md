@@ -40,16 +40,16 @@ escrever nela.
 | `prometheus-window` | L3 | janela e cronômetro de quadro | existente; agora agnóstico de produto |
 | `prometheus-core` | L4 | fachada pública única | existente; reexporta a ponte |
 
-Ainda **não** existe executável nativo, ligação com `brain-engine`, superfície
-anatômica nativa ou captura nativa. O GIF publicado no perfil documenta somente
-o Web/Fallback.
+Ainda **não** existe executável nativo, ligação com `brain-engine`, ingestão
+nativa de meshes/camadas/películas ou captura nativa. O GIF publicado no perfil
+documenta somente o Web/Fallback.
 
 ## Mapa
 
 | Documento | Função |
 | :-- | :-- |
 | [Arquitetura](ARCHITECTURE.md) | princípios PX-*, camadas, ponte, portas, determinismo, pipeline alvo |
-| [Decisões](DECISIONS.md) | PADR-001…006 |
+| [Decisões](DECISIONS.md) | PADR-001…007 |
 | [Tecnologia reservada](RESERVED_TECHNOLOGY.md) | o que pode e o que nunca pode aparecer neste repositório |
 | [Plano de execução](../../planning/PLAN_PROMETHEUS.md) | contratos de PX-0, PX-1 e PX-2 |
 | [Roadmap canônico](../../planning/ROADMAP.md) | sequência global e governança |

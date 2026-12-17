@@ -1,7 +1,8 @@
 # Plano de execução PROMETHEUS · PX-0 a PX-2
 
-**Estado:** vigente desde 3 de dezembro de 2026, subordinado ao
-[roadmap canônico](ROADMAP.md) · **Arquitetura:**
+**Estado:** vigente desde 3 de dezembro de 2026; revisto em 16 de dezembro de
+2026 ([PADR-007](../specifications/prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas)),
+subordinado ao [roadmap canônico](ROADMAP.md) · **Arquitetura:**
 [PROMETHEUS](../specifications/prometheus/ARCHITECTURE.md)
 
 Cada corte abaixo é um contrato. Um corte só começa com o anterior promovido.
@@ -24,6 +25,7 @@ Cada corte abaixo é um contrato. Um corte só começa com o anterior promovido.
 | Campo | Conteúdo |
 | :-- | :-- |
 | problema | `prometheus-error`, `prometheus-math`, `prometheus-alloc` e `prometheus-ecs` não herdam os lints do workspace (pedantic, `unwrap_used`, `float_cmp`…); os testes internos de `alloc` e `ecs` usam `unwrap`; o lock carrega `thiserror` 1.0.69 e 2.0.20 porque `prometheus-error` fixa `1.0` |
+| valor | fechar a higiene pedântica e determinística da fundação L0/L1 (`AssetIo`, transformações/`Aabb`, arena zero-alloc e arquétipos ECS) antes que a ponte (PX-1) e o substrato de meshes, camadas e películas (PX-2+) se apoiem sobre ela |
 | escopo | `[lints] workspace = true` nos quatro crates; testes retornando `Result` como em `prometheus-bridge`; `thiserror` e `bytemuck` pelas dependências do workspace, eliminando o major duplicado |
 | prova | os quatro crates saem de `LINT_DEBT` no verificador (a regra falha se a dívida fechar sem a remoção); clippy pedântico verde |
 | rollback | por crate |
@@ -62,22 +64,26 @@ Cada corte abaixo é um contrato. Um corte só começa com o anterior promovido.
 | segurança | sem rede; entrada apenas da fixture versionada, com schema, tamanho máximo e recusa atômica |
 | rollback | remover `apps/prometheus-probe` e a fixture |
 
-## PX-2 · Primeira Luz
+## PX-2 · Primeira Luz · substrato agnóstico de meshes, camadas e películas
 
 | Campo | Conteúdo |
 | :-- | :-- |
-| problema | o motor não tem um quadro honesto: o executor existe, mas nenhum passe real |
-| valor | primeiro pixel nativo com orçamento, proveniência e ciclo de vida provados |
-| escopo | `apps/prometheus-viewer`; passes `depth prepass → matéria → luz → composição → tone mapping` declarados no grafo; geometria canônica sintética com hash; câmera orbital; selo de proveniência; captura *offscreen* |
-| fora de escopo | anatomia, catálogo, corte geométrico, translucidez, componentes reservados |
+| problema | o motor não tem um quadro honesto nem os contratos de substrato visual (`MeshAsset`, `LayerStack`, `MaterialFilm`): o executor existe, mas nenhum passe real |
+| valor | primeiro pixel nativo com orçamento, proveniência, ciclo de vida e arquitetura industrial (meshes, camadas e películas, sem desenho anatômico em código) provados desde a origem |
+| escopo | contratos agnósticos em L3 (`MeshAsset` indexado com hash e `Aabb`, `LayerStack` com ordem/visibilidade/opacidade/proveniência e `MaterialFilm` com perfil esquemático e película base, respeitando `PX-L08`); `apps/prometheus-viewer`; passes `depth prepass → matéria/película → luz → composição → tone mapping` declarados no grafo; carga fail-closed de fixture de malha canônica sintética mínima de calibração; câmera orbital; selo de proveniência; captura *offscreen* |
+| fora de escopo | anatomia, catálogo, geradores procedurais de cena/anatomia em código, corte geométrico, translucidez avançada, componentes reservados |
+| microfases | **PX-2.1** contratos `MeshAsset`/`LayerStack`/`MaterialFilm` + carga fail-closed da fixture com `VramLedger`; **PX-2.2** grafo de cinco passes + shaders WGSL agnósticos; **PX-2.3** `apps/prometheus-viewer`, câmera/teclado, selo e captura *offscreen* |
 | prova 1 · ciclo de vida | abrir, redimensionar, minimizar, restaurar e fechar; ledger de VRAM volta a zero; três execuções geram o mesmo trace normalizado |
-| prova 2 · geometria | hash de vértices/índices da geometria canônica estável entre plataformas |
-| prova 3 · imagem | captura *offscreen* comparada a referência por envelope perceptual declarado por backend; adaptador de software no CI, GPU física em auditoria |
-| prova 4 · orçamento | draws, triângulos, bytes e ms por passe abaixo dos tetos declarados no mesmo corte |
-| prova 5 · acessibilidade | equivalente textual do selo e controles de câmera por teclado |
-| rollback | remover `apps/prometheus-viewer`; o executor continua testado isoladamente |
+| prova 2 · mesh e fronteira | hash de vértices/índices/atributos da fixture de malha estável entre plataformas; entradas corrompidas ou acima da cota falham antes de reservar buffer GPU (`SEC-023`) |
+| prova 3 · imagem e fallback | captura *offscreen* comparada a referência por envelope perceptual declarado por backend; reversão atômica da película base para `schematic`; adaptador de software no CI, GPU física em auditoria |
+| prova 4 · orçamento | draws, triângulos, bytes e ms por passe e por camada abaixo dos tetos declarados no mesmo corte |
+| prova 5 · acessibilidade | equivalente textual do selo/camadas ativas e controles de câmera por teclado |
+| rollback | remover `apps/prometheus-viewer` e os módulos novos de L3; o executor continua testado isoladamente |
 
 ## Depois de PX-2
 
-PX-3 a PX-6 recebem contrato neste plano apenas quando PX-2 for promovido. As
-perguntas e provas de saída já estão fixadas no [roadmap](ROADMAP.md#fases).
+PX-3 (ingestão de meshes anatômicos, proxies estanques de tampa e pilha de
+camadas vinculada ao catálogo/vascular) a PX-6 recebem contrato detalhado neste
+plano apenas quando PX-2 for promovido. As microfases (`PX-3.1..3.4`,
+`PX-4.1..4.3`), perguntas e provas de saída já estão fixadas no
+[roadmap](ROADMAP.md#microfases-de-implementação-px-0-a-px-4).

@@ -78,9 +78,9 @@ camadas por máquina. Sem pressa: uma fase de cada vez, cada uma com prova.
 ```text
 PX-0  REINÍCIO       [■□□□]  em andamento   camadas físicas · ponte fail-closed · verificador
 PX-1  PONTE          [    ]  planejado      ciência sem janela · cinco hashes · duas plataformas
-PX-2  PRIMEIRA LUZ   [    ]  planejado      grafo de quadro · VRAM volta a zero · selo de proveniência
-PX-3  ATLAS          [    ]  planejado      anatomia espelhada da Web com o mesmo hash de geometria
-PX-4  MATÉRIA        [    ]  planejado      umidade · translucidez · camadas — tudo DECORATION
+PX-2  PRIMEIRA LUZ   [    ]  planejado      substrato mesh/camada/película · VRAM volta a zero · selo
+PX-3  ATLAS          [    ]  planejado      meshes auditados · proxies de corte · pilha de camadas
+PX-4  MATÉRIA        [    ]  planejado      películas de tecido, umidade, translucidez e seção — sem mentir
 PX-5  ESCALA         [    ]  condicionado   cenas maiores sem perder leveza
 PX-6  FOGO · 1.0     [    ]  condicionado   host, build reproduzível, acessibilidade, auditoria Web × nativo
 ```

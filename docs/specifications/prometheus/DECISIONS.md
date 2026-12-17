@@ -12,6 +12,7 @@ correção de link.
 | [PADR-004](#padr-004--trilha-web-em-manutenção) | BRAIN PRO Web passa a trilha de manutenção | aceita | 2026-12-03 |
 | [PADR-005](#padr-005--ciência-só-em-apps) | somente `apps/` liga `brain-engine`; decisão de host adiada para PX-6 | aceita | 2026-12-03 |
 | [PADR-006](#padr-006--licença-reservada) | licença reservada para todo o workspace `prometheus/` | aceita | 2026-12-03 |
+| [PADR-007](#padr-007--autoria-gráfica-por-meshes-camadas-e-películas) | desenho gráfico realista por meshes, camadas e películas, nunca esculpido em código | aceita | 2026-12-16 |
 
 ## PADR-001 · Reinício e workspace em camadas
 
@@ -115,3 +116,52 @@ próprias licenças (DEPP-008). A mudança vale a partir desta versão: cópias
 recebidas antes sob outra licença não são afetadas por ela.
 
 **Reversão.** Nova decisão do titular com outra licença.
+
+## PADR-007 · Autoria gráfica por meshes, camadas e películas
+
+**Contexto.** Na trilha Web (`R10-D`/`R10-E`), construir anatomia realista "em
+código" — icosferas deformadas por ruído procedural, tubos gerados em runtime e
+primitivas geométricas — atingiu seu teto estrutural: sulcos procedurais não
+correspondem a marcos anatômicos reais, vasos atravessam envelopes e formas
+celulares permanecem esquemáticas. Na revisão 3 do roadmap nativo, `PX-3` ainda
+previa portar essa superfície procedural em código para Rust como alvo do Atlas.
+
+**Decisão.** Para o desenvolvimento realista, o desenho gráfico do programa
+abandona a modelagem anatômica em código e adota a tríade industrial declarativa
+**meshes + camadas + películas**:
+
+1. **Meshes (malhas e proxies):** a forma espacial entra como ativo geométrico
+   preparado fora do laço e admitido por manifesto validado (formato binário ou
+   glTF/GLB determinístico, licença compatível, SHA-256, unidades, orientação,
+   UVs reais, normais/tangentes, atributos assados de oclusão/curvatura/espessura,
+   família de LODs, agrupamento de ramos por classe com índice de segmento para
+   picking sem explosão de draws e *proxies estanques* dedicados para tampas de
+   corte geométrico). Geometria gerada em código fica restrita a primitivas
+   canônicas sintéticas de calibração/teste (`PX-2`) e fallback atômico de
+   segurança (`PADR-003`).
+2. **Camadas (pilha visual — *layer stack*):** a cena organiza seus meshes em
+   estratos espaciais e anatômicos explícitos, ordenados, isoláveis, recortáveis
+   e descascáveis (coberturas, parênquima cortical/subcortical, substância
+   branca, árvores vasculares, microdomínios celulares/sinápticos, planos de
+   corte com tampa e overlays/selos), cada qual com visibilidade, opacidade,
+   participação em corte, máscara de picking, orçamento e classe de proveniência
+   (`STATE`, `TOPOLOGY` ou `DECORATION`).
+3. **Películas (*material films*):** o acabamento realista (base física de
+   matéria, microrrelevo *tileable*, oclusão assada, película especular de
+   umidade/serosidade, translucidez subsuperficial e resposta triplanar de face
+   de seção) é aplicado como película declarativa e substituível sobre meshes
+   elegíveis do passe de matéria, desacoplada da topologia geométrica, com
+   reversão atômica ao perfil esquemático e sem tocar no estado científico.
+
+**Consequências.** `PX-2` introduz em `L3 presentation` os contratos agnósticos
+de `Mesh`, `Layer` e `MaterialFilm` provados sobre fixture sintética mínima;
+`PX-3` deixa de portar gerador procedural de anatomia em código e passa a
+entregar a ingestão estrita de meshes/proxies, vínculo fechado ao catálogo e
+pilha de camadas com corte geométrico; `PX-4` entrega o compositor de películas
+realistas e perfis de orçamento. Os crates de motor continuam agnósticos de
+vocabulário anatômico (`PX-004`/`PX-L08`); ativos e catálogos anatômicos vivem
+na fronteira de produto/`apps/`.
+
+**Reversão.** Nova decisão registrada caso restrições de distribuição ou
+licenciamento de ativos obriguem um corte público a operar temporariamente
+apenas sobre fixtures sintéticas de malha com pacotes externos opcionais.

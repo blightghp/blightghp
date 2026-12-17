@@ -1,6 +1,6 @@
 # Estratégia canônica de validação · BRAIN PRO
 
-**Revisão:** 10 · produto observado 0.9.0 · promoção 0.8 concluída · R09-A..R09-F/R10-A..R10-D validadas
+**Revisão:** 11 · produto observado 0.9.0 · promoção 0.8 concluída · R09-A..R09-F/R10-A..R10-D validadas · gates industriais de meshes, camadas e películas fixados
 
 Quatro perguntas permanecem separadas: o cálculo é reproduzível, respeita
 limites, converge e produz o fenômeno definido pelo experimento? Uma única
@@ -62,6 +62,8 @@ ambiente e dos envelopes registrados.
 | SEC-021 | contrato vascular rejeita JSON malformado, campo desconhecido, acima de 128 KiB, referência quebrada e ID duplicado |
 | QA-112 | orçamento prova três perfis, isolamento de captura, downgrade/histerese/recuperação, sete reclamações executáveis, custo por vista, cache por revisão e cinco hashes invariantes |
 | QA-113 | superfície procedural prova seed/stream/algoritmo, hash, atributos baked, triângulos, tempo fora do frame, dois LODs, fallback atômico, corte e cinco hashes invariantes |
+| QA-119 | cortes de realismo gráfico provam a tríade industrial **meshes + camadas + películas**: ausência de escultura anatômica em código, admissão determinística de meshes/LODs/proxies estanques, isolamento/descascamento e picking da pilha de camadas, aplicação/fallback atômico das películas e invariância dos cinco hashes |
+| SEC-023 | carregadores de meshes e descritores de películas validam magic bytes, schema, cotas de vértices/índices/bytes/texturas e SHA-256 antes de alocar recursos de GPU (recusa antes do recurso), sem rede ou execução de código embutido |
 
 ## Camadas de evidência
 
@@ -589,6 +591,7 @@ erro e estabilidade no regime em que será usado.
 | AST/VAS | fonte/licença/sem animação sem estado | manifesto de asset + auditoria visual |
 | AST-030..034/UI-030/SEC-020/QA-110 | catálogo, binding/exclusão, busca/picking, import seguro, custo e invariância | Vitest + `npm run audit:anatomy` + auditoria R10-A |
 | AST-036/VAS-002..008/SEC-021/QA-111 | catálogo vascular, grafo, cena estática, redundância, isolamento, custo e invariância | Vitest + `npm run audit:vascular` + auditoria R10-B |
+| GFX-091..093/AST-037..038/PX-013 | admissão fail-closed de meshes e proxies estanques, pilha de camadas isolável/descascável, películas com fallback atômico e zero anatomia desenhada em código | testes de contrato/fronteira + auditoria de orçamento, VRAM e hashes (`QA-119`, `SEC-023`) |
 | SEC | inputs/cotas/CSP/dependências/import | unitário, fuzz/property, SCA e revisão |
 | PERF | custo por subsistema/ambiente | relatório versionado |
 

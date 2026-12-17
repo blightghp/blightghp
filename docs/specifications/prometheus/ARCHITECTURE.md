@@ -1,6 +1,6 @@
 # Arquitetura do PROMETHEUS
 
-**Revisão:** 3 · 3 de dezembro de 2026 · reinício do programa
+**Revisão:** 4 · 16 de dezembro de 2026 · diretriz industrial de meshes, camadas e películas
 **Estado:** normativa. Substitui as descrições anteriores do renderizador nativo.
 **Decisões:** [registro de decisões](DECISIONS.md) · **Tecnologia reservada:**
 [política](RESERVED_TECHNOLOGY.md) · **Roteiro:** [roadmap canônico](../../planning/ROADMAP.md)
@@ -39,6 +39,7 @@ visual em evidência.
 | PX-010 | **Tecnologia reservada fica fora.** Este repositório publica interfaces e implementações de referência; material reservado nunca é publicado ([política](RESERVED_TECHNOLOGY.md)). Dependência `git` ou `path` para fora do repositório é recusada (PX-L05). |
 | PX-011 | **Local-first.** Sem rede, telemetria ou serviço remoto implícitos. Herda ARC-007. |
 | PX-012 | **Sem alegação clínica.** Nenhum artefato é dispositivo médico, treinamento validado ou reprodução de paciente. Herda AST-001. |
+| PX-013 | **Autoria por meshes, camadas e películas.** O desenho gráfico realista nasce de meshes admitidos por manifesto, organizados em pilha de camadas visuais e vestidos por películas declarativas ([PADR-007](DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas)); o motor nunca esculpe anatomia em código (geometria sintética serve apenas a calibração e fallback). Herda GFX-091…093. |
 
 ## 3 · Camadas
 
@@ -51,7 +52,7 @@ prometheus/
 │   ├── foundation/    L0      prometheus-error · prometheus-math · prometheus-alloc
 │   ├── substrate/     L1      prometheus-ecs · prometheus-bridge
 │   ├── gpu/           L2      prometheus-render-graph · prometheus-gpu
-│   ├── presentation/  L3      prometheus-window  (cena, material e passes a partir de PX-2)
+│   ├── presentation/  L3      prometheus-window  (contratos agnósticos de mesh, camada visual, película e passes a partir de PX-2)
 │   └── facade/        L4      prometheus-core
 └── apps/              L5      binários; únicos autorizados a ligar `brain-engine` (a partir de PX-1)
 ```
@@ -164,13 +165,33 @@ envelope.
 
 ```mermaid
 flowchart LR
-    S["snapshot admitido"] --> C["culling"] --> D["depth prepass"] --> M["matéria"]
-    M --> L["luz direta + ambiente"] --> T["tecido: umidade · translucidez"]
-    T --> X["corte com tampa · camadas"] --> P["composição"] --> K["tone mapping"] --> U["selo · rótulos"]
+    S["snapshot admitido"] --> C["culling · camadas e LODs"] --> D["depth prepass · meshes"] --> M["matéria + películas"]
+    M --> L["luz direta + ambiente"] --> T["películas de tecido: umidade · translucidez"]
+    T --> X["corte com proxies estanques · descascar camadas"] --> P["composição"] --> K["tone mapping"] --> U["selo · rótulos"]
 ```
 
-PX-2 entrega `depth prepass → matéria → luz → composição → tone mapping`. Cada
-caixa é um passe declarado em `prometheus-render-graph`, com teto e fallback.
+PX-2 entrega `depth prepass → matéria/película → luz → composição → tone mapping`
+sobre contratos agnósticos de mesh, camada e película alimentados por fixture
+sintética mínima. Cada caixa é um passe declarado em `prometheus-render-graph`,
+com teto e fallback.
+
+### 8.1 · Substrato industrial: meshes, camadas e películas
+
+Para atingir realismo sem inflar o motor com geometria desenhada em código e sem
+violar `PX-004`/`PX-L08`:
+
+1. **Meshes e proxies (`MeshAsset`):** o motor carrega buffers indexados
+   imutáveis (posições, normais, tangentes, UVs, atributos assados de
+   oclusão/curvatura/espessura, grupos de sub-segmento para picking e família de
+   LODs) validados antes de qualquer reserva em GPU, além de *proxies estanques*
+   de baixa densidade exclusivos para tampas de corte geométrico.
+2. **Pilha de camadas (`LayerStack`):** cada entidade visual pertence a uma
+   camada espacial explícita com ordem, visibilidade, opacidade de descascamento,
+   participação em corte, máscara de picking, orçamento e `Provenance`.
+3. **Películas (`MaterialFilm`):** perfis ópticos declarativos vestem meshes de
+   matéria (base difusa, microrrelevo *tileable*, verniz especular de umidade,
+   translucidez subsuperficial e película triplanar de seção), com reversão
+   atômica para perfil esquemático e zero retorno para a simulação.
 
 ## 9 · Disciplina de evidência
 
@@ -188,8 +209,12 @@ Práticas de evidência que valem para todo corte:
 ## 10 · O que esta arquitetura não resolve
 
 - **Tempo:** um mantenedor; cada fase precisa entregar valor observável.
-- **Assets anatômicos:** o motor não cria conteúdo; ingestão real segue o
-  pipeline de proveniência do [plano 0.10](../../planning/web/PLAN_0.10_ASSET_REALISM.md).
+- **Modelagem autoral de assets:** o motor consome meshes, proxies e películas
+  validados por manifesto ([PADR-007](DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas))
+  e recusa substituir modelagem anatômica por geometria desenhada em código; a
+  curadoria e o licenciamento dos ativos seguem os contratos de
+  [GRAPHICS_SPEC](../GRAPHICS_SPEC.md#paradigma-industrial-para-realismo-meshes-camadas-e-películas)
+  e o anexo técnico do [plano 0.10](../../planning/web/PLAN_0.10_ASSET_REALISM.md).
 - **Validação clínica:** fora de escopo, permanentemente.
 - **Paridade com motores comerciais:** não é objetivo nem promessa.
 
