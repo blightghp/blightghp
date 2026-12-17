@@ -24,11 +24,12 @@ Cada corte abaixo é um contrato. Um corte só começa com o anterior promovido.
 
 | Campo | Conteúdo |
 | :-- | :-- |
-| problema | `prometheus-error`, `prometheus-math`, `prometheus-alloc` e `prometheus-ecs` não herdam os lints do workspace (pedantic, `unwrap_used`, `float_cmp`…); os testes internos de `alloc` e `ecs` usam `unwrap`; o lock carrega `thiserror` 1.0.69 e 2.0.20 porque `prometheus-error` fixa `1.0` |
+| problema | `prometheus-error`, `prometheus-math`, `prometheus-alloc` e `prometheus-ecs` não herdam os lints do workspace (pedantic, `unwrap_used`, `float_cmp`…); os testes internos de `alloc` e `ecs` usam `unwrap`; o lock carrega `thiserror` 1.0.69 e 2.0.20 e `prometheus-error` fixa `1.0` fora do workspace |
 | valor | fechar a higiene pedântica e determinística da fundação L0/L1 (`AssetIo`, transformações/`Aabb`, arena zero-alloc e arquétipos ECS) antes que a ponte (PX-1) e o substrato de meshes, camadas e películas (PX-2+) se apoiem sobre ela |
-| escopo | `[lints] workspace = true` nos quatro crates; testes retornando `Result` como em `prometheus-bridge`; `thiserror` e `bytemuck` pelas dependências do workspace, eliminando o major duplicado |
-| prova | os quatro crates saem de `LINT_DEBT` no verificador (a regra falha se a dívida fechar sem a remoção); clippy pedântico verde |
+| escopo | `[lints] workspace = true` nos quatro crates; testes retornando `Result` como em `prometheus-bridge`; `thiserror` e `bytemuck` pelas dependências do workspace, unificando o major de `thiserror` nos crates do projeto (o `thiserror` 1.0.69 que `winit` puxa por `calloop`, `ndk` e `smithay-client-toolkit` continua no lock e só sai com a atualização de `winit`, fora deste corte) |
+| prova | os quatro crates saem de `LINT_DEBT` no verificador (a regra falha se a dívida fechar sem a remoção); clippy pedântico verde; `prometheus-error` deixa de depender de `thiserror` 1.x no lock |
 | rollback | por crate |
+| estado | implementado em 2026-12-16; `cargo test` e `cargo clippy` nativos `BLOQUEADO` localmente (sem linker MSVC); a prova é o job PROMETHEUS do CI, ainda não executado sobre este corte; ver [auditoria](../audits/prometheus/AUDIT_PX-0.2.md) |
 
 ## PX-0.3 · Fachada sem tipo emprestado
 

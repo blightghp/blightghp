@@ -13,7 +13,7 @@ escrever nela.
 > [política de tecnologia reservada](RESERVED_TECHNOLOGY.md).
 
 **Revisão do programa:** reinício de 3 de dezembro de 2026 ([PADR-001](DECISIONS.md#padr-001--reinício-e-workspace-em-camadas)).
-**Fase atual:** PX-0 · Reinício. **Próxima:** PX-1 · Ponte.
+**Fase atual:** PX-0 · Reinício (próximo gate: PX-0.3). **Próxima:** PX-1 · Ponte.
 
 ## Em uma tela
 
@@ -30,10 +30,10 @@ escrever nela.
 
 | Crate | Camada | Papel | Estado |
 | :-- | :-- | :-- | :-- |
-| `prometheus-error` | L0 | taxonomia de erros | existente; dívida de lints (PX-0.2) |
-| `prometheus-math` | L0 | vetores, matrizes, transformações | existente; dívida de lints e fachada (PX-0.2/0.3) |
-| `prometheus-alloc` | L0 | arena de quadro com duas extremidades | existente; dívida de lints (PX-0.2) |
-| `prometheus-ecs` | L1 | ECS por arquétipos | existente; dívida de lints (PX-0.2) |
+| `prometheus-error` | L0 | taxonomia de erros | existente; lints do workspace herdados (PX-0.2) |
+| `prometheus-math` | L0 | vetores, matrizes, transformações | existente; lints herdados (PX-0.2); dívida de fachada (PX-0.3) |
+| `prometheus-alloc` | L0 | arena de quadro com duas extremidades | existente; lints herdados (PX-0.2) |
+| `prometheus-ecs` | L1 | ECS por arquétipos | existente; lints herdados (PX-0.2) |
 | `prometheus-bridge` | L1 | porta de extração e sequenciador fail-closed | **novo em PX-0** |
 | `prometheus-render-graph` | L2 | planejador de quadro determinístico | existente |
 | `prometheus-gpu` | L2 | executor `wgpu` 30 e ledger de VRAM | existente |

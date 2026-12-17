@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { parseManifest, parseWorkspaceSources, verifyPrometheusLayers } from "./verify_prometheus_layers.js";
+import { LINT_DEBT, parseManifest, parseWorkspaceSources, verifyPrometheusLayers } from "./verify_prometheus_layers.js";
 
 const workspaces = [];
 
@@ -151,5 +151,55 @@ describe("verifyPrometheusLayers", () => {
       "// shows the brain\n",
     );
     expect(verifyPrometheusLayers(root)).toEqual([]);
+  });
+});
+
+// PX-0.2 fechou a dívida de lints: a lista está vazia e nenhum crate, nem os quatro
+// que antes estavam nela, pode ficar sem `[lints] workspace = true`.
+describe("PX-L06 · lints do workspace", () => {
+  const formerDebtors = [
+    ["crates/foundation/prometheus-error", "prometheus-error"],
+    ["crates/foundation/prometheus-math", "prometheus-math"],
+    ["crates/foundation/prometheus-alloc", "prometheus-alloc"],
+    ["crates/substrate/prometheus-ecs", "prometheus-ecs"],
+  ];
+  const members = formerDebtors.map(([member]) => member);
+
+  it("keeps the debt list closed", () => {
+    expect(LINT_DEBT.size).toBe(0);
+  });
+
+  it("rejects every crate without inherited lints, including the former debtors", () => {
+    const root = workspace(members);
+    for (const [member, name] of formerDebtors) crate(root, member, `[package]\nname = "${name}"\n`);
+    const errors = verifyPrometheusLayers(root);
+    expect(errors.filter((error) => /PX-L06 crate must declare/u.test(error))).toHaveLength(formerDebtors.length);
+    for (const [member] of formerDebtors) {
+      expect(errors.join("\n")).toContain(`prometheus/${member}: PX-L06 crate must declare [lints] workspace = true`);
+    }
+  });
+
+  it("accepts the former debtors once they inherit the workspace lints", () => {
+    const root = workspace(members);
+    for (const [member, name] of formerDebtors) crate(root, member, `[package]\nname = "${name}"\n${lints}`);
+    expect(verifyPrometheusLayers(root)).toEqual([]);
+  });
+
+  it("keeps the exception mechanism working and forces its removal once the debt closes", () => {
+    // Object.freeze não congela o conteúdo de um Set: a entrada é removida em `finally`.
+    const root = workspace(["crates/foundation/legacy"]);
+    LINT_DEBT.add("legacy");
+    try {
+      crate(root, "crates/foundation/legacy", '[package]\nname = "legacy"\n');
+      expect(verifyPrometheusLayers(root).filter((error) => /PX-L06/u.test(error))).toEqual([]);
+
+      crate(root, "crates/foundation/legacy", `[package]\nname = "legacy"\n${lints}`);
+      expect(verifyPrometheusLayers(root).join("\n")).toMatch(
+        /PX-L06 debt is closed; remove the crate from LINT_DEBT/u,
+      );
+    } finally {
+      LINT_DEBT.delete("legacy");
+    }
+    expect(LINT_DEBT.size).toBe(0);
   });
 });

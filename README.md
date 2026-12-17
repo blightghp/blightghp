@@ -76,7 +76,7 @@ simulação determinística **sem jamais escrever nela** e verifica as próprias
 camadas por máquina. Sem pressa: uma fase de cada vez, cada uma com prova.
 
 ```text
-PX-0  REINÍCIO       [■□□□]  em andamento   camadas físicas · ponte fail-closed · verificador
+PX-0  REINÍCIO       [■■■□]  em andamento   camadas físicas · ponte fail-closed · verificador
 PX-1  PONTE          [    ]  planejado      ciência sem janela · cinco hashes · duas plataformas
 PX-2  PRIMEIRA LUZ   [    ]  planejado      substrato mesh/camada/película · VRAM volta a zero · selo
 PX-3  ATLAS          [    ]  planejado      meshes auditados · proxies de corte · pilha de camadas

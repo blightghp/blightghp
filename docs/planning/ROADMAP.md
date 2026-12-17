@@ -3,7 +3,7 @@
 **Revisão:** 4 · 16 de dezembro de 2026 · reorientação gráfica para meshes, camadas e películas ([PADR-007](../specifications/prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas))
 **Revisões anteriores:** rev. 3 (3 de dezembro de 2026, reinício do programa nativo) · [rev. 2, 21 de agosto de 2026](../../legacy/docs/roadmaps/ROADMAP-v0.10-rev2.md)
 
-**Trilha ativa:** PROMETHEUS · **Fase atual:** PX-0 · Reinício · **Próximo gate:** PX-0.2
+**Trilha ativa:** PROMETHEUS · **Fase atual:** PX-0 · Reinício · **Próximo gate:** PX-0.3
 
 **BRAIN PRO Web:** `0.9.0` publicado, baseline científica `0.8`, trilha em
 manutenção ([PADR-004](../specifications/prometheus/DECISIONS.md#padr-004--trilha-web-em-manutenção))
@@ -78,8 +78,8 @@ flowchart LR
 | Corte | Entrega | Estado |
 | :-- | :-- | :-- |
 | PX-0.1 | workspace em camadas, `prometheus-bridge`, verificador de camadas, documentação consolidada | implementado em 2026-12-03; aguarda CI nativo |
-| PX-0.2 | `error`, `math`, `alloc` e `ecs` herdam `[lints] workspace = true` sem `unwrap`/`expect`/`panic`, consolidando a fundação L0/L1 que sustentará falhas `AssetIo`, `Aabb`/transformações de meshes, arena zero-alloc e arquétipos `Mesh + Layer + MaterialFilm` | **próximo imediato** |
-| PX-0.3 | fachada sem tipo emprestado: `prometheus-math` deixa de expor `glam` em campo público; checker de API pública | planejado |
+| PX-0.2 | `error`, `math`, `alloc` e `ecs` herdam `[lints] workspace = true` sem `unwrap`/`expect`/`panic`, consolidando a fundação L0/L1 que sustentará falhas `AssetIo`, `Aabb`/transformações de meshes, arena zero-alloc e arquétipos `Mesh + Layer + MaterialFilm` | implementado em 2026-12-16; aguarda CI nativo ([auditoria](../audits/prometheus/AUDIT_PX-0.2.md)) |
+| PX-0.3 | fachada sem tipo emprestado: `prometheus-math` deixa de expor `glam` em campo público; checker de API pública | **próximo imediato** |
 | PX-0.4 | [licença reservada](../specifications/prometheus/DECISIONS.md#padr-006--licença-reservada) e `verify:reserved` com lista local de termos | implementado em 2026-12-03 |
 
 #### PX-1 a PX-4 — microfases reorientadas ([PADR-007](../specifications/prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas))

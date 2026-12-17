@@ -11,7 +11,7 @@ docs/
 ├── planning/             roadmap canônico, plano PROMETHEUS e web/ (trilha suspensa)
 ├── specifications/       contratos vigentes (sistema, ciência, Web, gráficos, PROMETHEUS)
 ├── quality/              validação, automação e critérios de promoção
-├── audits/               evidência de gates executados: 0.9 (publicada) e 0.10
+├── audits/               evidência de gates executados: 0.9 (publicada), 0.10 e PROMETHEUS
 ├── reviews/              revisões de arquitetura e comparações visuais
 └── references/           fontes científicas e técnicas
 ```
@@ -57,7 +57,7 @@ docs/
 ## Evidências
 
 Auditorias da versão publicada e do ciclo atual: [0.9](audits/0.9/) ·
-[0.10](audits/0.10/). Ciclos encerrados ficam no legado: [0.4](../legacy/docs/audits/0.4/) · [0.5](../legacy/docs/audits/0.5/) · [0.6](../legacy/docs/audits/0.6/) ·
+[0.10](audits/0.10/) · [PROMETHEUS](audits/prometheus/). Ciclos encerrados ficam no legado: [0.4](../legacy/docs/audits/0.4/) · [0.5](../legacy/docs/audits/0.5/) · [0.6](../legacy/docs/audits/0.6/) ·
 [0.7](../legacy/docs/audits/0.7/) · [0.8](../legacy/docs/audits/0.8/) ·
 [backlog de migração](../legacy/docs/audits/migration/AUDIT_MIGRATION_BACKLOG.md).
 Revisões visuais e arquiteturais ficam em [reviews](reviews/). Artefatos de gate

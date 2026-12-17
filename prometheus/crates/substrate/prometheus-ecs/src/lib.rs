@@ -26,11 +26,12 @@ impl Entity {
         Self(((generation as u64) << 32) | index as u64)
     }
 
-    /// Returns the slot index.
+    /// Returns the slot index (the low 32 bits of the handle).
     #[must_use]
     #[inline]
     pub const fn index(&self) -> u32 {
-        self.0 as u32
+        // The mask keeps exactly the low 32 bits, so the narrowing cast is lossless by construction.
+        (self.0 & 0xFFFF_FFFF) as u32
     }
 
     /// Returns the generation.
@@ -197,7 +198,7 @@ impl Archetype {
     #[must_use]
     #[inline]
     pub fn entity_count(&self) -> usize {
-        self.chunks.iter().map(|c| c.len()).sum()
+        self.chunks.iter().map(Chunk::len).sum()
     }
 }
 
@@ -208,6 +209,24 @@ struct EntitySlot {
     chunk_index: usize,
     row_index: usize,
     alive: bool,
+}
+
+/// Converts the length of the slot table into the index of the next fresh slot.
+///
+/// Entity handles carry a 32-bit slot index, so a table longer than `u32::MAX`
+/// slots cannot be addressed. The request is rejected instead of truncating the
+/// index, which would alias a live slot. The count is generic over `TryFrom` so
+/// the rejection can be exercised on every pointer width, not only where
+/// `usize` is wider than 32 bits.
+fn next_slot_index<N>(slot_count: N) -> EngineResult<u32>
+where
+    u32: TryFrom<N>,
+{
+    u32::try_from(slot_count).map_err(|_| EngineError::InvalidArgument {
+        crate_name: "prometheus-ecs",
+        symbol: "World::spawn",
+        reason: "Entity slot index space is exhausted",
+    })
 }
 
 /// The main ECS container.
@@ -238,7 +257,10 @@ impl World {
     }
 
     /// Spawns a new empty entity.
-    pub fn spawn(&mut self) -> Entity {
+    ///
+    /// The request is rejected, leaving the world unchanged, when the 32-bit
+    /// slot index space is exhausted.
+    pub fn spawn(&mut self) -> EngineResult<Entity> {
         let (index, generation) = if let Some(index) = self.free_list.pop() {
             let slot = &mut self.slots[index as usize];
             slot.alive = true;
@@ -247,7 +269,7 @@ impl World {
             slot.row_index = self.archetypes[0].chunks[0].len();
             (index, slot.generation)
         } else {
-            let index = self.slots.len() as u32;
+            let index = next_slot_index(self.slots.len())?;
             let generation = 0;
             self.slots.push(EntitySlot {
                 generation,
@@ -262,7 +284,7 @@ impl World {
         let entity = Entity::new(index, generation);
         self.archetypes[0].chunks[0].push(entity, &[]);
         self.live_count += 1;
-        entity
+        Ok(entity)
     }
 
     /// Despawns an entity.
@@ -477,7 +499,7 @@ impl CommandBuffer {
                             reason: "Spawn reservation order is inconsistent",
                         });
                     }
-                    let e = world.spawn();
+                    let e = world.spawn()?;
                     self.resolved.push(e);
                 }
                 Command::Despawn(e) => {
@@ -508,6 +530,8 @@ mod tests {
     use super::*;
     use prometheus_math::Transform;
 
+    type TestResult = Result<(), Box<dyn core::error::Error>>;
+
     impl Component for Transform {
         fn component_id() -> ComponentId {
             ComponentId::new(0)
@@ -515,25 +539,58 @@ mod tests {
     }
 
     #[test]
-    fn test_spawn_despawn() {
-        let mut world = World::new();
-        let e1 = world.spawn();
-        assert!(world.is_alive(e1));
-        assert_eq!(world.entity_count(), 1);
-
-        world.despawn(e1).unwrap();
-        assert!(!world.is_alive(e1));
-        assert_eq!(world.entity_count(), 0);
+    fn test_entity_round_trip() {
+        for (index, generation) in [
+            (0, 0),
+            (1, 0),
+            (0, 1),
+            (u32::MAX, 0),
+            (0, u32::MAX),
+            (0xDEAD_BEEF, 0xCAFE_F00D),
+            (u32::MAX, u32::MAX),
+        ] {
+            let entity = Entity::new(index, generation);
+            assert_eq!(entity.index(), index);
+            assert_eq!(entity.generation(), generation);
+        }
+        assert_eq!(Entity::new(u32::MAX, u32::MAX), Entity::NULL);
     }
 
     #[test]
-    fn test_generation_reuse() {
+    fn test_slot_index_rejects_lengths_beyond_u32() -> TestResult {
+        assert_eq!(next_slot_index(0_usize)?, 0);
+        assert_eq!(next_slot_index(7_usize)?, 7);
+        assert_eq!(next_slot_index(u64::from(u32::MAX))?, u32::MAX);
+
+        let Err(EngineError::InvalidArgument { reason, .. }) = next_slot_index(u64::from(u32::MAX) + 1) else {
+            return Err("expected InvalidArgument beyond the 32-bit slot index space".into());
+        };
+        assert_eq!(reason, "Entity slot index space is exhausted");
+        Ok(())
+    }
+
+    #[test]
+    fn test_spawn_despawn() -> TestResult {
         let mut world = World::new();
-        let e1 = world.spawn();
-        world.despawn(e1).unwrap();
-        let e2 = world.spawn();
+        let e1 = world.spawn()?;
+        assert!(world.is_alive(e1));
+        assert_eq!(world.entity_count(), 1);
+
+        world.despawn(e1)?;
+        assert!(!world.is_alive(e1));
+        assert_eq!(world.entity_count(), 0);
+        Ok(())
+    }
+
+    #[test]
+    fn test_generation_reuse() -> TestResult {
+        let mut world = World::new();
+        let e1 = world.spawn()?;
+        world.despawn(e1)?;
+        let e2 = world.spawn()?;
         assert_eq!(e1.index(), e2.index());
         assert_ne!(e1.generation(), e2.generation());
+        Ok(())
     }
 
     #[test]
@@ -557,12 +614,13 @@ mod tests {
     }
 
     #[test]
-    fn test_command_buffer() {
+    fn test_command_buffer() -> TestResult {
         let mut world = World::new();
         let mut cmd = CommandBuffer::new(10);
-        let e = cmd.spawn().unwrap();
-        cmd.despawn(e).unwrap();
-        cmd.apply(&mut world).unwrap();
+        let e = cmd.spawn()?;
+        cmd.despawn(e)?;
+        cmd.apply(&mut world)?;
         assert_eq!(world.entity_count(), 0);
+        Ok(())
     }
 }

@@ -75,7 +75,7 @@ prometheus/
 | PX-L03 | dependência (normal, dev ou build) para camada maior |
 | PX-L04 | `brain-engine` fora de `apps/` |
 | PX-L05 | dependência `git` ou `path` que sai do repositório — em membros, `[workspace.dependencies]`, `[patch]`, `[replace]` ou `.cargo/config` |
-| PX-L06 | crate sem `[lints] workspace = true`, salvo dívida listada (fecha em PX-0.2) |
+| PX-L06 | crate sem `[lints] workspace = true`; a lista de dívida (`LINT_DEBT`) está vazia desde PX-0.2 e crate novo nunca entra nela |
 | PX-L07 | crate que não proíbe `unsafe` |
 | PX-L08 | vocabulário de produto/anatomia em crate de motor ou shader |
 
