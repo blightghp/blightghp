@@ -30,7 +30,8 @@ reprodutibilidade.
 - `scripts/` separa `audit/` (produz evidência), `verify/` (gates), `profile/`
   (bots do perfil) e `lib/` (código compartilhado).
 - Fixtures e artefatos versionados são evidência. Só os regenere com o comando
-  documentado e registre origem, ambiente e motivo.
+  documentado (como `node scripts/verify/verify_prometheus_api.js --write` para
+  `prometheus/fixtures/public-api-v1.json`) e registre origem, ambiente e motivo.
 
 ## Invariantes de implementação
 
@@ -64,7 +65,8 @@ reprodutibilidade.
 - Workspace Rust da raiz: `cargo fmt --all -- --check`,
   `cargo test --workspace` e `cargo clippy --workspace --all-targets -- -D warnings`.
 - PROMETHEUS: os mesmos três gates dentro de `prometheus/`, incluindo
-  `cargo test --workspace --all-targets`, mais `npm run verify:prometheus`.
+  `cargo test --workspace --all-targets`, mais `npm run verify:prometheus` e
+  `npm run verify:prometheus-api`.
 - Dependências: `npm audit` e `cargo audit` nos dois lockfiles. Avisos aceitos
   devem ser registrados; vulnerabilidades não podem ser ocultadas.
 

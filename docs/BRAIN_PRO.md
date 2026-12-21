@@ -39,7 +39,7 @@ pergunta de estudo
 brain-engine (Rust: estado, equações, unidades, limites e hashes)   [GFX-001 · intocável]
       ├── brain-wasm → Web Worker → snapshot ABI v8 → TypeScript → Three.js     [ativo]
       └── prometheus/apps (PX-1) → ExtractionPort → FrameSequencer               [planejado]
-                └── render graph → executor wgpu 30 → janela                     [PX-2]
+                └── meshes · camadas · películas → render graph → wgpu 30 → janela [PX-2..PX-4]
 ```
 
 O navegador não replica equações: apresenta estados publicados. O renderizador
@@ -82,6 +82,7 @@ Gates PROMETHEUS:
 
 ```bash
 npm run verify:prometheus
+npm run verify:prometheus-api
 cargo test --manifest-path prometheus/Cargo.toml --locked --workspace --all-targets
 cargo clippy --manifest-path prometheus/Cargo.toml --locked --workspace --all-targets -- -D warnings
 ```

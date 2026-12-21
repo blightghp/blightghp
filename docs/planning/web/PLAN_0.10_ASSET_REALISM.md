@@ -1,7 +1,9 @@
 # Anexo executável · malha hiper-realista sobre a baseline 0.10
 
 **Documento:** anexo técnico de [PLAN_0.10.md](PLAN_0.10.md) · cobre o corte `R10-H`
-(ingestão de asset) e os pontos de `R10-B`/`R10-D`/`R10-E` que a malha externa toca.
+(ingestão de asset) e os pontos de `R10-B`/`R10-D`/`R10-E` que a malha externa toca;
+convergente com a diretriz sistêmica `ARC-028` / [PADR-007](../../specifications/prometheus/DECISIONS.md#padr-007--autoria-gráfica-por-meshes-camadas-e-películas)
+(desenho gráfico realista por **meshes**, **camadas** e **películas**, nunca esculpido em código).
 **Baseline medida:** produto `0.9.0` · ABI/snapshot `8` · 37 buffers · cinco hashes ·
 catálogo schema 1 com 32 entradas · 98 renderizáveis (58 ligados + 40 excluídos) ·
 25 objetos elegíveis a PBR · tampas stencil com teto de 18 draws.
