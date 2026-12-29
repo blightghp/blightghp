@@ -2,7 +2,7 @@
 
 <img src="assets/profile/header.svg" width="100%" alt="Terminal escuro: sequência de inicialização carrega léxico, gramática e sistema de tipos e exibe blightghp — linguista formalista e engenheiro de software" />
 
-<samp>TO THE TRAINED EYE, THERE ARE NO COINCIDENCES...</samp>
+<samp>NO GODS! NO MASTERS!</samp>
 
 </div>
 
@@ -30,7 +30,11 @@ contudo, reduzir um fenômeno àquilo que é mais fácil medir.
 pub struct Blightghp {
     linguistics: (Syntax, Semantics, Logic),
     engineering: (Rust, Wasm, Wgpu, TypeScript),
+    masters: Option<Master>, // nem deuses nem mestres: só `None` habita este tipo
 }
+
+/// Um tipo sem habitantes.
+pub enum Master {}
 
 impl Researcher for Blightghp {
     fn perceive(&self, signal: &Evidence) -> Result<Knowledge, Entropy> {
@@ -71,24 +75,49 @@ impl Researcher for Blightghp {
 | `μ` | **matemática e dados** | álgebra, cálculo, estatística e *machine learning* como instrumentos para pôr à prova hipóteses sobre o processamento linguístico — jamais para substituí-las |
 | `λ` | **engenharia e PLN** | Rust, WebAssembly, `wgpu`, Tauri e TypeScript: sistemas determinísticos por meio dos quais a teoria se converte em ferramenta de avaliação e de intervenção na aprendizagem |
 
-## `$ ./prometheus --status`
+## `$ ./alpha-kids --offline`
 
-**PROMETHEUS** é meu projetinho de fim de semana: um renderizador pequeno, escrito
-em Rust e `wgpu` e pensado para ser **leve e econômico** — vale dizer, para rodar
-bem em GPU comum, gastar pouca memória e não desperdiçar quadro. Ele desenha o
-estado de uma simulação determinística **sem jamais escrever nela** e tem as
-próprias camadas verificadas por máquina. Sem pressa. Uma fase de cada vez, e
-cada uma com a sua prova.
+**ALPHA KIDS** parte de uma ideia simples e, por isso mesmo, exigente: que a
+criança aprenda a ler brincando, sem que a brincadeira seja mero verniz. Trata-se
+de um jogo de apoio à alfabetização, ancorado na neurociência, para crianças
+brasileiras com dislexia ou com dificuldades iniciais de leitura — do nível zero
+ao leitor fluente —, pensado para a casa, para a sala de aula e para o
+atendimento psicopedagógico. Em outras palavras, é a ciência da linguagem posta a
+serviço de quem ainda está aprendendo a decifrá-la.
 
 ```text
-PX-0  REINÍCIO       [■■■■]  em andamento   camadas físicas · ponte fail-closed · API pública verificada
-PX-1  PONTE          [    ]  planejado      ciência sem janela · cinco hashes · duas plataformas
-PX-2  PRIMEIRA LUZ   [    ]  planejado      substrato mesh/camada/película · VRAM volta a zero · selo
-PX-3  ATLAS          [    ]  planejado      meshes auditados · proxies de corte · pilha de camadas
-PX-4  MATÉRIA        [    ]  planejado      películas de tecido, umidade, translucidez e seção — sem mentir
-PX-5  ESCALA         [    ]  condicionado   cenas maiores sem perder leveza
-PX-6  FOGO · 1.0     [    ]  condicionado   host, build reproduzível, acessibilidade, auditoria Web × nativo
+[ ok ]  local           roda na própria máquina; perfis e progresso ficam nela
+[ ok ]  off-line        a escola sem internet também é escola
+[ ok ]  privado         nada é compartilhado: criança não é mercadoria
+[ ok ]  gratuito        sem anúncio e sem cronômetro punitivo
+[ ok ]  código aberto   ao estudo e à auditoria de quem quiser conferir
+[ !! ]  estágio alpha   é ferramenta de apoio, não instrumento de diagnóstico
 ```
+
+[repositório](https://github.com/blightghp/alpha-kids) ·
+[baixar o alpha para Windows](https://github.com/blightghp/alpha-kids/releases)
+
+## `$ ls ./forja`
+
+**Unrail** está em fase inicial de desenvolvimento: pesquisa matemática,
+algoritmos, um motor de jogos 3D e geração de gráficos realistas — o *unraillibs*
+e o *Unrail Motor*, ambos em privado —, tudo erguido como um só colosso em Rust,
+Assembly e WebAssembly. A aposta, vale dizer, é oferecer nessa linguagem nova e
+segura uma alternativa às engines assentadas sobre C++ e C#. Por enquanto, nada
+divulgado: o que há de vir, virá a seu tempo.
+
+**O Sintaticista**, igualmente em desenvolvimento e escrito, também ele, puramente
+em Rust, é uma bancada para trabalhar com desenhos derivacionais em sintaxe
+formalista: árvores e o que mais a derivação pedir. Uma árvore, afinal, não é
+ilustração de rodapé, e sim o registro de uma computação — e a ideia é tratá-la
+como tal.
+
+## `$ ./prometheus --status`
+
+**PROMETHEUS** é meu projetinho de fim de semana: um renderizador pequeno, em Rust
+e `wgpu`, pensado para ser **leve e econômico**, que desenha o estado de uma
+simulação determinística **sem jamais escrever nela**. Sem pressa: uma fase de
+cada vez, e cada uma com a sua prova.
 
 [roadmap](docs/planning/ROADMAP.md) ·
 [arquitetura](docs/specifications/prometheus/ARCHITECTURE.md) ·
@@ -100,30 +129,46 @@ PX-6  FOGO · 1.0     [    ]  condicionado   host, build reproduzível, acessibi
 ## `$ tail -f ./producao.log`
 
 <div align="center">
-  <img src="assets/activity_flow.svg?v=5" width="850" alt="Contribuições públicas no GitHub como fluxo longitudinal de produção" />
+  <img src="assets/activity_flow.svg?v=5" width="100%" alt="Contribuições públicas no GitHub nas últimas 26 semanas: colunas vermelhas por semana sobre fundo preto, com a semana em curso em branco" />
 </div>
 
-<sub>Traço longitudinal do trabalho público, gerado localmente — sem SVG remoto —
-a partir da API GraphQL oficial do GitHub, a cada dia e a cada <code>push</code>
-em <code>main</code>. Nada aqui antecede o Git: ele não inventa atividade.</sub>
+<sub>Os últimos seis meses do trabalho público, semana a semana, gerados
+localmente — sem SVG remoto — a partir da API GraphQL oficial do GitHub, a cada
+dia. Nada aqui antecede o Git: ele não inventa atividade.</sub>
 
 ## `$ open ./brain-pro`
 
 <div align="center">
 
 <a href="https://blightghp.github.io/blightghp/">
-  <img src="assets/brain.gif?v=ca763b8dc1ae" width="760" alt="BRAIN PRO com superfície encefálica procedural e seis vistas interativas" />
+  <img src="assets/brain.gif?v=ca763b8dc1ae" width="600" alt="BRAIN PRO com superfície encefálica procedural e seis vistas interativas" />
 </a>
 
-<sub>▲ Captura versionada do <strong>BRAIN PRO</strong> Web/Fallback (R10-E): superfície procedural, material regional, luz reversível e seis vistas. O <a href="assets/brain-gif.json">manifesto</a> amarra a captura ao commit de origem, ao motor Rust/Wasm, à ABI v8 e a cinco hashes auditados. A imagem é ilustrativa (não clínica) e não documenta o renderizador nativo.</sub>
+<sub>▲ Captura versionada do <strong>BRAIN PRO</strong> (R10-E), com <a href="assets/brain-gif.json">manifesto</a> de proveniência. A imagem é ilustrativa (não clínica) e não documenta o renderizador nativo.</sub>
 
 </div>
 
-O **BRAIN PRO** é um caderno de aprendizagem executável sobre cérebro, modelagem
-matemática e sistemas, no qual um motor determinístico em Rust/Wasm calcula, uma
-leitura espacial apresenta e aquilo que ainda é hipótese permanece, sem disfarce,
-rotulado como hipótese. [Abrir o experimento](https://blightghp.github.io/blightghp/) ·
+O **BRAIN PRO** é um caderno executável sobre cérebro, matemática e sistemas: o
+motor em Rust/Wasm calcula, e aquilo que ainda é hipótese permanece, sem
+disfarce, rotulado como hipótese.
+[Abrir o experimento](https://blightghp.github.io/blightghp/) ·
 [visão operacional](docs/BRAIN_PRO.md) · [documentação](docs/README.md)
+
+## `$ aplay ./rabm`
+
+<div align="center">
+
+<a href="#rabm-art-note"><img src="assets/profile/patch-rabm.jpg" width="240" alt="Patch R·A·B·M: escudo vermelho sobre fundo preto, com o número 161 e um braço de armadura que estilhaça um fasces a golpe de maça" /></a>
+
+<p><sub><code>o que toca enquanto compila: Red and Anarchist Black Metal</code></sub></p>
+
+<p>
+  <em>“We don’t want to be governed by those slack jawed, out of touch, privileged white folk who occupy power — deplatform each and every one of them”</em>
+  <br />
+  <sub>Order of the Wolf — “A Plague On Conservative Houses”</sub>
+</p>
+
+</div>
 
 ## `$ ping`
 
@@ -139,4 +184,6 @@ rotulado como hipótese. [Abrir o experimento](https://blightghp.github.io/bligh
 </div>
 
 <a id="crypto-anarchist-note"></a>
-<sub>* <strong><em>anti-fascist</em></strong></sub>
+<sub>* <strong><em>anti-fascist</em></strong></sub><br />
+<a id="rabm-art-note"></a>
+<sub>** <strong><em>Art by <a href="https://hagiophobic.bigcartel.com/">Hagiophobic</a> (HGPHBC)</em></strong></sub>
