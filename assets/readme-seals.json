@@ -68,7 +68,20 @@
       "semanticRole": "vector road-warning seal for Rustacean identity",
       "evidenceLevel": "profile decoration; no scientific meaning",
       "preprocess": "none; animation is CSS only and disabled under prefers-reduced-motion"
+    },
+    {
+      "file": "profile/patch-rabm.jpg",
+      "sha256": "5f0df3bd0538b6a3a2e4759b4eb5f830582990275119a3af7bf331e7f1c7c43f",
+      "bytes": 41194,
+      "pixels": "560x560 RGB (JPEG)",
+      "origin": "third-party RABM patch artwork by Hagiophobic (HGPHBC), https://hagiophobic.bigcartel.com/, supplied by the repository owner as RABM_patch.jpeg (2048x2048); mark HGPHBC XIX preserved; the manifest-level license does not apply to this file",
+      "reference": "none",
+      "orientation": "upright square raster",
+      "displayTransform": "README width 240 px; no crop; links to the art-credit footnote",
+      "semanticRole": "personal seal: Red and Anarchist Black Metal",
+      "evidenceLevel": "profile decoration; no scientific meaning",
+      "preprocess": "bicubic downsample to 560x560, JPEG quality 88 (System.Drawing)"
     }
   ],
-  "updatedOn": "2026-12-03"
+  "updatedOn": "2026-12-29"
 }
