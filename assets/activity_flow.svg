@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" role="img" aria-labelledby="graph-title graph-desc">
   <title id="graph-title">CONTRIBUIÇÕES</title>
-  <desc id="graph-desc">481 contribuições públicas de blightghp entre 2026-07-05 e 2026-12-29, somadas por semana. Pico de 107 na semana de 2026-07-12.</desc>
+  <desc id="graph-desc">486 contribuições públicas de blightghp entre 2026-07-05 e 2027-01-02, somadas por semana. Pico de 107 na semana de 2026-07-12.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
     .title { fill: #f2f2f2; font-size: 18px; font-weight: 700; letter-spacing: 3px; }
@@ -33,7 +33,7 @@
     <text class="chrome" x="480" y="20" text-anchor="middle">blightghp@lexis: ~/producao.log</text>
     <text class="title" x="32" y="66">CONTRIBUIÇÕES<tspan class="cursor"> █</tspan></text>
     <text class="dim" x="32" y="87">últimas 26 semanas · pico de 107 na semana de 12/07</text>
-    <text class="stat" x="660" y="68" text-anchor="end">481</text><text class="dim" x="660" y="87" text-anchor="end">contribuições</text><text class="stat" x="788" y="68" text-anchor="end">20/26</text><text class="dim" x="788" y="87" text-anchor="end">semanas ativas</text><text class="stat" x="932" y="68" text-anchor="end">29/12</text><text class="dim" x="932" y="87" text-anchor="end">última atividade</text>
+    <text class="stat" x="660" y="68" text-anchor="end">486</text><text class="dim" x="660" y="87" text-anchor="end">contribuições</text><text class="stat" x="788" y="68" text-anchor="end">20/26</text><text class="dim" x="788" y="87" text-anchor="end">semanas ativas</text><text class="stat" x="932" y="68" text-anchor="end">30/12</text><text class="dim" x="932" y="87" text-anchor="end">última atividade</text>
     <g class="axis"><line x1="56" y1="250" x2="932" y2="250" stroke="#1d1d23" /><text x="46" y="254" text-anchor="end">0</text><line x1="56" y1="186" x2="932" y2="186" stroke="#1d1d23" /><text x="46" y="190" text-anchor="end">60</text><line x1="56" y1="122" x2="932" y2="122" stroke="#1d1d23" /><text x="46" y="126" text-anchor="end">120</text><text x="72.85" y="270" text-anchor="middle">jul</text><text x="207.62" y="270" text-anchor="middle">ago</text><text x="376.08" y="270" text-anchor="middle">set</text><text x="510.85" y="270" text-anchor="middle">out</text><text x="645.62" y="270" text-anchor="middle">nov</text><text x="814.08" y="270" text-anchor="middle">dez</text></g>
     <path class="week" d="M61.85 250V211.33Q61.85 207.33 65.85 207.33H79.85Q83.85 207.33 83.85 211.33V250Z" />
     <path class="week" d="M95.54 250V139.87Q95.54 135.87 99.54 135.87H113.54Q117.54 135.87 117.54 139.87V250Z" />
@@ -60,8 +60,8 @@
     <path class="week" d="M803.08 250V248.67Q803.08 244.67 807.08 244.67H821.08Q825.08 244.67 825.08 248.67V250Z" />
     <path class="week" d="M836.77 250V248.67Q836.77 244.67 840.77 244.67H854.77Q858.77 244.67 858.77 248.67V250Z" />
     <path class="week" d="M870.46 250V231.6Q870.46 227.6 874.46 227.6H888.46Q892.46 227.6 892.46 231.6V250Z" />
-    <path class="week now" d="M904.15 250V249.73Q904.15 245.73 908.15 245.73H922.15Q926.15 245.73 926.15 249.73V250Z" />
-    <text class="value" x="106.54" y="127.87" text-anchor="middle">107</text><text class="value" x="915.15" y="237.73" text-anchor="middle">4</text>
+    <path class="week now" d="M904.15 250V244.4Q904.15 240.4 908.15 240.4H922.15Q926.15 240.4 926.15 244.4V250Z" />
+    <text class="value" x="106.54" y="127.87" text-anchor="middle">107</text><text class="value" x="915.15" y="232.4" text-anchor="middle">9</text>
     <text class="now-label" x="915.15" y="270" text-anchor="middle">agora</text>
     <rect width="960" height="290" fill="url(#scan)" />
   </g>
